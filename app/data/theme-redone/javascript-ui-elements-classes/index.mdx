@@ -1,0 +1,643 @@
+---
+slug: '/theme-redone/javascript-ui-elements-classes'
+title: 'Javascript UI Elements & Classes - Theme Redone WP Starter'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - A handful of selected and optimized Javascript classes for the UI.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Javascript UI Elements & Classes', href: '/theme-redone/javascript-ui-elements-classes' }
+publishedAt: '2022-03-20T01:01:49+00:00'
+updatedAt: '2023-12-02T21:00:00+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Simple Grid System'
+  href: '/theme-redone/simple-grid-system'
+nextLink:
+  text: 'Lazy Loading'
+  href: '/theme-redone/lazy-loading'
+---
+
+import { CodeBlock } from '../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../components/ThemeRedone/ImageWithCaption';
+
+# Javascript UI Elements & Classes
+
+<p>Theme Redone is a modular framework that doesn&#8217;t include redundant and unused files. It also doesn&#8217;t include libraries such as jQuery, or Bootstrap, to name a few, as we want to ship fast and performant websites.</p>
+<p>However, it comes with a few Javascript classes responsible for building and interacting with repeating UI elements such as Tabs, Dropdowns, Accordions, Sliders, etc.</p>
+<p>All of them are optional and their compiled scripts won&#8217;t be loaded or bundled unless the elements they are working with are present on the current page.</p>
+<hr />
+<h2><strong>The most useful JS Classes (UI Elements), that we love using:</strong></h2>
+<ul>
+<li style={{listStyleType: "none"}}>
+<ul>
+<li><a href="#UI-tabs"><strong>Tabs</strong></a></li>
+<li><a href="#UI-slider"><strong>Slider</strong></a></li>
+<li><a href="#UI-collapsible"><strong>Collapsible</strong></a></li>
+</ul>
+</li>
+</ul>
+<hr />
+<div className="block-wrap">
+<h3 id="UI-tabs"><strong>Tabs</strong></h3>
+<p>Let&#8217;s start with one of the most used UI elements on the internet; <strong>Tabs</strong>;</p>
+<p><strong>Tabs </strong> &#8211; is a small Class that&#8217;s living in <code>[theme-root]/src/js/lazily-loaded/Tabs.js</code> file. Compiled and minified, it takes only about <strong>680 bytes</strong>.</p>
+<hr />
+<h4><strong>Usage: </strong></h4>
+<p>As stated, this Class won&#8217;t be imported on the Front End, unless there is at least one instance of tabs present on the page (HTML).</p>
+<p>We have a latte partial (embed), that makes it easier to create tabs. Here&#8217;s how to use it:</p>
+<CodeBlock
+  language={"text"}
+  code={`{var $test_tabs = [
+  [
+    'anchor' => 'Tab 1',
+    'content' => [
+      'title' => 'Tab Panel 1 Title',
+      'text'  => 'Tab Panel 1 text that is very long',
+    ]
+  ],
+  [
+    'anchor' => 'Tab 2',
+    'content' => [
+      'text'  => 'Tab Panel 2 text that is very long',
+    ]
+  ],
+  [
+    'anchor' => 'Tab 3',
+    'content' => [
+      'title' => 'Tab Panel 3 Title',
+      'text'  => 'Tab Panel 3 text that is very long',
+    ]
+  ]
+]}
+
+
+{embed 
+  tr_part('_tabs'), 
+  tabs: $test_tabs, 
+  class: 'optional-test-class-2'
+}
+  {block tab_anchor}
+    {$ta_content['anchor']}
+  {/block}
+  {block tab_panel}
+    <h3 
+      n:if="!empty($tp_content['content']['title'])"
+    >
+      {$tp_content['content']['title']}
+    </h3>
+    <p n:ifcontent>
+      {$tp_content['content']['text']}
+    </p>
+  {/block}
+{/embed}
+`}
+/>
+<p>In case the syntax looks a bit confusing, here&#8217;s what&#8217;s happening.</p>
+<ol>
+<li>On line 25, we are using the <code>{"{embed}"}</code> tag to embed the <code>_tabs</code> partial. embed is pretty much the same as latte&#8217;s <code>{"{include}"}</code> tag, but it differs in a way that we can pass children elements besides props (we can wrap elements, or in this case, we wrap looped elements).<br />
+On the same line, we are passing the <code>$test_tabs</code> array to the <code>tabs</code> property, and an <strong>&#8220;optional-test-class-2&#8221;</strong> to the <code>class</code> optional property.</li>
+<li>Then we have 2 blocks (<code>tab_anchor</code>, and <code>tab_panel</code>). These behave like slots in Vue for example. Whatever we put inside the <code>{"{block tab_anchor}"}</code> will render inside each tab&#8217;s anchor button, and the HTML placed inside <code>{"{block tab_content}"}</code> will render inside each tab&#8217;s panel. <code>$ta_content</code> and <code>$tp_content</code> are variables that represent each tab inside the loop, and those are defined in the <code>_tabs</code> partial.</li>
+</ol>
+<p>Here&#8217;s what the code for the actual tabs component looks like:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{varType string $class} {* optional class to pass to the tabs element *}
+{varType array $tabs} {* $tabs array. Required. *}
+
+<div
+  class="tabs {$class ?? ''}"
+  n:if="!empty($tabs)"
+>
+
+  <div class="tabs__nav">
+
+    <button
+      n:foreach="$tabs as $ta_key => $ta_content"
+      type="button"
+      class="tab-anchor {$ta_key == 0 ? 'activeTab' : ''}"
+      data-href="panel-{$ta_key}"
+    >
+      {block tab_anchor}{/block}
+    </button>
+
+  </div>{* nav *}
+
+  <div class="tabs__content">
+
+    <div
+      class="tab-panel {$tp_key == 0 ? 'activeTab enter' : ''}"
+      data-id="panel-{$tp_key}"
+      n:foreach="$tabs as $tp_key => $tp_content"
+    >
+      <div class="tab-panel__content">
+        {block tab_panel}{/block}
+      </div>{* panel-content *}
+    </div>{* panel *}
+
+  </div>{* content *}
+
+</div>{* tabs *}
+`}
+/>
+<p>The code should be self-explanatory, and now it should be easier to understand what happens behind the scenes. Even if it is perfectly clear, we suggest that you read latte&#8217;s docs about the <code>{"{embed}"}</code>, <code>{"{block}"}</code>, and <code>{"{include}"}</code> <a href="https://latte.nette.org/en/template-inheritance#toc-use-cases" target="_blank" rel="noopener">on this page</a> in latte&#8217;s official docs.</p>
+</div>
+<hr />
+<div className="block-wrap">
+<h3 id="UI-slider"><strong>Slider</strong></h3>
+<p>We have a Slider class that&#8217;s very versatile and made on top of the <a href="https://www.embla-carousel.com/" target="_blank" rel="noopener">awesome and lightweight Embla carousel</a>. Embla is a very well-written, small, and extensible Carousel library, and you are in control of extending it and using it however you want, without a lot of redundant Kilobytes.</p>
+<p><strong>Slider</strong> &#8211; lives in <code>[theme-root]/src/js/classes/global/UI/Slider.js</code> file. Compiled and minified, it takes only about <strong>30 kilobytes</strong>.</p>
+<hr />
+<h4><strong>Usage: </strong></h4>
+<p>As stated, this Class won&#8217;t be imported on the Front End, unless there is at least one instance of Embla slider present on the page (HTML).</p>
+<p>The Slider file mentioned above is responsible for its logic, but to define and use sliders, we would use the <code>InitSliders</code> class that lives in <code>[theme-root]/src/js/lazily-loaded/InitSliders.js</code> file.</p>
+<p>As opposed to how we use Tabs (where we only need to use and modify the HTML (latte embed)), in the case of sliders, apart from the HTML, we also need to define settings for each of the sliders and init them.</p>
+<p>Let&#8217;s first start with the HTML (latte embed) part.</p>
+<CodeBlock
+  language={"text"}
+  code={`{var $test_slides= [
+  [
+    'anchor' => './path-to-image/1.png',
+    'alt'    => 'Alt Text 1'
+  ],
+  [
+    'anchor' => './path-to-image/2.png',
+    'alt'    => 'Alt Text 2'
+  ],
+  [
+    'anchor' => './path-to-image/3.png',
+    'alt'    => 'Alt Text 3'
+  ],  
+  [
+    'anchor' => './path-to-image/4.png',
+    'alt'    => 'Alt Text 5'
+  ],
+  [
+    'anchor' => './path-to-image/5.png',
+    'alt'    => 'Alt Text 5'
+  ],
+  [
+    'anchor' => './path-to-image/6.png',
+    'alt'    => 'Alt Text 6'
+  ]
+]}
+
+{* First Slider Example*}
+{embed tr_part('_slider'), slides: $test_slides, class: 'slider--test'}
+  {block slide}
+    <div style="box-shadow: 0 0 0 1px red;">
+      <h5 n:ifcontent>{$s_key} - {$s_content['alt']}</h5>
+      <img src="{$s_content['src']}" alt="{$s_content['alt']}" />
+    </div>
+  {/block}
+{/embed}
+
+{* Second Slider Example*}
+{embed tr_part('_slider'), slides: $test_slides, class: 'slider--test2'}
+  {block slide}
+    <div style="box-shadow: 0 0 0 1px red;">
+      <h5 n:ifcontent>{$s_key} - {$s_content['alt']}</h5>
+      <img src="{$s_content['src']}" alt="{$s_content['alt']}" />
+    </div>
+  {/block}
+{/embed}
+`}
+/>
+<p>From the code above we can see that the structure is similar to Tabs, but a bit simpler as we only have one block <code>{"{block slide}"}</code> as behind the scenes only one loop is used.<br />
+We also have two sliders that we will define the logic for.</p>
+<p>And just for reference, here&#8217;s what the code for the <code>_slider</code> component looks like:</p>
+<CodeBlock
+  language={"text"}
+  code={`{varType string $class} {* optional class to pass to the slider wrap element *}
+{varType array $slides} {* $slides array. Required. *}
+
+<div
+  n:if="!empty($class) && !empty($slides)"
+  class="slider-wrap"
+>
+  <div class="embla {$class}">
+    <div class="embla__container">
+      <div
+        class="embla__slide"
+        n:foreach="$slides as $s_key => $s_content"
+      >
+        <div class="embla__slide__inner">
+          {block slide}{/block}
+        </div>{* slinner *}
+      </div>{* slide *}
+    </div>{* cont *}
+  </div>{* embla *}
+
+  <div class="embla__buttons">
+    <button
+      class="embla__btn embla__btn-prev"
+      type="button"
+      aria-label="Go to previous slide"
+    ></button>
+    <div class="embla__dots"></div>
+    <button
+      class="embla__btn embla__btn-next"
+      type="button"
+      aria-label="Go to next slide"
+    ></button>
+  </div>{* embla__buttons *}
+
+</div>{* wrap *}
+`}
+/>
+<p>And to define how the sliders should look and behave and init them, this is the code we would use inside the mentioned InitSliders file:</p>
+<CodeBlock
+  language={"javascript"}
+  code={`import { Slider } from '../classes/global/UI/Slider'
+
+class InitSliders {
+  constructor() {
+    this.init()
+  }
+
+  init() {
+    new Slider('.slider--test', {
+      arrowsDisplay: false,
+      dotsDisplay: false,
+      wrapSlides: true,
+      slideWidth: \`\${100 / 3}%\`,
+      draggable: false,
+      gap: 'clamp(20px, 5.21vw, 100px)',
+      marginBottom: 'clamp(20px, 5.21vw, 100px)',
+      responsive: {
+        999: {
+          slidesToScroll: 2,
+          dotsDisplay: true,
+          arrowsDisplay: true,
+          wrapSlides: false,
+          draggable: true,
+          marginBottom: 0,
+          slideWidth: '50%',
+          speed: 3
+        },
+        767: {
+          slidesToScroll: 1,
+          slideWidth: '80%'
+        }
+      }
+    })
+
+    new Slider('.slider--test2', {
+      slideWidth: '30%',
+      autoPlayInterval: 2000,
+      gap: '50px',
+      dragFree: true,
+      dotsDisplay: false,
+      arrowsDisplay: false,
+      loop: true,
+      autoplay: true,
+      responsive: {
+        999: {
+          gap: '10px',
+          slideWidth: '50%',
+          autoPlayInterval: 5000,
+          dotsDisplay: false,
+          arrowsDisplay: true,
+          speed: 3
+        },
+        700: {
+          gap: '20px',
+          slideWidth: '100%',
+          autoPlayInterval: 1000,
+          marginBottom: 30
+        }
+      }
+    })
+  }
+}
+
+new InitSliders()
+`}
+/>
+<p>The code should be self-explanatory, and it has a format like most of the popular Carousel libraries, however, there are a few things we would like to explain.</p>
+<ul>
+<li>In case you have multiple same sliders (with the same class name) on the same page, you don&#8217;t need to loop them and call the new Slider(&#8230;) for each of them, that is handled internally.</li>
+<li>
+<div><strong>Settings properties:</strong></div>
+<ul>
+<li><strong>slidesToScroll </strong>&#8211; How many slides to scroll.  Type: <strong>number (can be 2, or 2.5 for example),</strong> Default: <strong>1</strong></li>
+<li><strong>align </strong>&#8211; Aligns the slides relative to the carousel viewport. Type: <strong>string (&#8216;start&#8217; | &#8216;center&#8217; | &#8216;end&#8217;) or number (between 0 and 1, where 1 is 100%)</strong>, Default: <strong>&#8216;start&#8217;</strong></li>
+<li><strong>slideWidth</strong> &#8211; Defines the width of a single slide. Type: <strong>string (for example: &#8216;100%&#8217;, or &#8216;200px&#8217;, &#8217;10vw&#8217;, &#8216;calc(100% / 3)&#8217;)</strong>, Default: <strong>&#8216;50%&#8217;. TODO: check clamp and calc&#8230;</strong></li>
+<li><strong>speed</strong> &#8211; Adjust scroll speed (higher numbers enable faster scrolling). Type: <strong>number</strong>, Default: <strong>10</strong></li>
+<li><strong>dotsDisplay</strong> &#8211; Whether or not to show dot navigation. Type: <strong>boolean</strong>, Default: <strong>true</strong></li>
+<li><strong>dotsDisplay</strong> &#8211; Whether or not to show arrows navigation. Type: <strong>boolean</strong>, Default: <strong>true</strong></li>
+<li><b>draggable</b>&#8211; Whether or not the slides should be draggable. Type: <strong>boolean</strong>, Default: <strong>true</strong></li>
+<li><strong>wrapSlides</strong> &#8211; If set to true, will disable all the slider functionality, and render it as a flexbox grid with <strong>flex-wrap: wrap; </strong>instead. Useful when you want to show the grid on large screens, and slider on mobile phones. Will take into account <strong>slideWidth</strong> and <strong>gap</strong> properties. Type: <strong>boolean</strong>, Default: <strong>false</strong></li>
+<li><strong>gap</strong> &#8211; Defines horizontal space between slides. Type: <strong>string (for example: &#8217;20px&#8217;, &#8216;clamp(20px, 5.21vw, 100px)&#8217;, &#8230;)</strong>, Default: <strong>0. TODO: Check if numbers work</strong></li>
+<li><strong>marginBottom</strong> &#8211; This is intended to be used with <strong>wrapSlides</strong> enabled.  Default: <strong>0</strong></li>
+<li><strong>loop</strong> &#8211; Enables/disables infinite looping&#8230;   Type: <strong>boolean</strong>, Default: <strong>false</strong></li>
+<li><strong>containScroll</strong> &#8211; Clear leading and trailing empty space that causes excessive scrolling. Type: <strong>string (&#8216;trimSnaps&#8217; | &#8216;keepSnaps&#8217;)</strong>, Default: <strong>&#8216;trimSnaps&#8217;</strong></li>
+<li><strong>dragFree</strong> &#8211; Enables momentum scrolling. Type: <strong>boolean</strong>, Default: <strong>false</strong></li>
+<li><strong>autoplay</strong> &#8211; Whether or not to autoplay. Type: <strong>boolean</strong>, Default: <strong>false</strong></li>
+<li><strong>autoPlayInterval</strong> &#8211; If autoplay is set to true, this is used. Default is <strong>2000</strong></li>
+<li><strong>responsive</strong> &#8211; Accepts all of the above, as seen in the example code. (Optional).</li>
+</ul>
+</li>
+</ul>
+</div>
+<hr />
+<div className="block-wrap">
+<h3 id="UI-collapsible"><strong>Collapsible</strong></h3>
+<p><strong>Collapsible</strong> &#8211; is the most versatile Class that Theme Redone uses. It&#8217;s used to build Naw Walker Dropdowns, General Dropdowns, Dropdown Selects, and Accordions. It lives in <code>[theme-root]/src/js/lazily-loaded/Collapsible.js</code> file. Compiled and minified, it takes only about <strong>7KB</strong>.</p>
+<p>The Collapsible class, behind the scenes, utilizes the Web Animation API. It makes it possible to create smoother and interruptible animations. (Behaves very similar to the Spring physics based animations). One thing worth noting is that this approach made it a breeze working with dynamic heights (Something that a lot of accordions examples online struggle with).</p>
+<p>This class is also used for the menus dropdowns in Theme Redone.</p>
+<hr />
+<h4><strong>Usage: </strong></h4>
+<p>As stated, this Class won&#8217;t be imported on the Front End, unless there is at least one instance of it present on the page (HTML).</p>
+<p>We have a few latte partials (embeds), that make it easier to create collapsibles (<strong>dropdowns</strong>, <strong>accordions</strong>, and <strong>dropdown selects</strong>). Here&#8217;s what these components look like and how to use them:</p>
+<hr />
+<h5 id="UI-collapsible__dropdown" className="mb20"><strong>Dropdown</strong></h5>
+<p>Latte embed looks like this:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{varType string $class} {* optional class to pass to the collapsible element *}
+{varType string $aria_label} {* optional aria label*}
+{varType string $duration} {* optional duration - default is 300 *}
+{varType bool $close_outside} {* if trigger mode is set to click (default), enabling this will make it close on click outside *}
+{varType bool $is_absolute} {* by default, .collapsible__content is relative. This makes it absolute if set to true *}
+{varType bool $on_hover} {* default trigger mode is on click. If this is set to true, hover will be used instead (on devices that support hover, others will fallback to click) *}
+{varType array $custom_keyframes} {* by default only height is animated. This makes it possible to animate more properties *}
+{varType string $easing} {* default easing is 'ease-in-out'. This can be used to overwrite it *}
+
+<div
+  class="collapsible {$class ?? ''} {if !empty($is_absolute)}collapsible--absolute{/if}"
+  data-duration="{!empty($duration) ? $duration : '300'}"
+  {if $close_outside ?? false}
+    data-close-on-outside-click
+  {/if}
+  {if $on_hover ?? false}
+    data-hover-trigger
+  {/if}
+  {if !empty($custom_keyframes)}
+    data-keyframes="{json_encode($custom_keyframes)}"
+  {/if}
+  {if !empty($easing)}
+    data-easing="{$easing}"
+  {/if}
+>
+  <button
+    class="collapsible__trigger"
+    type="button"
+    aria-label="{!empty($aria_label) ? $aria_label : 'Toggle Dropdown'}"
+  >
+    {block collapsible_trigger}{/block}
+    <span class="chevron"></span>
+  </button>
+  <div class="collapsible__content">
+    <div class="collapsible__content__inner">
+      {block collapsible_content}{/block}
+    </div>{* inner *}
+  </div>{* content *}
+</div>{* collapsible *}
+`}
+/>
+<p>We would use this component like this for example</p>
+<CodeBlock
+  language={"latte"}
+  code={`{embed
+  tr_part('_collapsible'),
+  close_outside: true
+}
+  {block collapsible_trigger}
+    Regular Click Dropdown
+  {/block}
+  {block collapsible_content}
+    <h5>Will close on outside click</h5>
+    <p>
+      This is the content of the dropdown
+    </p>
+  {/block}
+{/embed}
+`}
+/>
+</div>
+<hr />
+<h5 id="UI-collapsible__accordion"><strong>Accordion</strong></h5>
+<p>The accordion component is a wrapper (nesting multiple accordions is supported) for multiple Dropdowns with some of the Dropdown&#8217;s properties stripped.</p>
+<p>Here&#8217;s how it looks:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{varType string $class} {* optional class to pass to the accordion element *}
+{varType string $aria_label} {* optional aria-label to apply to each accordion item (dropdown) *}
+{varType string $duration} {* optional duration - default is 300 *}
+{varType string $easing} {* default easing is 'ease-in-out'. This can be used to overwrite it *}
+{varType array $items} {* Accordion $items array. Required. *}
+{varType bool $collapse_siblings} {* Whether or not opening one accordion items should close siblings. Default is falses *}
+{varType int $initially_open_item} {* By default all accordion items are closed. This can be used, and index passed to make one open by default *}
+
+<div
+  class="accordion {$class ?? ''}"
+  {if $collapse_siblings ?? false}
+    data-collapse-siblings
+  {/if}
+  data-duration="{!empty($duration) ? $duration : '300'}"
+  n:if="!empty($items)"
+  {if !empty($easing)}
+    data-easing="{$easing}"
+  {/if}
+>
+  {foreach $items as $index => $item}
+    {var $is_initially_open = isset($initially_open_item) && $index === $initially_open_item}
+    {var $aria_label_text = !empty($aria_label) ? $aria_label : 'Toggle Accordion Item'}
+
+    <div
+      class="collapsible"
+      {if $is_initially_open}
+        data-initially-open
+      {/if}
+    >
+      <button
+        class="collapsible__trigger"
+        type="button"
+        aria-label="{$aria_label_text}"
+      >
+        {block acc_trigger}{/block}
+        <span class="chevron"></span>
+      </button>
+      <div class="collapsible__content">
+        <div class="collapsible__content__inner">
+          {block acc_content}{/block}
+        </div>{* inner *}
+      </div>{* content *}
+    </div>{* collapsible *}
+  {/foreach}
+</div>{* accordion *}
+`}
+/>
+<p>And here&#8217;s how to use it:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{var $acc_items = [
+  [
+    'anchor' => 'Accordion Item 1',
+    'content' => [
+      'title' => 'Accordion Item Content 1 Title',
+      'text'  => 'Accordion Item Content 1 text that is very long',
+    ]
+  ],
+  [
+    'anchor' => 'Accordion Item 2',
+    'content' => [
+      'text'  => 'Accordion Item Content 2 text that is very long',
+    ]
+  ],
+  [
+    'anchor' => 'Accordion Item 3',
+    'content' => [
+      'title' => 'Accordion Item Content 3 Title',
+      'text'  => 'Accordion Item Content 3 text that is very long',
+    ]
+  ]
+]}
+
+{embed
+  tr_part('_accordion'),
+  items: $test_acc_items,
+  initially_open_item: 0,
+  collapse_siblings: true
+}
+  {block acc_trigger}
+    <h5>
+      <strong>{$item['anchor']}</strong> ✅
+    </h5>
+  {/block}
+  {block acc_content}
+    <span>
+      <div class="test-custom-class">
+        <h4 n:if="!empty($item['content']['title'])">{$item['content']['title']}</h4>
+        <p n:ifcontent>{$item['content']['text']}</p>
+      </div>
+    </span>
+  {/block}
+{/embed}
+`}
+/>
+<hr />
+<h5 id="UI-collapsible__dropdown-select"><strong>Dropdown Select</strong></h5>
+<p>Can be used as a replacement for the browser&#8217;s default <code>&lt;select&gt;</code> element.</p>
+<p>Here&#8217;s what the component&#8217;s code looks like:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{varType string $class} {* optional class to pass to the dropdown-select element *}
+{varType string $aria_label} {* optional aria label*}
+{varType string $duration} {* optional duration - default is 300 *}
+{varType bool $close_outside} {* if trigger mode is set to click (default), enabling this will make it close on click outside *}
+{varType bool $is_absolute} {* by default, .collapsible__content is relative. This makes it absolute if set to true *}
+{varType bool $on_hover} {* default trigger mode is on click. If this is set to true, hover will be used instead (on devices that support hover, others will fallback to click) *}
+{varType string $easing} {* default easing is 'ease-in-out'. This can be used to overwrite it *}
+
+{varType array $options} 
+{* 
+options associative array. 
+Must be in this format: 
+[
+  [
+    'value' => 'value_here',
+    'label' => 'Label Here'
+  ],
+  ...
+] 
+*}
+
+{varType int $default_selected_key} {* by default, first item (index 0 is selected). This can be used to set a different one *}
+
+
+<div
+  n:if="!empty($options)"
+  class="collapsible {$class ?? ''} {if !empty($is_absolute)}collapsible--absolute{/if}"
+  data-select
+  data-duration="{!empty($duration) ? $duration : '300'}"
+  {if $close_outside ?? false}
+    data-close-on-outside-click
+  {/if}
+  {if $on_hover ?? false}
+    data-hover-trigger
+  {/if}
+  {if !empty($easing)}
+    data-easing="{$easing}"
+  {/if}
+>
+  <button
+    class="collapsible__trigger"
+    type="button"
+    aria-label="{!empty($aria_label) ? $aria_label : 'Toggle Options'}"
+  >
+    <span class="collapsible__select-current"></span>
+    <span class="chevron"></span>
+  </button>
+  <div class="collapsible__content">
+    <div class="collapsible__content__inner">
+      {spaceless}
+      <button
+        n:foreach="$options as $option"
+        type="button"
+        class=
+          "collapsible__option
+          {if
+            (isset($default_selected_key) && $default_selected_key === $iterator->counter0)
+          }
+            picked
+          {elseif !isset($default_selected_key) && $iterator->first}
+            picked
+          {/if}"
+          data-value="{$option['value']}"
+        >
+          {$option['label']}
+        </button>
+        {/spaceless}
+    </div>{* inner *}
+  </div>{* content *}
+</div>{* collapsible *}
+`}
+/>
+<p>And here&#8217;s how to use it:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{var $dd_options = [
+  [
+    'value' => 'none',
+    'label' => 'Select Option',
+  ],
+  [
+    'value' => 'option-1',
+    'label' => 'Option 1',
+  ],
+  [
+    'value' => 'option-2',
+    'label' => 'Option 2',
+  ],
+  [
+    'value' => 'option-3',
+    'label' => 'Option 3',
+  ],
+  [
+    'value' => 'option-4',
+    'label' => 'Option 4',
+  ],
+]}
+
+{include 
+  tr_part('dropdown-select'), 
+  options: $dd_options
+}
+
+
+{* Or, with a few customizations *}
+{include 
+  tr_part('dropdown-select'), 
+  options: $dd_options,
+  class: 'custom-class',
+  duration: 200,
+  close_outside: true,
+  default_selected_key: 3
+}
+`}
+/>
+<hr />
+<div className="note">
+<p>This page is not 100% finished. Theme Redone has a few more useful JS Classes that we will write about soon.</p>
+</div>

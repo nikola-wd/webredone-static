@@ -1,0 +1,96 @@
+---
+slug: '/theme-redone'
+title: 'Theme Redone - The Modern WordPress Gutenberg Starter Theme'
+description: 'The Framework for Developing Custom WordPress Themes with its own Gutenberg Blocks creation solution.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+publishedAt: '2024-10-01'
+updatedAt: '2024-10-15'
+category: 'Documentation'
+nextLink:
+  text: 'Getting Started'
+  href: '/theme-redone/getting-started'
+---
+
+import { HeroVideo } from '@/app/components/ThemeRedone/HeroVideo';
+import { ImagesSection } from '@/app/components/ThemeRedone/ImagesSection';
+import { DescriptionSection } from '@/app/components/ThemeRedone/DescriptionSection';
+import { FeaturesSection } from '@/app/components/ThemeRedone/FeaturesSection';
+
+# Theme Redone
+
+<HeroVideo
+  title="The Framework for Developing Custom WordPress Themes"
+  subtitle="with its own Gutenberg Blocks creation solution."
+  videoUrl="https://www.youtube.com/watch?v=co1r5krHsl4"
+  features={[
+    'Latte templating engine for cleaner and nicer syntax',
+    'Modern workflow with ESBuild, WebPack, Gulp4 and React support',
+    'Native Gutenberg blocks creation solution with its own CLI',
+  ]}
+/>
+
+<ImagesSection
+  images={[
+    {
+      src: '/images/theme-redone/theme-redone-cli-and-theme-structure-screenshot.jpg',
+      alt: 'Theme Redone WordPress Starter and the TRB CLI Screenshot',
+      width: 1917,
+      height: 1016,
+    },
+    {
+      src: '/images/theme-redone/theme-redone-wordpress-starter-admin-ui-screenshot.jpg',
+      alt: 'Theme Redone WordPress Theme Blocks Admin UI Screenshot',
+      width: 1215,
+      height: 790,
+    },
+  ]}
+/>
+
+<DescriptionSection content="<strong>theme_redone</strong> is everything we need to write well-organized, clean, and MVC-oriented WordPress code.<br /><br />It is a theme starter, or as we like to call it, a framework for building custom websites on top of WordPress. We prefer to think of it as a framework because it is opinionated (to help us write standardized and error-free code), but only just enough; It has its own Gutenberg blocks creation solution and a <a href='/theme-redone/gutenberg-blocks-framework/trb-cli/'>CLI</a> to help with that.<br /><br />It is more of a framework than a starter theme because it is a bit opinionated, and has a standardized way of writing code and batteries included for working with custom Gutenberg blocks.<br /><br />Not intended to be used as a child theme or looked at as “Premium Theme”, it is actually a well-organized codebase to get you started building custom and performant WordPress websites." />
+
+<FeaturesSection
+  title="It consists of:"
+  features={[
+    {
+      text: '[Latte engine](/theme-redone/why-latte-as-a-templating-engine) for its beautiful syntax and a more streamlined and manageable workflow',
+      icon: '✅',
+    },
+    {
+      text: 'EsBuild/Webpack + Gulp task tasks for [compiling SCSS and JS](/theme-redone/scss-and-js-compilation-bundling)',
+      icon: '✅',
+    },
+    { text: 'SCSS (SMACSS folder/files structure)', icon: '✅' },
+    {
+      text: 'Javascript (ES8 and React/Svelte/Vue support, thanks to EsBuild and Babel)',
+      icon: '✅',
+    },
+    {
+      text: 'In-theme [framework for building Gutenberg blocks](/theme-redone/gutenberg-blocks-framework) in a streamlined and standardized way',
+      icon: '✅',
+    },
+    {
+      text: '[TRB CLI](/theme-redone/gutenberg-blocks-framework/trb-cli) helper for scaffolding new Gutenberg blocks',
+      icon: '✅',
+    },
+    {
+      text: '[Bare-bones grid system](/theme-redone/simple-grid-system) coded with Flex and CSS variables (about 15 lines of code)',
+      icon: '✅',
+    },
+    {
+      text: '[Helper functions](/theme-redone/theme-functions) for repetitive tasks such as rendering images, links, SVG code, and more',
+      icon: '✅',
+    },
+    {
+      text: 'Just a few [well-written UI components](/theme-redone/javascript-ui-elements-classes) to get you started (we don’t like bloat in our code): Modal, Accordion, Tabs, Menu, Dropdowns, Sliders, and simple “in view fade-in transitions”',
+      icon: '✅',
+    },
+    { text: '[SVG support](/theme-redone/svg-handling)', icon: '✅' },
+    {
+      text: '[Tracy Debugger](/theme-redone/debugging-tracy) to help us make sure we write stable and error-free code',
+      icon: '✅',
+    },
+    { text: 'And much more', icon: '✅' },
+  ]}
+/>

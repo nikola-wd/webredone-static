@@ -1,0 +1,120 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure'
+title: 'Block Structure - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn the MVC Gutenberg Block structure in the Theme Redone WP Starter Theme.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+publishedAt: '2021-10-01T18:59:53+00:00'
+updatedAt: '2023-12-02T21:16:58+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'What is a Gutenberg Block'
+  href: '/theme-redone/gutenberg-blocks-framework/what-is-a-gutenberg-block'
+nextLink:
+  text: 'model.json file'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/model-json'
+---
+
+# Block Structure
+
+<HighlightBox>
+Gutenberg Block in the context of our WordPress framework is, simply put, a set of files that “live” in the folder that has the name of the block (kebab-cased if it consists of multiple words).
+</HighlightBox>
+
+## MVC approach and Laravel inspiration
+
+If you ever worked with any MVC-oriented web framework, such as Laravel, you will quickly connect the dots and get going.
+
+Our folder consists of  10 files, some of them being optional depending on the configuration that we need. We have 6 files that are required and 4 optional ones.
+
+1. model.json (required)
+2. controller.php (required)
+3. EditMain.js (required)
+4. EditSidebar.js (optional)
+5. view.latte (optional)
+6. View.js (required)
+7. frontend.scss (optional)
+8. frontend.js (optional)
+9. _editor.scss (optional)
+10. example.jpg (required)
+
+<h3 id="model-json"><strong>1. model.json</strong></h3>
+
+This file is the single most important that builds a block. It is a JSON schema file that serves the purpose of defining what [fields (field types)](/theme-redone/gutenberg-blocks-framework/field-types/)  we will be using in the particular block, plus a few more additional configuration options.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/model-json/)
+
+---
+
+<h3 id="controller-php"><strong>2. controller.php</strong></h3>
+
+Ties together the schema file (model.json) and the PHP-rendered view file (view.latte). In most cases, it can be left as is by default, but we can abstract and place the logic in this file as well.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/controller-php/)
+
+---
+
+<h3 id="edit-main-js"><strong>3. EditMain.js</strong></h3>
+
+Builds the “front-end” on the admin side. It shows all the editable fields. By default, it can be left as is, as the fields are automatically generated based on the schema file (model.json), but we can also customize it (niche scenarios).
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js/)
+
+---
+
+<h3 id="edit-sidebar-js"><strong>4. EditSidebar.js</strong></h3>
+
+Builds the “front-end” on the admin side, in the sidebar area. It shows all the editable sidebar fields. By default, it can be left as is, as the fields are automatically generated based on the schema file (model.json), but we can also customize it (niche scenarios).
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/editsidebar-js/)
+
+---
+
+<h3 id="view-latte"><strong>5. view.latte</strong></h3>
+
+View layer of the block – PHP rendered (We can use either view.latte or View.js to render a block, but more about that later) In this file, we are creating the front-end part of the block (what is shown to the user), and we are using the latte templating engine to avoid writing concatenated strings and make the readability better and coding more streamlined and easy.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/view-latte/)
+
+---
+
+<h3 id="view-js"><strong>6. View.js</strong></h3>
+
+View layer of the block – JS rendered. Because of how Gutenberg is built, this file should always be present, be it default (returning null, where we handle rendering with PHP), or when we want to render the front-end via JS. We suggest modifying it only when it’s absolutely not possible to achieve something with the PHP-rendered version of the block (which is the preferred way of rendering blocks in our framework.).
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/view-js/)
+
+---
+
+<h3 id="frontend-scss"><strong>7. frontend.scss</strong></h3>
+
+Responsible for the CSS of the block used on the front end. Will only be enqueued if at least one instance of the block is present on the front end.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/frontend-scss/)
+
+---
+
+<h3 id="frontend-js"><strong>8. frontend.js</strong></h3>
+
+Responsible for the JS of the block used on the front end. Will only be enqueued if at least one instance of the block is present on the front end.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/frontend-js/)
+
+---
+
+<h3 id="_editor-scss"><strong>9. _editor.scss</strong></h3>
+
+By default, our blocks have a standardized and uniform appearance inside the editor. But, should you need to adjust something for a custom block, and change the block’s appearance in the editor, you would do that in this file.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/_editor-scss/)
+
+---
+
+<h3 id="example-jpg"><strong>10. example.jpg</strong></h3>
+
+Screenshot of how the block is rendered on the front-end, to make it easier to search/navigate/add blocks in the admin area.
+
+[Read More](/theme-redone/gutenberg-blocks-framework/block-structure/example-jpg/)

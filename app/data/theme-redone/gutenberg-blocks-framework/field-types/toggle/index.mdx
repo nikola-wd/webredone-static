@@ -1,0 +1,80 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/toggle'
+title: 'Toggle Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Toggle Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Toggle Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/toggle' }
+publishedAt: '2022-05-01T20:33:56+00:00'
+updatedAt: '2023-12-02T21:03:28+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Checkbox Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/checkbox'
+nextLink:
+  text: 'Select Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/select'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Toggle Field Type
+
+<h2><strong>Renders a toggle control inside the block.</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;toggle&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"toggle"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"should_show_title": {
+  "type": "object",
+  "field_meta": {
+    "type": "toggle",
+    "label": "Toggle the Title"
+  },
+  "default": {
+    "checked": false
+  }
+}`}
+/>
+<p>This snippet of code will generate a simple toggle control for managing boolean data. The field name will be &#8220;should_show_title&#8221;, its label will be &#8220;Toggle the Title&#8221; and it will be false by default.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-toggle-field-example.jpg"}
+  alt={"Toggle Field Type example | theme-redone"}
+  width={1028}
+  height={182}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the same property that&#8217;s present inside the &#8220;default&#8221; object; <code>"checked"</code>, in this case.<br />
+In latte, it would look something like this.</p>
+<div>
+<CodeBlock
+  language={"latte"}
+  code={`{if $should_show_title['checked']}
+  <h3>This is a Title</h3>
+{/if}`}
+/>
+<div className="mt40"></div>
+<p>Or, even shorter, like this:</p>
+<CodeBlock
+  language={"latte"}
+  code={`<h3 n:if="$should_show_title['checked']">This is a Title</h3>`}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the optional properties <code>help</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a>), and <code>col</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>), this field type doesn&#8217;t have its own optional properties at this point.</p>
+<div className="note mt40 mb0">
+<p>The Toggle Field Type is identical and behaves the same as the <a href="/theme-redone/gutenberg-blocks-framework/field-types/checkbox/">Checkbox Field Type</a>. The only difference is how it looks inside the block</p>
+</div>
+</div>
+</div>

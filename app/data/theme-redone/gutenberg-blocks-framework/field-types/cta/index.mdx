@@ -1,0 +1,110 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/cta'
+title: 'CTA Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s CTA Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'CTA Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/cta' }
+publishedAt: '2022-04-30T12:14:13+00:00'
+updatedAt: '2023-12-02T21:08:14+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Video Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/video'
+nextLink:
+  text: 'Object Selector'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/object-selector'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# CTA Field Type
+
+<h2><strong>Renders a CTA component (with the URL &amp; optional Title and Target fields) inside the block.</strong></h2>
+<p>The type we would use inside the schema’s field_meta property to render this field is “cta”: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"cta"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"link": {
+  "type": "object",
+  "field_meta": {
+    "type": "cta",
+    "label": "Link"
+  },
+  "default": {
+    "url": ""
+  }
+}`}
+/>
+<p>This snippet of code will generate a CTA Component. The field name will be &#8220;link&#8221;, its label will be &#8220;Link&#8221; and by default, its URL will not be defined.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-cta-field-example.gif"}
+  alt={"CTA Field Example | Theme Redone"}
+  width={1027}
+  height={362}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the <code>"url"</code> property that&#8217;s present inside the &#8220;default&#8221; object.<br />
+In latte, it would look something like this.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<a href="{$link['url']}">Example</a>`}
+/>
+<div className="note">
+<p>Even tho what we saw above is the minimum configuration required to use this field type, in most of the scenarios we would use all of its supported properties (<code>title</code>, <code>url</code> and <code>target</code>). Here&#8217;s what the schema would look like in this case:</p>
+</div>
+<CodeBlock
+  language={"json"}
+  code={`"link": {
+  "type": "object",
+  "field_meta": {
+    "type": "cta",
+    "label": "Link"
+  },
+  "default": {
+    "title": "",
+    "url": "",
+    "target": false
+  }
+}`}
+/>
+<h4><strong>Inside the block, it would now show all three fields</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/full-example-cta-field-type-theme-redone.jpg"}
+  alt={"CTA Field Type - complete example | theme-redone"}
+  width={1035}
+  height={316}
+/>
+<h4><strong>To render it on the front-end, we would write something like this</strong></h4>
+<CodeBlock
+  language={"latte"}
+  code={`<a 
+  href="{$link['url']}"
+  {if $link['target']}
+    target="_blank"
+    rel="noopener noreferrer"
+  {/if}
+>
+  {$link['title']}
+</a>`}
+/>
+<h5>Or a bit more concisely, with the <a href="/theme-redone/theme-functions/tr_a-link-helper/"><strong>tr_a</strong> helper function</a> that handles all of this for us.</h5>
+<CodeBlock
+  language={"latte"}
+  code={`{tr_a($link)}`}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the <code>title</code> and <code>target</code> (CTA-specific optional properties), as well as the <code>help</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a>), and <code>col</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>), the CTA field type doesn&#8217;t have any additional properties at this point.</p>
+</div>

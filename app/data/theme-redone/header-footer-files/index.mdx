@@ -1,0 +1,72 @@
+---
+slug: '/theme-redone/header-footer-files'
+title: 'Header & Footer Files - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to use header and footer WordPress files written with latte syntax'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Header & Footer Files', href: '/theme-redone/header-footer-files' }
+publishedAt: '2022-04-25T15:27:16+00:00'
+updatedAt: '2023-12-02T21:01:23+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'MVC Structure Approach'
+  href: '/theme-redone/mvc-structure-approach'
+nextLink:
+  text: 'Partials'
+  href: '/theme-redone/partials'
+---
+
+# Header & Footer Files
+
+As briefly mentioned in the previous article ([WordPress Template Files](/theme-redone/wordpress-template-files/)), we are not using default WP’s `get_header()` and `get_footer()` functions.
+
+Since we are using [latte](/theme-redone/why-latte-as-a-templating-engine/) as a templating engine, we’ve created `header.latte` and `footer.latte` template parts that live `[theme-root]/views/layout` to stay consistent with the overall style of the theme.
+
+<ImageWithCaption
+  src="/images/theme-redone/theme-redone-header-and-footer-latte-templates.jpg"
+  alt="Theme Redone - header and footer template files screenshot"
+  width={630}
+  height={162}
+/>
+
+## **header.latte template file**
+
+<ImageWithCaption
+  src="/images/theme-redone/theme-redone-header-latte-screenshot.jpg"
+  alt="header latte template file screenshot - theme redone"
+  width={899}
+  height={623}
+/>
+
+It pretty much is the same as you’d expect the WordPress header template to look like, with a few modifications we made.
+
+Starting on line 15, we see this `#critical-css` style tag. We are outputting the contents of the `[theme-root]/prod/critical.css` file straight inside the head to make sure our website doesn’t break or shift during the initial render. We’ll get back to this, and [how we handle CSS](/theme-redone/scss-and-js-compilation-bundling/), in general, a bit later.
+
+Then, on lines 19 and 20, we are linking to the main compiled and minimized stylesheet file.
+
+Right beneath where the main stylesheet is included, we have a script tag with two globally registered variables, that help us with a few things here and there in our JavaScript.
+
+And at the end of the file, we have included the `[theme-root]/views/layout/main-menu.latte` partial. Doing this, just to keep the header file as lean as possible.
+
+Here’s the screenshot of the main-menu template. It’s just a standard boilerplate for the main menu navigation, with our Nav Walker class to support [dropdowns](/theme-redone/javascript-ui-elements-classes/#UI-collapsible__dropdown).
+
+<ImageWithCaption
+  src="/images/theme-redone/main-menu-latte-theme-redone-screenshot.jpg"
+  alt="main menu latte file example theme-redone"
+  width={886}
+  height={776}
+/>
+
+---
+
+## **footer.latte template file**
+
+Compared to the header.latte template, this one is a bit leaner and it just contains starting boilerplate code that will most probably be replaced anyway. One thing that we do though, is that we have just a single .backdrop element that lives here. We reuse that single backdrop for our main menu on mobile, modals, and similar components instead of recreating it each time we might need it. Other than that, it’s just a regular footer starting code.
+
+<ImageWithCaption
+  src="/images/theme-redone/footer-latte-theme-redone.jpg"
+  alt="footer latte screenshot | theme-redone"
+  width={537}
+  height={408}
+/>

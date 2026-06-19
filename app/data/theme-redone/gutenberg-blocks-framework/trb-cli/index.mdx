@@ -1,0 +1,51 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/trb-cli'
+title: 'TRB CLI - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Theme Redone Blocks CLI - Create a custom block with a simple command.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'TRB CLI', href: '/theme-redone/gutenberg-blocks-framework/trb-cli' }
+publishedAt: '2022-08-04T11:10:39+00:00'
+updatedAt: '2023-12-02T21:01:55+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Repeater Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/repeater'
+nextLink:
+  text: 'Single Block Creation Process'
+  href: '/theme-redone/gutenberg-blocks-framework/single-block-creation-process'
+---
+
+import { CodeBlock } from '../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../components/ThemeRedone/ImageWithCaption';
+
+# TRB CLI
+
+<p><strong>TRB-CLI</strong> is a handy Node.js CLI that automates the process of managing blocks in a theme-redone theme. Instead of manually creating new blocks, and copying and renaming files, you can do just that with a single simple command.</p>
+<p>To learn how to manually create a new block, read the <a href="/theme-redone/gutenberg-blocks-framework/single-block-creation-process/">Single Block Creation Process</a> page.</p>
+<hr />
+<h2><strong>Installation</strong></h2>
+<ul>
+<li>Install the <strong>trb-cli </strong>package globally via the <code>npm install trb-cli -g</code> command.</li>
+<li>Verify that the package was installed successfully by running the <code>trb</code> command; This command lists all the available trb-cli commands. If that&#8217;s the case, you are all set up.</li>
+</ul>
+<hr />
+<h2><strong>Usage and Commands</strong></h2>
+<p>To be able to use the <strong>TRB CLI </strong>you should be inside the root of the theme-redone theme from inside the terminal.</p>
+<p>Commands will only run if the CLI detects that it&#8217;s called from the theme root which it verifies by the presence of the <code className="language-json">"name": "theme-redone"</code> line inside the theme&#8217;s package.json, and a few other checks.</p>
+<hr />
+<h2><strong>Main Commands</strong></h2>
+<ul>
+<li><code>trb add &lt;kebab-case-block-name&gt;</code><br />
+Creates a new block with the desired name (must be in kebab-case)</li>
+<li><code>trb remove &lt;kebab-case-block-name&gt;</code><br />
+Removes the existing block</li>
+<li><code>trb rename &lt;kebab-case-block-name-original&gt; &lt;kebab-case-block-name-renamed&gt;</code><br />
+Renames selected block</li>
+<li><code>trb copy &lt;kebab-case-block-name-copy-from&gt; &lt;kebab-case-block-name-copy-to&gt;</code><br />
+Copies selected block into a new block with the desired name</li>
+</ul>
+<hr />
+<p>There are a few more commands that you can find out about by running either only the <code>trb</code> command or the <code>trb help</code> one.</p>

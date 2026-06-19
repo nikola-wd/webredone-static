@@ -1,0 +1,154 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/editsidebar-js'
+title: 'EditSidebar.js - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to render additional field controls inside the admin edit screen.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: 'EditSidebar.js', href: '/theme-redone/gutenberg-blocks-framework/block-structure/editsidebar-js' }
+publishedAt: '2022-07-12T17:45:10+00:00'
+updatedAt: '2023-12-02T21:15:52+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'EditMain.js'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js'
+nextLink:
+  text: 'view.latte'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/view-latte'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# EditSidebar.js
+
+<p>This file is very similar to the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js/">EditMain.js</a> one.</p>
+<p>The difference, however, is that EditSidebar.js is an optional file, and EditMain.js is not. Another difference is that this file is used to render the fields in the sidebar area of the block in the admin UI, while the EditMain.js renders them in the main area of the block.</p>
+<h2>Here&#8217;s an example block.</h2>
+<CodeBlock
+  language={"json"}
+  fileName={"[block-dir]/model.json"}
+  code={`{
+  "block_meta": {
+    "BLOCK_REGISTER_NAME": "example-section-block",
+    "BLOCK_TITLE": "Example Section Block",
+    "keywords": ["example", "editsidebar"],
+    "hasSidebar": true,
+    "hasExample": true
+  },
+  "attributes": {
+    "title": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "label": "Title"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+    "text": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "variation": "rich",
+        "label": "Text"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+
+    "inspector_bg": {
+      "type": "object",
+      "field_meta": {
+        "type": "select",
+        "options": [
+          { "label": "White", "value": "bg-white" },
+          { "label": "Silver", "value": "bg-silver" }
+        ],
+        "label": "Background Color",
+        "help": "Select Control Help text"
+      },
+      "default": {
+        "value": "bg-white"
+      }
+    },
+    "inspector_padding_top": {
+      "type": "object",
+      "field_meta": {
+        "type": "select",
+        "options": [
+          { "label": "100px", "value": "padd-t-100" },
+          { "label": "50px", "value": "padd-t-50" },
+          { "label": "0px", "value": "padd-t-0" }
+        ],
+        "label": "Padding Top",
+        "help": "Select Control Help text"
+      },
+      "default": {
+        "value": "padd-t-50"
+      }
+    },
+    "inspector_padding_btm": {
+      "type": "object",
+      "field_meta": {
+        "type": "select",
+        "options": [
+          { "label": "100px", "value": "padd-b-100" },
+          { "label": "50px", "value": "padd-b-50" },
+          { "label": "0px", "value": "padd-b-0" }
+        ],
+        "label": "Padding Bottom",
+        "help": "Select Control Help text"
+      },
+      "default": {
+        "value": "padd-b-50"
+      }
+    }
+  }
+}`}
+/>
+<p>On line 6, we see that this example block&#8217;s model.json file contains the <code className="language-json">"hasExample"</code> property (under &#8220;block_meta&#8221;) that&#8217;s set to true.</p>
+<p>This is needed if we want to use the EditSidebar.js file.</p>
+<p>If we then take a look at the fields defined under the &#8220;attributes&#8221; property, we see that there are two &#8220;regular&#8221; fields, and then 3 fields prefixed with <code className="language-json">"inspector_"</code>. Only those with the <code className="language-json">"inspector_"</code> prefix will be rendered in the sidebar.</p>
+<h3 className="mt40">Let&#8217;s take a look at the EditSidebar.js code now.</h3>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[block-dir]/EditSidebar.js"}
+  code={`import TrDefaultFieldsHandlerSidebar from '../../components/block-elements/TrDefaultFieldsHandlerSidebar'
+
+const { __ } = wp.i18n
+const { InspectorControls } = wp.blockEditor
+const { PanelBody } = wp.components
+
+const EditSidebar = (props) => {
+  return (
+    <InspectorControls>
+      <PanelBody
+        className="tr-sidebar-fields"
+        title={__('Additional Controls', 'tr_blocks')}
+      >
+        <TrDefaultFieldsHandlerSidebar data={{ ...props }} />
+      </PanelBody>
+    </InspectorControls>
+  )
+}
+
+export default EditSidebar`}
+/>
+<p>On line 14, we see the <code className="language-jsx">&lt;TrDefaultFieldsHandlerSidebar /&gt;</code> component. Similarly to how the <code className="language-jsx">&lt;TrDefaultFieldsHandler /&gt;</code> component from the <code><a href="/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js/">EditMain.js</a></code> file will loop over all the fields that are not prefixed with &#8220;inspector_&#8221; and render them in the main area of the block, this component will do the opposite; It will loop over all the fields whose names are prefixed with <code className="language-json">"inspector_"</code> and render them in the sidebar area of the block.</p>
+<div className="mt40">
+<h3>This is the admin UI for the block that we get based on the model.json Schema from above.</h3>
+</div>
+<ImageWithCaption
+  src={"/images/theme-redone/EditSidebar-js-file-example-theme-redone.jpg"}
+  alt={"EditSidebar.js admin UI example | Gutenberg Inspector Controls"}
+  width={1194}
+  height={442}
+/>
+<div className="note">
+<p>We advise using this file and <code className="language-json">"inspector_"</code> prefixed fields for additional controls for the block (background color, padding, color, and similar); And using the main area (fields without the prefix), for the main controls (fields) responsible for the content itself.</p>
+</div>

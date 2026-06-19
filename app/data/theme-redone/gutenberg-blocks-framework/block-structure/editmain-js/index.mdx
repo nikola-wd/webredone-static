@@ -1,0 +1,59 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js'
+title: 'EditMain.js - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to render field controls inside the block in the admin edit screen.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: 'EditMain.js', href: '/theme-redone/gutenberg-blocks-framework/block-structure/editmain-js' }
+publishedAt: '2022-07-08T14:35:29+00:00'
+updatedAt: '2023-12-02T21:16:08+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'controller.php'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/controller-php'
+nextLink:
+  text: 'EditSidebar.js'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/editsidebar-js'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# EditMain.js
+
+<p>EditMain.js file is responsible for building the admin UI for the block (and its fields) based on the Schema written in the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/"><code>model.json</code> file</a>.</p>
+<h2 className="mt40"><strong>How does this work?</strong></h2>
+<div className="block-wrap">
+<h3><strong>Let&#8217;s take a look at the code of this file</strong></h3>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[block-dir]/EditMain.js"}
+  code={`import TrDefaultFieldsHandler from '../../components/block-elements/TrDefaultFieldsHandler'
+
+const EditMain = (props) => {
+const { className } = props
+
+  return (
+    <div className={\`\${className}\`}>
+      <TrDefaultFieldsHandler data={{ ...props }} />
+    </div>
+  )
+}
+
+export default EditMain`}
+/>
+<p>Each newly created block will have this same code.</p>
+<p>We have a <code className="language-jsx">&lt;TrDefaultFieldsHandler /&gt;</code> that&#8217;s responsible for interpreting the model.json schema and automatically building the admin UI.</p>
+<p>If you take a look at the source code for the <code className="language-jsx">&lt;TrDefaultFieldsHandler /&gt;</code> component, you will see that it loops over the Schema and then uses the <code className="language-jsx">&lt;TrField /&gt;</code> component to appropriately give us the correct field for each field Schema defined in the model.json file.</p>
+<p>Now, this automated building process of the fields is what we would use most of the time, and we would almost never need to touch the EditMain.js file. But, since this is all just React, and knowing what the <code className="language-jsx">&lt;TrDefaultFieldsHandler /&gt;</code> component does behind the curtains, we can just remove this component and build the layout as we please, using the <code className="language-jsx">&lt;TrField /&gt;</code> components straight in this file.</p>
+<p className="mt40">Here&#8217;s a quick example for this:</p>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-edit-main-custom-code-example.jpg"}
+  alt={"theme-redone EditMain.js custom code example"}
+  width={1047}
+  height={1094}
+/>
+</div>

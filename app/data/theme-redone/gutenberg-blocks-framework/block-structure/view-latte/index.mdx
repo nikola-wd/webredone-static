@@ -1,0 +1,98 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/view-latte'
+title: 'view.latte - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to render saved fields values on the front end via latte templates.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: 'view.latte', href: '/theme-redone/gutenberg-blocks-framework/block-structure/view-latte' }
+publishedAt: '2022-07-06T10:35:35+00:00'
+updatedAt: '2023-12-02T21:13:38+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'EditSidebar.js'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/editsidebar-js'
+nextLink:
+  text: 'View.js'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/view-js'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# view.latte
+
+<p>This is the file that we use to build the front end and show the data from the fields defined in model.json and then populated in the admin screen.</p>
+<p>Gutenberg has two ways of rendering blocks on the front end: via PHP and via JS. Our primary way of handling this is via PHP, or more specifically via the latte templating engine from the view.latte file.</p>
+<p>There are scenarios where you&#8217;d want to do it via JS. If that&#8217;s the case, you would use the view.js file. Read more about those scenarios on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/view-js/">view.js page</a>.</p>
+<div className="note mt40">
+<p>We suggest reading the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json</a> and<a href="/theme-redone/gutenberg-blocks-framework/block-structure/controller-php/"> controller.php</a> pages before continuing</p>
+</div>
+<div className="block-wrap mt40">
+<h3 id="rendering-the-block"><strong>Rendering the block on the front-end</strong></h3>
+<p>Let&#8217;s say that we&#8217;ve defined 3 fields in our model.json file:</p>
+<ul>
+<li><strong>title </strong>&#8211; rich text field</li>
+<li><strong>text </strong>&#8211; regular text field</li>
+<li><strong>button </strong>&#8211; CTA component field</li>
+</ul>
+<p>The part of the code responsible for defining these fields in model.json would look like this.</p>
+<CodeBlock
+  language={"json"}
+  fileName={"[block-dir]/model.json"}
+  code={`...
+"title": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "variation": "rich",
+    "label": "Title"
+  },
+  "default": {
+    "text": ""
+  }
+},
+"text": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "label": "Text"
+  },
+  "default": {
+    "text": ""
+  }
+},
+"button": {
+  "type": "object",
+  "field_meta": {
+    "type": "cta",
+    "label": "Button"
+  },
+  "default": {
+    "title": "",
+    "url": "",
+    "target": false
+  }
+},
+...`}
+/>
+<p>To show the values of these fields on the front-end, this is how we might write our view.latte code.</p>
+<CodeBlock
+  language={"latte"}
+  fileName={"[block-dir]/view.latte"}
+  code={`<section class="some-section-class">
+  <h1 n:ifcontent>
+    {$title['text']|noescape}
+  </h1>
+  <p n:ifcontent>
+    {$text['text']}
+  </p>
+  {tr_a($button, "btn btn--brand")}
+</div>`}
+/>
+<p>For the h1 and p tags, we are using latte&#8217;s <code>n:ifcontent</code> that will just not render anything if the fields are undefined or their values empty.</p>
+<p>The h1 tag also uses <a href="https://latte.nette.org/en/filters" target="_blank" rel="noopener">latte&#8217;s filter</a> <code>|noescape</code>. Since our <code>title</code> field is a RichText that allows formatting such as bolding, inserting links, etc, we must use the |noescape to properly render the HTML for all that formatting.</p>
+<p>The button field (CTA component), is handled a bit differently. See how we are not using anything similar to <code>n:ifcontent</code> to check if this field is properly populated. We are using the <a href="/theme-redone/theme-functions/tr_a-link-helper/">tr_a helper function</a> to do all this, and more for us.</p>
+</div>

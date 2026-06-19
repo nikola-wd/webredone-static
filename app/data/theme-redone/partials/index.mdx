@@ -1,0 +1,57 @@
+---
+slug: '/theme-redone/partials'
+title: 'Partials - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to organize and reuse code with latte partials to avoid repetition'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Partials', href: '/theme-redone/partials' }
+publishedAt: '2022-03-20T01:01:18+00:00'
+updatedAt: '2023-12-02T20:59:10+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Header & Footer Files'
+  href: '/theme-redone/header-footer-files'
+nextLink:
+  text: 'Theme Functions'
+  href: '/theme-redone/theme-functions'
+---
+
+# Partials
+
+Partials in the context of theme-redone, are reusable pieces of code that live inside `[theme-root]/views/parts/` directory.
+
+To include them in the template we are working with, we would use the latte’s `include`, along with the `tr_part('partial-name')` helper function. So, if the partial’s name is ‘partial-name’, we would include it like so: `{include tr_part('partial-name')}`.
+
+---
+
+## **Example Use Case**
+
+In the screenshot below, we have two files open. The one on the left-hand side is the partial file called `post-card.latte` and as described above, it lives in the `[theme-root]/views/parts/` directory.
+
+In the file on the right-hand side, we are inside a custom WP_Query loop, from which we are including the `post-card` partial on line 19.
+
+<ImageWithCaption
+  src="/images/theme-redone/partials-folder-example-theme-redone.jpg"
+  alt="theme-redone partials use-case example"
+  width={1212}
+  height={586}
+/>
+
+<HighlightBox>
+In the example above we are not using any arguments along with the include, but it’s worth mentioning that is, of course, possible with latte, and allows us to work with dynamic partials.
+
+Here’s a quick example.
+</HighlightBox>
+
+Here, we are including a partial called `hero`, and passing two arguments: `headline`, and `background_dark`.<br />
+Feel free to visit [latte’s official documentation website](https://latte.nette.org/en/tags#toc-include) to learn more.
+
+<CodeBlock
+  language="latte"
+  code={`{include
+  tr_part('hero'),
+  headline: $example_headline,
+  background_dark: true
+}`}
+/>

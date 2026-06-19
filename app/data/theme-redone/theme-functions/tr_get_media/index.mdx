@@ -1,0 +1,108 @@
+---
+slug: '/theme-redone/theme-functions/tr_get_media'
+title: 'tr_get_media - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_get_media - helper function to render images and SVGs faster async or sync'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_get_media', href: '/theme-redone/theme-functions/tr_get_media' }
+publishedAt: '2022-04-14T20:45:11+00:00'
+updatedAt: '2023-12-02T20:56:45+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'tr_get_soc_name'
+  href: '/theme-redone/theme-functions/tr_get_soc_name'
+nextLink:
+  text: 'tr_posted_on'
+  href: '/theme-redone/theme-functions/tr_posted_on'
+---
+
+# tr_get_media
+
+tr_get_media is a helper function that makes it easier to render images and SVGs synchronously or asynchronously.
+
+It accepts two arguments:
+
+`tr_get_media($media, $async)`
+
+- $media can be either a path string to the image/SVG or an associative array containing “src” and “alt” (alt is optional) properties.
+- $async – Boolean. Default is false and when omitted renders the image synchronously. When set to true, it renders it asynchronously.
+
+---
+
+## **Passing a string as the first argument**
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media('source.unsplash.com/500x500')}
+{* Will render an image from a third-party website. *}`}
+/>
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media('image1.png')} 
+{* Will render [theme-root]/assets/img/image1.png located in theme assets. *}`}
+/>
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media('people/image1.jpg')}
+{* Will render [theme-root]/assets/img/people/image1.png located in theme assets.*} `}
+/>
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media('http://localhost/theme_redone/wp-content/uploads/2022/05/African-savanna-elephant.jpg')}
+{* Will render the image from the media uploads directory. *}`}
+/>
+
+<HighlightBox>
+If any of the paths above would be replaced with a path to the SVG file, the function would then copy the contents of that SVG file and paste them in HTML where the function is called
+
+If we add a second argument (true) to the function, the image/SVG would load asynchronously after the DOMContentLoaded
+</HighlightBox>
+
+---
+
+## **Passing an associative array as the first argument**
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media([
+  'src' => 'source.unsplash.com/500x500',
+  'alt' => 'This is alt text'
+])}
+{* Will render an image from a third-party website with the alt attribute. *}`}
+/>
+
+The associative array format would work for all the examples above (SVGs, obviously, would not have an alt attribute).
+
+---
+
+<HighlightBox>
+When images are loaded asynchronously, we will get this snippet of HTML:
+
+<CodeBlock
+  language="html"
+  code={`<div 
+  class="tr-img-wrap-outer" 
+  style="--size-w-original:500;--size-h-original: 333;"
+>
+  <div class="tr-img-wrap">
+    <img 
+      class="js-img-lazy" 
+      src="" 
+      data-img-src="[path-to-the-image.format]" 
+      alt="[alt text if provided]"
+    />
+  </div>
+</div>`}
+/>
+
+The JS will swap the src with a path from the “data-img-src” attribute.
+
+We are also getting the image dimensions on the backend and passing them as CSS variables in order to prevent CLS (content jumping).
+
+We have used the `height: 0; padding-bottom: [height-in-percents]%` hack here to preserve the aspect ratio of the image (Similar to how Next.js handles async loading of images).
+</HighlightBox>

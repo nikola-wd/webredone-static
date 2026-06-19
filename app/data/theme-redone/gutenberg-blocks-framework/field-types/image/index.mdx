@@ -1,0 +1,165 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/image'
+title: 'Image Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Image Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Image Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/image' }
+publishedAt: '2022-05-01T20:32:05+00:00'
+updatedAt: '2023-12-02T21:06:53+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Color Picker'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/color-picker'
+nextLink:
+  text: 'Video Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/video'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Image Field Type
+
+<h2><strong>Renders an Image Selector component inside the block.</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;image&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"image"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json-file/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"bg_img": {
+  "type": "object",
+  "field_meta": {
+    "type": "image",
+    "label": "Background Image"
+  },
+  "default": {
+    "src": "",
+    "id": null
+  }
+}`}
+/>
+<p>This snippet of code will generate an Image Selector. The field name will be &#8220;bg_img&#8221;, its label will be &#8220;Background Image&#8221; and by default, it won&#8217;t have a selected image.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-image-field-example.gif"}
+  alt={"Image Field Type example | theme-redone"}
+  width={986}
+  height={1008}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the <code>"src"</code> property that&#8217;s present inside the &#8220;default&#8221; object, and additionally, <code>"alt"</code>, that will be added automatically.<br />
+In latte, it would look something like this.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<img 
+  src="{$bg_img['src']}" 
+  alt="{$bg_img['alt']}" 
+/>`}
+/>
+<div className="note">
+<p>We have a helper function that we can use to render images and SVGs in an easier and more standardized way.</p>
+<p>In this case, we would use it like this:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{tr_get_media($bg_img)}`}
+/>
+<p>Check out the <a href="/theme-redone/theme-functions/tr_get_media/">tr_get_media page</a> to learn more about this helper function.</p>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the field_meta properties we saw above, Image Field Type has a few more additional and optional field_meta properties.</p>
+<ol>
+<li><code>include_subtype</code></li>
+<li><code>size</code></li>
+<li><code>allowedTypes</code></li>
+<li><code>help</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a></li>
+<li><code>col</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a></li>
+</ol>
+<hr />
+<h4><strong>include_subtype</strong> property</h4>
+<p>If present, this property should have a value of true. Besides the <code>"src"</code>, and <code>"alt"</code> that we get on the front-end, we will now also get the <code>"subtype"</code> property, which will show us the type of the uploaded image.</p>
+<CodeBlock
+  language={"json"}
+  code={`"bg_img": {
+  "type": "object",
+  "field_meta": {
+    "type": "image",
+    "label": "Background Image",
+    "include_subtype": true
+  },
+  "default": {
+    "src": "",
+    "id": null
+  }
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/image-field-type-subtype-property.jpg"}
+  alt={"Subtype Property of the Image Field Type | theme-redone"}
+  width={1260}
+  height={150}
+/>
+<p>We could use this data to conditionally render something, for example.</p>
+<hr />
+<h4><strong>size</strong> property</h4>
+<p>In case we have defined custom sizes for cropping the images that we upload, we can use this field to get the desired size. By default, this field will save and return the path to the originally uploaded image.</p>
+<p>Let&#8217;s say we have defined a custom size by the name of &#8220;thumbnail&#8221;, which crops the image to <code>150px x 150px</code>.</p>
+<p>We can get that size like this:</p>
+<CodeBlock
+  language={"json"}
+  code={`"bg_img": {
+  "type": "object",
+  "field_meta": {
+    "type": "image",
+    "label": "Background Image",
+    "size": "thumbnail"
+  },
+  "default": {
+    "src": "",
+    "id": null
+  }
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/cropped-image-property-theme-redone.jpg"}
+  alt={"Getting the custom defined size of the uploaded image screenshot | Image Field theme-redone"}
+  width={1261}
+  height={150}
+/>
+<hr />
+<h4><strong>allowedTypes</strong> property</h4>
+<p>By default (if we don&#8217;t define this property), we would be able to select images in any format (png, jpeg, gif, SVG, etc&#8230;).</p>
+<p>By using it, we can limit the formats that could be used. It accepts an array of the mime types, and it could look something like this.</p>
+<CodeBlock
+  language={"json"}
+  code={`"bg_img": {
+  "type": "object",
+  "field_meta": {
+    "type": "image",
+    "label": "Background Image",
+    "allowedTypes": ["image/svg+xml", "image/gif"]
+  },
+  "default": {
+    "src": "",
+    "id": null
+  }
+}`}
+/>
+<p>We can see the list of all the mime types on this <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types" target="_blank" rel="noopener">MDN&#8217;s page</a>, but here&#8217;s a short list of the ones that we would usually need as a reference.</p>
+<ol>
+<li><code>”image/jpeg”</code></li>
+<li><code>”image/png”</code></li>
+<li><code>”image/gif”</code></li>
+<li><code>”image/webp”</code></li>
+<li><code>”image/svg+xml”</code></li>
+</ol>
+</div>
+</div>

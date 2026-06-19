@@ -27,7 +27,7 @@ export const HomeWhyWebredone = () => {
             'Tested and proven process that helps us deliver',
             "We've been doing this since 2014, and we're in for the long run",
             'Clear communication and defined expectations is half a project done',
-          ].map((text) => (
+          ].map(text => (
             <div key={text} className="flex-1">
               <div className="flex h-full items-center bg-white rounded-[5px] px-[40px] py-[70px] text-[22px] font-extrabold text-brand xl:px-10 xl:text-[20px] lg:p-[30px] lg:text-[17px] lg:hyphens-auto md:w-full md:text-center">
                 {text}

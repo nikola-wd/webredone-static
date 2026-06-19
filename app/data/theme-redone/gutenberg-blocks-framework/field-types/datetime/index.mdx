@@ -1,0 +1,73 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/datetime'
+title: 'DateTime Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s DateTime Field to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'DateTime Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/datetime' }
+publishedAt: '2022-07-18T14:17:01+00:00'
+updatedAt: '2023-12-02T21:07:32+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Range Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/range'
+nextLink:
+  text: 'Checkbox Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/checkbox'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# DateTime Field Type
+
+<h2><strong>Renders Gutenberg&#8217;s DateTimePicker component inside the block.</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;datetime&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"datetime"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"event_date_and_time": {
+  "type": "object",
+  "field_meta": {
+    "type": "datetime",
+    "label": "Event Date and Time",
+  },
+  "default": {
+    "value": null
+  }
+}`}
+/>
+<p>This snippet of code will generate a simple DateTime control. The field name will be &#8220;event_date_time&#8221;, its label will be &#8220;Event Date and Time&#8221; and it will have a value of null (no date and time selected) by default.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-field-type-datetime-gutenberg.jpg"}
+  alt={"Gutenberg DateTimePicker component theme-redone screenshot"}
+  width={1011}
+  height={467}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the same property that&#8217;s present inside the &#8220;default&#8221; object; <code>"value"</code>, in this case.<br />
+In latte, it would look something like this.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<div n:ifcontent>{$event_date_time['value']|date:'j. n. Y'}</div>`}
+/>
+<p>Note that we need to use latte&#8217;s <code>|date</code> filter to properly format the datetime.</p>
+<p>To learn more about the formatting options that you can use, check the <a href="https://www.php.net/manual/en/datetime.format.php" target="_blank" rel="noopener">DateTime::format page</a> from the official PHP documentation.</p>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the field_meta properties we saw above, DateTime Field Type has only two optional properties that all root level Field Types can have.</p>
+<ol>
+<li><code>help</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a></li>
+<li><code>col</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a></li>
+</ol>
+</div>

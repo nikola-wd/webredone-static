@@ -1,0 +1,225 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/object-selector'
+title: 'Object Selector Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Object Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Object Selector Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/object-selector' }
+publishedAt: '2022-05-01T20:32:28+00:00'
+updatedAt: '2023-12-02T21:06:21+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'CTA Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/cta'
+nextLink:
+  text: 'Repeater Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/repeater'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Object Selector Field Type
+
+<h2><strong>Renders a custom TrObjectSelector component inside the block</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;object_selector&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"object_selector"</span></code></p>
+<div className="note mt40 mb40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<p>This field type will render a select field that will allow you to search for and select either one post (from one or more defined post types) or one term (from one or more defined taxonomies).</p>
+<div id="schema-minimum" className="block-wrap mb40 mt40">
+<h3><strong>Minimum Schema required to create the field (example)</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`...
+"post": {
+  "type": "object",
+  "field_meta": {
+    "type": "object_selector",
+    "object_type": "post",
+    "objects": ["posts"],
+    "label": "Post"
+  },
+  "default": {
+    "id": null,
+    "title": ""
+  }
+}
+...`}
+/>
+<p>This snippet of code will generate an object_selector control. The field name will be &#8220;post&#8221;, its label will be &#8220;Post&#8221; and it will not have anything selected by default. This particular example will make it possible for us to search for, and select one post of the &#8220;post&#8221; post type.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/object-selector-simple-example.gif"}
+  alt={"Object Selector Field Type simple example | theme-redone"}
+  width={1027}
+  height={518}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>One way of rendering the selected post from the example above would be by using its id to select a post (post&#8217;s fields that we need). For example.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<div
+  n:if="isset($post['id'])"
+> 
+  {var $post_id = $post['id']}
+  {var $post_permalink = get_the_permalink($post_id)}
+  <h2 n:ifcontent>{$post['title']}</h2>
+  <a href="{$post_permalink}">
+    Read More
+  </a>
+</div>`}
+/>
+</div>
+<hr />
+<div id="properties" className="block-wrap">
+<h3><strong>field_meta properties</strong></h3>
+<p>Besides the optional properties <code>help</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a>), and <code>col</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>), this field type has a few more field_meta required and optional properties.</p>
+<p>Those properties are:</p>
+<ol>
+<li><a className="code-link" href="#property-object_type"># <code>object_type</code></a> &#8211; required (string &#8220;post&#8221; or &#8220;term&#8221;)</li>
+<li><a className="code-link" href="#property-objects"># <code>objects</code></a> &#8211; required (array)</li>
+<li><a className="code-link" href="#property-placeholder"># <code>placeholder</code></a> &#8211; optional (string)</li>
+<li><a className="code-link" href="#property-selected_object_label"># <code>selected_object_label</code></a> &#8211; optional (string)</li>
+</ol>
+<hr />
+<h4 id="property-object_type"><strong>object_type</strong></h4>
+<p><strong>object_type</strong> property determines whether we are searching for a post (any specified post type) or a term (any specified taxonomy). This is a required property. Two possible values are &#8220;<strong>post</strong>&#8221; and &#8220;<strong>term</strong>&#8220;.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "post",
+...`}
+/>
+<p>or</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "term",
+...`}
+/>
+<hr />
+<h4 id="property-objects"><strong>objects</strong></h4>
+<p><strong>objects</strong> property expects an array of post types or taxonomies that we want to use to fetch and select from.</p>
+<p>Here are a few examples of how this can be set up.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "post",
+"objects": ["posts"]
+...`}
+/>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "post",
+"objects": ["pages"]
+...`}
+/>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "post",
+"objects": ["posts", "pages"]
+...`}
+/>
+<p>or, in the case of taxonomies:</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "term",
+"objects": ["tags"]
+...`}
+/>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "term",
+"objects": ["categories"]
+...`}
+/>
+<CodeBlock
+  language={"json"}
+  code={`...
+"object_type": "term",
+"objects": ["tags", "categories"]
+...`}
+/>
+<p>It&#8217;s worth noting that &#8220;posts&#8221;, &#8220;pages&#8221;, &#8220;tags&#8221;, and &#8220;categories&#8221; are the URL parts of the REST-API. Setting &#8220;objects&#8221; to &#8220;post&#8221;, for example, will not work, because the slug for the &#8220;post&#8221; post type in WP REST-API is <code>[site-root]/wp-json/wp/v2/posts</code>.</p>
+<p>We need to use the correct endpoints for this field to work. They can, of course, be referenced here: <code>[site-root]/wp-json/wp/v2</code>.</p>
+<p>It&#8217;s also important to expose all the custom post types and taxonomies to the WP REST-API if you want to use them via this field.</p>
+<hr />
+<h4 id="property-placeholder"><strong>placeholder</strong></h4>
+<p><strong>placeholder</strong> is an optional property that we can define to show a placeholder text inside the search input, that will be visible before we select the object.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"placeholder": "Please select a term",
+...`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-object-selector-placeholder-property.jpg"}
+  alt={"webredone - object selector placeholder property"}
+  width={1032}
+  height={171}
+/>
+<hr />
+<h4 id="property-selected_object_label"><strong>selected_object_label</strong></h4>
+<p><strong>selected_object_label</strong> is an optional property that we can define to replace the default &#8220;Selected Object: &#8221; string shown in the footer left-hand side of this field.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"selected_object_label": "Selected Term",
+...`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-object-selector-selected_object_label-property.jpg"}
+  alt={"Selected Object Label property of the object_selector field type example"}
+  width={1030}
+  height={170}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h3 id="multi-select"><strong>Multi-Select</strong></h3>
+<p>If you need to support selecting multiple posts or terms, the way to do it would be to have a Repeater Field, with an Object Selector Field as its child.</p>
+<p>Purposely, we do not have the multi-select feature enabled on this field because if we use the mentioned Repeater approach, we gain more flexibility as the selected posts/terms can be rearranged as needed.</p>
+<p>Here is a simple example of this approach, or read more about the <a href="/theme-redone/gutenberg-blocks-framework/field-types/repeater/">Repeater Field Type here</a>.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"posts": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Posts",
+    "subfields": {
+      "post": {
+        "type": "object",
+        "field_meta": {
+          "type": "object_selector",
+          "object_type": "post",
+          "objects": ["posts"],
+          "label": "Post"
+        },
+        "default": {
+          "id": null,
+          "title": ""
+        }
+      }
+    }
+  },
+  "default": []
+}
+...`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/webredone-object-selector-multi-select-example.jpg"}
+  alt={"object-selector-multi-select-example-theme-redone-wordpress-theme-starter"}
+  width={1037}
+  height={643}
+/>
+</div>

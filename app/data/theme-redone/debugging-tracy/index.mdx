@@ -1,0 +1,110 @@
+---
+slug: '/theme-redone/debugging-tracy'
+title: 'Debugging & Tracy - Theme Redone WordPress Starter Theme'
+description: "Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to use Nette's Tracy debugger to catch and resolve PHP bugs early."
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Debugging & Tracy', href: '/theme-redone/debugging-tracy' }
+publishedAt: '2022-03-20T01:02:23+00:00'
+updatedAt: '2023-12-02T21:18:48+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'SCSS and JS compilation/bundling'
+  href: '/theme-redone/scss-and-js-compilation-bundling'
+nextLink:
+  text: 'Plans for the Future'
+  href: '/theme-redone/plans-for-the-future'
+---
+
+import { CodeBlock } from '../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../components/ThemeRedone/ImageWithCaption';
+
+# Debugging & Tracy
+
+<p>Theme Redone uses <a href="https://tracy.nette.org/en/">Nette&#8217;s Tracy Debugger</a> out of the box. It is imported and defined in the <code>[theme-root]/php-inc/latte.php</code> file, where the Latte engine is initialized as well.</p>
+<p>Before going live, we suggest either commenting out or removing these 2 lines:</p>
+
+<CodeBlock
+  language={"php"}
+  code={`use Tracy\\Debugger;
+Debugger::enable();`}
+/>
+
+<hr />
+<h2><strong>Here&#8217;s a quick demo of how it&#8217;s used, and for more info, we encourage you to read their official documentation.</strong></h2>
+<h3><strong>Catching bugs early</strong></h3>
+<p>In the case of syntax or logic errors, Tracy would show a screen such as the one below. For this example we made a mistake not writing the closing ) parenthesis for the <code>the_content()</code> WordPress function.</p>
+
+<CodeBlock
+  language={"latte"}
+  code={`<div class="content">
+  {the_content(}
+</div>`}
+/>
+
+<p>Error screen thrown by Tracy:</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/tracy-debugger-error-screen-example.jpg"}
+  alt={"Tracy Debugger error screen example"}
+  width={1902}
+  height={970}
+/>
+
+<hr />
+<h3><strong>Logging</strong></h3>
+<p>When it comes to logging, we have two options with Tracy.</p>
+<ul>
+<li>Logging in-place &#8211; <code>dump()</code> function</li>
+<li>Logging to the Tracy debug bar &#8211; <code>bdump()</code> function</li>
+</ul>
+<p>We&#8217;ll use the same simple example for both cases.</p>
+<p>Let&#8217;s say we have this array that we want to log (It might be coming from the database).</p>
+
+<CodeBlock
+  language={"latte"}
+  code={`{var $test_arr = [
+  [
+    'id' => 1,
+    'name' => 'Jane Doe'
+  ],
+  [
+    'id' => 2,
+    'name' => 'John Doe'
+  ]
+]}`}
+/>
+
+<p>To log this array in place, we would use Tracy&#8217;s <code>dump()</code> function like so.</p>
+
+<CodeBlock
+  language={"latte"}
+  code={`{do dump($test_arr)}`}
+/>
+
+<p>This would be the result of calling the <code>dump()</code> function.</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/tracy-debugger-dump-function-example.jpg"}
+  alt={"Tracy dump function example | theme-redone"}
+  width={1277}
+  height={440}
+/>
+
+<hr />
+<p>To log to Tracy&#8217;s debug bar, we would call the <code>bdump()</code> function.</p>
+
+<CodeBlock
+  language={"latte"}
+  code={`{do bdump($test_arr)}`}
+/>
+
+<p>Now, the logged array would be shown inside Tracy&#8217;s debug bar, like so.</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/tracy-debugger-bdump-function-example.jpg"}
+  alt={"Tracy's bdump function example"}
+  width={1123}
+  height={700}
+/>

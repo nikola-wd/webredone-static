@@ -1,0 +1,86 @@
+---
+slug: '/theme-redone/theme-functions/tr_get_soc_name'
+title: 'tr_get_soc_name - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_get_soc_name helper function that extracts the social media name from links'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_get_soc_name', href: '/theme-redone/theme-functions/tr_get_soc_name' }
+publishedAt: '2022-04-14T18:52:36+00:00'
+updatedAt: '2023-12-02T20:56:27+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'tr_social_share'
+  href: '/theme-redone/theme-functions/tr_social_share'
+nextLink:
+  text: 'tr_get_media'
+  href: '/theme-redone/theme-functions/tr_get_media'
+---
+
+# tr_get_soc_name
+
+<CodeBlock language="latte" code={`{tr_get_soc_name($soc_media_link)}`} />
+
+## **Returns the social media name based on the URL provided, or false if nothing matches**
+
+Supported platforms (return values) are:
+
+1. `'facebook'`
+2. `'instagram'`
+3. `'twitter'`
+4. `'youtube'`
+5. `'linkedin'`
+6. `'pinterest'`
+7. `false`
+
+<div className="block-wrap mt40" id="twitter-example">
+
+### **Twitter example**
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_soc_name('https://twitter.com/webredone')} 
+{* returns string 'twitter' *}`}
+/>
+
+</div>
+
+<h3 id="use-case"><strong>Use Case</strong></h3>
+
+We might want to loop the `$soc_links` array so that we can get the social media name and match it to an existing social media icon.
+
+Let’s say we have these icons: `soc-icn-twitter.svg`, `soc-icn-facebook.svg`, and `soc-icn-instagram.svg` under `[theme-root]/assets/svg/`.
+
+If the looped item’s URL is “https://twitter.com/webredone”, we would get the string `'twitter'`, which we can then use to get the icon.
+
+<div className="block-wrap mt40" id="complete-example">
+
+### **Here’s the complete example of this:**
+
+<CodeBlock
+  language="latte"
+  code={`{var $soc_links = [
+  'https://www.facebook.com/webredone',
+  'https://twitter.com/webredone',
+  'https://www.instagram.com/webredone/'
+]}
+
+{* We could get the $soc_links from an ACF field, for example *}
+
+{foreach $soc_links as $soc_icn_link}
+  {var $soc_name = tr_get_soc_name($soc_icn_link)}
+  <a href="{$soc_icn_link}">
+    {tr_get_media("soc-icn-{$soc_name}.svg")}
+  </a>
+{/foreach}`}
+/>
+
+#### **What we do here is.**
+
+1. We loop the `$soc_links` array, that would come from the back-end,
+2. Then, we get the social media name based on the current URL
+3. In the end, we call `tr_get_media()` with social media name.<br />
+   This function handles images and SVGs; Read more about it [here](/theme-redone/theme-functions/tr_get_media/).
+
+</div>

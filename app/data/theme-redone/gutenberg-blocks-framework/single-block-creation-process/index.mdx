@@ -1,0 +1,50 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/single-block-creation-process'
+title: 'Single Block Creation Process - Theme Redone WP Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to create a custom Gutenberg block in Theme Redone WP Starter.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Single Block Creation Process', href: '/theme-redone/gutenberg-blocks-framework/single-block-creation-process' }
+publishedAt: '2022-03-20T00:56:44+00:00'
+updatedAt: '2023-12-02T21:02:13+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'TRB CLI'
+  href: '/theme-redone/gutenberg-blocks-framework/trb-cli'
+nextLink:
+  text: 'Premade Blocks'
+  href: '/theme-redone/gutenberg-blocks-framework/premade-blocks'
+---
+
+import { CodeBlock } from '../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../components/ThemeRedone/ImageWithCaption';
+
+# Single Block Creation Process
+
+<p>Inside <code>[theme-root]/gutenberg/blocks/</code> there is a directory (block) called <code>new-block-blueprint</code>.</p>
+<p>This block serves as a base from which we copy files to create new blocks, and it shouldn&#8217;t be renamed or deleted.</p>
+<p>To manage blocks (create/rename/remove), we suggest using the <a href="/theme-redone/gutenberg-blocks-framework/trb-cli/"><strong>trb-cli</strong></a> helper that automates and speeds up the process.</p>
+<p>Below we&#8217;ll explain how to manually manage blocks, and this is exactly what the trb-cli helper does behind the scenes.</p>
+<hr />
+<h2 id="creating-new-block"><strong>Creating a new block</strong></h2>
+<p>Let&#8217;s say we want to create a new block with the name &#8220;<strong>homepage-hero</strong>&#8221; (note that it needs to be in kebab-case).</p>
+<p>Here are the steps:</p>
+<ol>
+<li>Inside the blocks/ directory, create a new folder called &#8220;homepage-hero&#8221;</li>
+<li>Copy all the files from the new-block-blueprint folder and paste them to the newly created folder (block)</li>
+<li>Open the &#8220;homepage-hero&#8221;&#8216;s <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json file</a> and on the line where it says BLOCK_REGISTER_NAME, write the same name as the name of the folder (homepage-hero)</li>
+<li>Now open the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/_editor-scss/"><code>_editor.scss</code></a> file of the same block, and replace <code>.tr-block-wrap--BLOCK_NAME_HERE</code> with <code>.tr-block-wrap--homepage-hero</code></li>
+<li>Open <code>[theme-root]/gutenberg/scss/blocks-backend.scss</code> file and add a new line like this: <code>@import '../blocks/homepage-hero/_editor';</code></li>
+<li>Finally, open the <code>[theme-root]/gutenberg/core/blocks_array.json</code> file and add a new entry to the blocks_array array, <code>"homepage-hero"</code>.</li>
+</ol>
+<hr />
+<h2 id="renaming-removing-new-block"><strong>Renaming or removing a block</strong></h2>
+<p>Based on the creation steps explained above, this should be self-explanatory.</p>
+<p>For renaming a block, you would rename everything that says &#8220;homepage-hero&#8221; to the new desired name.</p>
+<p>For deleting, you would delete the &#8220;homepage-hero&#8221; folder, and remove it in all the files that are listed above.</p>
+<div className="note">
+<p>Whatever method you used (manually or via the CLI), will only work if you have started the <code>npm start</code> command from the root of the theme that watches for file changes and compiles.</p>
+<p>Or, you can do all of this without that command running, but at the end of the process, you would run either the <code>npm run build:dev</code> or the <code>npm run build:prod</code> to compile everything.</p>
+</div>

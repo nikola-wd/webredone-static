@@ -1,0 +1,38 @@
+---
+slug: '/theme-redone/theme-functions/tr_posted_on'
+title: 'tr_posted_on - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_posted_on - helper function to render the publish date of a post faster.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_posted_on', href: '/theme-redone/theme-functions/tr_posted_on' }
+publishedAt: '2022-04-16T10:18:57+00:00'
+updatedAt: '2023-12-02T20:55:25+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'tr_get_media'
+  href: '/theme-redone/theme-functions/tr_get_media'
+nextLink:
+  text: 'tr_posted_by'
+  href: '/theme-redone/theme-functions/tr_posted_by'
+---
+
+# tr_posted_on
+
+<CodeBlock language="latte" code={`{tr_posted_on($post_id, $with_last_updated)}`} />
+
+## **Prints the publish date, and optionally the date when the post was modified as well**
+
+### **Arguments:**
+
+1. `$post_id`. If we are using this function inside our custom loops. We need to pass the ID of the post. Optional, Type: INT or false, Default: false.
+2. `$with_last_updated`. Whether we should also print the last updated date. Optional, Type: boolean, Default: false.
+
+<HighlightBox className="mt40 mb20">
+The format of the date that we use is the one that we can set under `wp-admin/settings/general/Date Format`
+</HighlightBox>
+
+In a scenario where we are using this function from inside a custom get_posts loop, we need to provide  `$post_id` as the first argument.
+
+When used from inside the main WP loop, we don’t need to provide it.

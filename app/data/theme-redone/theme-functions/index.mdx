@@ -1,0 +1,134 @@
+---
+slug: '/theme-redone/theme-functions'
+title: 'Theme Functions - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - A set of useful helper functions to speed up your development workflow.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+publishedAt: '2022-03-20T00:58:49+00:00'
+updatedAt: '2023-12-02T20:57:19+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Partials'
+  href: '/theme-redone/partials'
+nextLink:
+  text: 'tr_a'
+  href: '/theme-redone/theme-functions/tr_a-link-helper'
+---
+
+# Theme Functions
+
+## A Set of Useful Helper Functions
+
+All of the functions are located in the  `[theme_root]/php-inc/theme-functions.php` file.
+
+---
+
+### **tr_a**
+
+Makes it easier to work with links.
+
+<CodeBlock language="latte" code={`{tr_a($link_object)}`} />
+
+[Read More](/theme-redone/theme-functions/tr_a-link-helper/)
+
+---
+
+### **tr_is_ie**
+
+Detects IE browser.
+
+<CodeBlock language="latte" code={`{tr_is_ie()}`} />
+
+[Read More](/theme-redone/theme-functions/tr_is_ie/)
+
+---
+
+### **tr_hex_to_rgb**
+
+Converts HEX to RGB.
+
+<CodeBlock language="latte" code={`{tr_hex_to_rgb($hex)}`} />
+
+[Read More](/theme-redone/theme-functions/tr_hex_to_rgb/)
+
+---
+
+## **tr_social_share**
+
+Generates a Social Media share link.
+
+<CodeBlock language="latte" code={`{tr_social_share($soc_name)}`} />
+
+[Read More](/theme-redone/theme-functions/tr_social_share/)
+
+---
+
+### **tr_get_soc_name**
+
+Returns detected Social Media name string.
+
+<CodeBlock language="latte" code={`{tr_get_soc_name($soc_media_link)}`} />
+
+[Read More](/theme-redone/theme-functions/tr_get_soc_name/)
+
+---
+
+### **tr_get_media**
+
+Makes it easier to work with images and SVGs.
+
+<CodeBlock
+  language="latte"
+  code={`{tr_get_media($img_arr_or_path, $async_boolean)}`}
+/>
+
+[Read More](/theme-redone/theme-functions/tr_get_media/)
+
+---
+
+### **tr_posted_on**
+
+Prints the publish date.
+
+<CodeBlock
+  language="latte"
+  code={`{tr_posted_on($post_id, $with_last_updated)}`}
+/>
+
+[Read More](/theme-redone/theme-functions/tr_posted_on/)
+
+---
+
+### **tr_posted_by**
+
+Prints the author’s name.
+
+<CodeBlock language="latte" code={`{tr_posted_by($author_id)}`} />
+
+[Read More](/theme-redone/theme-functions/tr_posted_by/)
+
+---
+
+### **tr_log**
+
+Wrapper around the var_dump function.
+
+<CodeBlock language="latte" code={`{tr_log($some_var)}`} />
+
+---
+
+### **tr_log_i**
+
+Inline wrapper around the var_dump function.
+
+<CodeBlock language="latte" code={`{tr_log_i($some_var)}`} />
+
+---
+
+### **tr_part**
+
+Used to include latte partials without manually concatenating the full path to the file.
+
+<CodeBlock language="latte" code={`{tr_part($partial_name)}`} />

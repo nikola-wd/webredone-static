@@ -1,0 +1,42 @@
+---
+slug: '/theme-redone/assets-folder'
+title: 'Assets Folder - Theme Redone WordPress Starter Theme'
+description: 'Learn about the assets folder structure and how to organize images and SVGs in Theme Redone.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Assets Folder', href: '/theme-redone/assets-folder' }
+publishedAt: '2024-10-01'
+updatedAt: '2024-10-15'
+category: 'Documentation'
+prevLink:
+  text: 'Files Structure'
+  href: '/theme-redone/files-structure'
+nextLink:
+  text: 'Why Latte as a Templating Engine'
+  href: '/theme-redone/why-latte-as-a-templating-engine'
+---
+
+# Assets Folder
+
+All the images and SVGs should go into corresponding subdirectories of the assets folder.
+
+<ImageWithCaption
+  src="/images/theme-redone/theme-redone-assets-folder-wordpress.jpg"
+  alt="Assets folder theme redone WordPress | WebRedone"
+  width={401}
+  height={299}
+  className="w-full my-6"
+/>
+
+The 2 reasons why you should always keep theme-related assets in this folder are:
+
+1. Consistency
+2. Because of a useful utility function `tr_get_media`, that we can use to easily display images/SVGs on our pages.
+
+### **Quick example of the tr_get_media function**
+
+<CodeBlock language="latte" code={"{tr_get_media('logo.svg', true)}"} />
+
+In this example, tr_get_media will asynchronously get an SVG from the assets/svg/ directory. If we omit the “true” as the second argument, it will just print the SVG synchronously.<br />
+Read more about tr_get_media and other utility functions that you can use on the [Theme Functions page](/theme-redone/theme-functions).

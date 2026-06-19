@@ -1,0 +1,35 @@
+---
+slug: '/theme-redone/theme-functions/tr_posted_by'
+title: 'tr_posted_by - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_posted_by - helper function to render the author name of a post faster.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_posted_by', href: '/theme-redone/theme-functions/tr_posted_by' }
+publishedAt: '2022-08-05T11:30:45+00:00'
+updatedAt: '2023-12-02T20:55:42+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'tr_posted_on'
+  href: '/theme-redone/theme-functions/tr_posted_on'
+nextLink:
+  text: 'Important Disclaimer'
+  href: '/theme-redone/important-disclaimer'
+---
+
+# tr_posted_by
+
+<CodeBlock language="latte" code={`{tr_posted_on($author_id)}`} />
+
+## **Prints the author’s name.**
+
+Tries to print first_name and last_name first. If they are not set, defaults to display_name.
+
+### **Arguments:**
+
+1. `$author_id`. If we are using this function inside our custom loops. We need to pass the author’s ID. Optional, Type: INT or false, Default: false.
+
+In a scenario where we are using this function from inside a custom get_posts loop, we need to provide  `$author_id`.
+
+When used from inside the main WP loop, we don’t need to provide it.

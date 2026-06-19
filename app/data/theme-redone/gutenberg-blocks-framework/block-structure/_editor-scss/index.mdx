@@ -1,0 +1,62 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/_editor-scss'
+title: '_editor.scss - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Optional admin CSS that will change block''s appearance in the edit screen.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: '_editor.scss', href: '/theme-redone/gutenberg-blocks-framework/block-structure/_editor-scss' }
+publishedAt: '2022-05-24T21:19:14+00:00'
+updatedAt: '2023-12-02T21:16:41+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'frontend.js'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/frontend-js'
+nextLink:
+  text: 'example.jpg'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/example-jpg'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# _editor.scss
+
+<p>This file is <a href="#editor-optional">optional</a>. If used, this is where we would write admin SCSS code specific to the block.</p>
+<p>Theme-Redone&#8217;s Field Types are standardized and have a uniform look and feel in the back-end.<br />
+Inside the editor, they would look something like this (depending on the schema defined in the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/"><code>model.json</code></a> file).</p>
+<ImageWithCaption
+  src={"/images/theme-redone/wordpress-starter-theme-redone-block-example.jpg"}
+  alt={"WordPress Theme Starter Theme Redone Block Example"}
+  width={827}
+  height={785}
+/>
+<div className="block-wrap">
+<h2><strong>Where to import the &#8220;_editor.scss&#8221; file?</strong></h2>
+<p>If used, this file should be imported in <code>blocks-backend.scss</code> that lives inside the <code>[theme-root]/gutenberg/scss/</code> directory.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/blocks-backend-include-css-file.jpg"}
+  alt={"Theme Redone blocks backend include css file example"}
+  width={1126}
+  height={484}
+/>
+<div className="note mt40">
+<p>If you are using our <code>trb-cli</code> (&#8220;Theme Redone Blocks CLI&#8221;), this file will be created and handled automatically upon each block creation/rename/removal.</p>
+<p>To learn more, go ahead and read the <a href="/theme-redone/gutenberg-blocks-framework/trb-cli/">trb-cli page</a>.</p>
+</div>
+</div>
+<hr />
+<div id="editor-optional" className="block-wrap">
+<h2><strong>Why we would use this file?</strong></h2>
+<p>One of the scenarios for using this file is, for example, if we want to modify what the fields of a particular block look like inside the editor.</p>
+<p>Another use-case would be if we want to build something completely custom. Here&#8217;s what we did in one of the projects built with theme-redone, that we can use as an example here: We are developing a block that has a graphic whose position depends on what the admin sets using the block&#8217;s fields (for example using a Range Field-Type).</p>
+<p>Inside the <code>EditMain.js</code> or <code>EditSidebar.js</code> file, we could import an SVG, and in its inline style attribute, we could pass CSS variables for positions X and Y that we get from the corresponding two fields. Then, inside <code>_editor.scss</code> we would use these variables to create a simple &#8220;preview&#8221; of this feature that the admin would see in the editor.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/custom-admin-styles-theme-redone.gif"}
+  alt={"Custom Admin Styles for a block feature | wordpress starter theme redone"}
+  width={1537}
+  height={684}
+/>
+</div>

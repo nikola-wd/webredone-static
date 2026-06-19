@@ -1,0 +1,93 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/number'
+title: 'Number Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Number Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Number Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/number' }
+publishedAt: '2022-05-01T20:30:24+00:00'
+updatedAt: '2023-12-02T21:06:37+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Freeform'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/freeform'
+nextLink:
+  text: 'Range Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/range'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Number Field Type
+
+<h2><strong>Renders a number control inside the block.</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;number&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"number"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"text"}
+  code={`"number_field": {
+  "type": "object",
+  "field_meta": {
+    "type": "number",
+    "label": "Number Field"
+  },
+  "default": {
+    "value": 0
+  }
+}`}
+/>
+<p>This snippet of code will generate a simple input control (type=&#8221;number&#8221;) for managing number data. The field name will be &#8220;number_field&#8221;, its label will be &#8220;Number Field&#8221; and it will be zero by default.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-number-field-example.jpg"}
+  alt={"Number Field Type example | theme-redone"}
+  width={1029}
+  height={194}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the same property that&#8217;s present inside the &#8220;default&#8221; object; <code>"value"</code>, in this case.<br />
+In latte, it would look something like this.</p>
+<CodeBlock
+  language={"text"}
+  code={`<p>{$number_field['value']}</p>`}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Optional field_meta properties</strong></h3>
+<p>Besides the field_meta properties we saw above, number Field Type has a few optional field_meta properties.</p>
+<p>Those properties are:</p>
+<ol>
+<li><code>min</code></li>
+<li><code>max</code></li>
+<li><code>step</code></li>
+<li><code>help</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a></li>
+<li><code>col</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a></li>
+</ol>
+<h4><strong>min</strong>, <strong>max</strong>, and <strong>step</strong> properties</h4>
+<p>Since this field type renders an input of the number type, if present, these three properties will just be used as HTML attributes for that input field. They are self-explanatory, and their values should be of the number type.</p>
+<CodeBlock
+  language={"text"}
+  code={`"number_field": {
+  "type": "object",
+  "field_meta": {
+    "type": "number",
+    "label": "Number Field"
+    "min": 10
+    "max": 100
+    "step": 2
+  },
+  "default": {
+    "value": 0
+  }
+}`}
+/>
+</div>

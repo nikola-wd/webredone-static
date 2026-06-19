@@ -1,0 +1,128 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types'
+title: 'Field Types - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - A list of Field Types that can be used to assemble a custom Gutenberg block.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+publishedAt: '2022-03-20T01:00:08+00:00'
+updatedAt: '2023-12-02T21:12:49+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'example.jpg'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/example-jpg'
+nextLink:
+  text: 'Text Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/text'
+---
+
+import { CodeBlock } from '../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../components/ThemeRedone/ImageWithCaption';
+
+# Field Types
+
+<div className="note mb40">
+<p>In this article, we will be using the terms <strong>&#8220;field&#8221;</strong> and <strong>&#8220;field type&#8221;</strong> interchangeably. We are referring to the same thing &#8211; the field that will be rendered inside the block on the edit screen. The only difference is that, when we say field type, we are referring to the structure of the field that will be rendered.</p>
+</div>
+<p>Field Types are controls (inputs) for various data types that appear in the editor as part of the Gutenberg block.<br />
+We use those fields to control the data that we will show on the front-end.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/field-types-example.jpg"}
+  alt={"Field Types Example Screenshot"}
+  width={1023}
+  height={630}
+/>
+<p>In the example image above, a block named &#8220;Main Cta&#8221;, is comprised of these three fields: Title, Content, and Button.</p>
+<ol>
+<li>The Title field is of type <code>"text"</code> and we use it to handle short pieces of text.</li>
+<li>The Content field is also of the type <code>"text"</code>, but is a variation that shows a textarea instead of an input.</li>
+<li>The &#8220;Open in new tab?&#8221; field is of the type <code>"toggle"</code> and returns a boolean that we can use for conditionals on the front-end.</li>
+</ol>
+<div className="note mb40">
+<p>Usually when we say field, we have one specific field. In the case of a Button, which is of <code>"cta"</code> field type, we are displaying three fields, that form one single control (field or field group). We design the cta field type specifically like this because we don&#8217;t want to repeat ourselves every time we need a field for the link that we will be displaying on the front-end.</p>
+</div>
+<h2><strong>How does a field get created?</strong></h2>
+<p>Each field that appears in a block shown in the editor is a combination of two things: a <strong>React component</strong> and a<strong> Schema</strong>.</p>
+<div className="block-wrap">
+<h3><strong>React Component</strong></h3>
+<p>React code that is responsible for building a field is a pre-written piece of code that accepts various arguments based on which it renders a desired field in the editor.</p>
+<p>In most cases, this will be automatic, and we won&#8217;t need to ever look at or refactor this code. What we should focus on is the <a href="#field-type-schema"><strong>Schema</strong></a> part of the field.</p>
+<p>But, just as a sneak peek, and for the example purposes, here&#8217;s how the part of the <code>TrText</code> component (renders the Field of the type <code>"text"</code>) will look like.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/field-type-text-example-theme-redone.jpg"}
+  alt={"Theme Redone | Field Type Text Example Snippet from the TrText component"}
+  width={896}
+  height={926}
+/>
+</div>
+<hr />
+<div id="field-type-schema" className="block-wrap">
+<h3><strong>Schema</strong></h3>
+<p>Field Schema is a snippet of code written in <code>JSON</code> format, that behind the scenes is used to pass arguments to appropriate components and build and render logic &amp; UI for the desired field type.</p>
+<p>This piece of code should be written in a <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json file</a> of the corresponding block.</p>
+<p>All of the available field types have corresponding schemas that are 90% the same, with a few variations.<br />
+Let&#8217;s take schemas for rendering a text field and a cta field as an example, and compare them.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/schemas-for-text-and-cta-field-types-screenshot-theme-redone.jpg"}
+  alt={"Schemas for Text and Cta field types screenshot | theme-redone"}
+  width={689}
+  height={664}
+/>
+<p>In the screenshot above we see two highlighted blocks of code; Those are the schemas that will be responsible for rendering two fields of types <code>text</code> and <code>cta</code>, in that order.</p>
+<p>Right away, we can see that they are mostly the same (all of our fields are written with standardized schemas).<br />
+Each schema that we define will be at minimum be made up of these pieces:</p>
+<ol>
+<li><strong>Key of the object</strong>. In this example, &#8220;title&#8221; and &#8220;cta&#8221;.</li>
+<li><strong>&#8220;type&#8221;: &#8220;object&#8221;</strong> as the property of the object.<br />
+(All our schemas will have this property, as it takes a role in the automatic parsing logic that takes place behind the scenes).</li>
+<li><strong>&#8220;field_meta&#8221; key,</strong> and its value in the format of an object.</li>
+<li><strong>&#8220;default&#8221; key</strong>, and its value in the format of an object.</li>
+</ol>
+<div className="cells">
+<div className="cell">
+<p><strong>The key of the schema</strong> is what we will be using on the front-end to render the saved data.</p>
+</div>
+<div className="cell">
+<p>Inside the <strong>field_meta</strong> property&#8217;s value object, we write the properties (some mandatory, some optional), that are used to identify and render a matching React component.</p>
+<p><strong>&#8220;type&#8221;</strong> property is mandatory, and in these two examples we see that we are using &#8220;text&#8221; and &#8220;cta&#8221;.<br />
+<strong>&#8220;label&#8221;</strong> property is also mandatory, and it is responsible for rendering the human-readable label for the field.</p>
+<p>On the contrary, the <strong>&#8220;help&#8221;</strong> property defined in the cta field&#8217;s example is optional, and if present will be responsible for rendering the help text tooltip that appears when we hover on the &#8220;?&#8221; icon in the above example.</p>
+<p>In the <a href="/theme-redone/gutenberg-blocks-framework/field-types/text/">text schema</a> example, right below the type, we see a <strong>&#8220;text_type&#8221;</strong>.</p>
+<p>This can be either: <code>"short"</code>, <code>"long"</code> or <code>"rich"</code>.<br />
+For example, &#8220;short&#8221; renders a text input, and &#8220;long&#8221; renders a textarea.</p>
+</div>
+<div className="cell">
+<p><strong>&#8220;default&#8221; property</strong> is used to define the field&#8217;s default values and will differ based on the field type we are defining.</p>
+<p>In the examples above, we see that for the field of type &#8220;text&#8221;, we only have one default property, which is <code>"text"</code>.</p>
+<p>On the other hand, for the cta example, we have three properties: <code>"title"</code>, <code>"url"</code>, and <code>"target"</code>.</p>
+<p>We also use these default property keys to render the field&#8217;s data on the front-end.<br />
+Here&#8217;s the example of rendering the title and cta fields&#8217; data.</p>
+</div>
+</div>
+<h3><strong>Rendering title field data</strong></h3>
+<CodeBlock
+  language={"latte"}
+  code={`<h1>{$title['text']}</h1>`}
+/>
+<h3><strong>Rendering cta field data</strong></h3>
+<CodeBlock
+  language={"latte"}
+  code={`<a
+  href="{$cta['url']}"
+  {if $cta['target']}
+    target="_blank"
+  {/if}
+>
+  {$cta['title']}
+</a>`}
+/>
+<p>or, a bit more concisely, via our <a href="/theme-redone/theme-functions/tr_a-link-helper/"><code className="language-php">tr_a()</code></a> helper function:</p>
+<CodeBlock
+  language={"latte"}
+  code={`{tr_a($cta)}`}
+/>
+</div>
+<hr />
+<p>For each of theme-redone&#8217;s field types, we&#8217;ve created separate articles where you can see how and where to use them, and how to define their schemas. We suggest you start with the <a href="/theme-redone/gutenberg-blocks-framework/field-types/text/">Text Field Type</a>.</p>

@@ -1,0 +1,83 @@
+---
+slug: '/theme-redone/why-latte-as-a-templating-engine'
+title: 'Why Latte as a Templating Engine - Theme Redone WP Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Custom WordPress Starter theme with fast and secure Latte templating engine.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - {
+      name: 'Why Latte as a Templating Engine',
+      href: '/theme-redone/why-latte-as-a-templating-engine',
+    }
+publishedAt: '2022-03-20T00:55:07+00:00'
+updatedAt: '2023-12-02T20:54:39+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Assets Folder'
+  href: '/theme-redone/assets-folder'
+nextLink:
+  text: 'WordPress Template Files'
+  href: '/theme-redone/wordpress-template-files'
+---
+
+# Why Latte as a Templating Engine
+
+When it comes to using templating engines in PHP, we have various solutions. Blade, Twig, Latte, Plates, Volt, to name a few.
+
+We opted to use Latte because it’s fast, reliable, and very easy to integrate with WordPress. Also, the company that built Latte, Nette, also has a great PHP debugger called Tracy, which really goes well with Latte, and helps tremendously with PHP and WordPress debugging.
+
+It’s light, syntax is really clean and easy to learn with the help of a very well written [documentation](https://latte.nette.org/en/guide).
+
+<ImageWithCaption
+  src="/images/theme-redone/latte-intro-theme-redone.jpg"
+  alt="theme-redone-wordpress-starter-latte-intro-text"
+  width={787}
+  height={353}
+/>
+
+### **PHP / Latte comparison for the same block of code**
+
+#### **PHP**
+
+<CodeBlock
+  language="php"
+  code={`<?php if (!empty($items)): ?>
+  <?php $counter = 1; ?>
+  <ul>
+  <?php foreach ($items as $item): ?>
+    <li id="item-<?php echo $counter++; ?>">
+      <?php
+        echo htmlSpecialChars(mb_convert_case($item, MB_CASE_TITLE)); 
+      ?>
+    </li>
+  <?php endforeach; ?>
+  </ul>
+<?php endif; ?>`}
+/>
+
+#### **Latte**
+
+<CodeBlock
+  language="latte"
+  code={`<ul n:if="!empty($items)">
+  <li n:foreach="$items as $item" id="item-{$iterator->counter}">{$item|capitalize}</li>
+</ul>
+`}
+/>
+
+---
+
+### **Here’s an example of a really useful helper that doesn’t print if the content is undefined or falsy.**
+
+#### **PHP**
+
+<CodeBlock
+  language="php"
+  code={`<?php if (!empty($title)): ?>
+  <h2><?php echo $title; ?></h2>
+<?php endif; ?>`}
+/>
+
+#### **Latte**
+
+<CodeBlock language="latte" code={`<h2 n:ifcontent>{$title}</h2>`} />

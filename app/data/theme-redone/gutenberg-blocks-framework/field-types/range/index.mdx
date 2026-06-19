@@ -1,0 +1,74 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/range'
+title: 'Range Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Range Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Range Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/range' }
+publishedAt: '2022-05-01T20:32:55+00:00'
+updatedAt: '2023-12-02T21:05:10+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Number Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/number'
+nextLink:
+  text: 'DateTime Field Type'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/datetime'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Range Field Type
+
+<h2><strong>Renders Gutenberg&#8217;s RangeControl component inside the block.</strong></h2>
+<p>This Field Type can be used for multiple purposes, some of which might be: Controlling the padding of an element, rendering numbers on the front-end but limiting what numbers an admin could use within a range, controlling transforms on elements&#8230; The list goes on.</p>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;range&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"range"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"range_field_example": {
+  "type": "object",
+  "field_meta": {
+    "type": "range",
+    "label": "Range Slider Example"
+    "min": 0
+    "max": 100
+    "step": 10
+  },
+  "default": {
+    "value": 0
+  }
+}`}
+/>
+<p>This snippet of code will generate Gutenberg&#8217;s RangeControl component for managing number data. The field name will be &#8220;range_field_example&#8221;, its label will be &#8220;Range Slider Example&#8221; and it will be zero by default.</p>
+<div className="note mb40">
+<p>If we compare this field type to the previous three, we see that, besides the <code>type</code> and <code>label</code> properties, we need <code>min</code>, <code>max</code>, and <code>step</code> properties for this field to work.</p>
+</div>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-range-field-example.gif"}
+  alt={"Range Field Type example | theme-redone"}
+  width={1026}
+  height={193}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the same property that&#8217;s present inside the &#8220;default&#8221; object; <code>"value"</code>, in this case.</p>
+<p>In latte, it would look something like this.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<p>{$range_field_example['value']}</p>`}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the optional properties <code>help</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a>), and <code>col</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>), this field type doesn&#8217;t have its own optional properties at this point.</p>
+</div>

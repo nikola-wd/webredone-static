@@ -3,6 +3,7 @@ import { Montserrat, Raleway } from 'next/font/google';
 import '../globals.css';
 import { MainMenu } from '../components/layout/MainMenu';
 import { Footer } from '../components/layout/Footer';
+import { ThemeProvider } from '../contexts/ThemeContext';
 
 const montserrat = Montserrat({
   variable: '--font-montserrat',
@@ -33,9 +34,11 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${raleway.variable} antialiased`}
       >
-        <MainMenu />
-        <main>{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <MainMenu />
+          <main>{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

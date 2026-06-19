@@ -1,0 +1,50 @@
+---
+slug: '/theme-redone/getting-started'
+title: 'Getting Started - Theme Redone WordPress Starter Theme'
+description: 'Getting started with Theme Redone.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Getting Started', href: '/theme-redone/getting-started' }
+publishedAt: '2022-03-20'
+updatedAt: '2023-12-02'
+category: 'Documentation'
+prevLink:
+  text: 'Intro'
+  href: '/theme-redone'
+nextLink:
+  text: 'What problems does theme_redone solve?'
+  href: '/theme-redone/what-problems-does-theme-redone-solve'
+---
+
+# Getting Started
+
+[On GitHub](https://github.com/webredone/theme-redone/)
+
+**Dependencies:**
+
+1. **PHP** (version: ^7.4)
+2. **composer** (version: ^2.0.2)
+3. **Node.js** (Node version: 14.19.1)
+4. **gulp-CLI** (Gulp 4)
+
+---
+
+[Download the Theme](https://github.com/webredone/theme-redone/archive/refs/heads/main.zip)
+
+1. Download and install the latest version of the theme
+2. At the root of the theme, there is a “**theme_redone_global_config.json**” file. Replace “**localhost/theme-redone**” with the name of your project from htdocs “**localhost/[PROJECT-FOLDER-NAME]**” (This makes sure browser-sync connects to the correct project)
+3. From the terminal (from inside the root directory of the theme) run composer install and afterward npm install to install the PHP and JS dependencies. (Make sure Node version 14.19.1 is used. We suggest using NVM to manage Node versions)<br />Install the [**TRB CLI**](/theme-redone/gutenberg-blocks-framework/trb-cli/) package globally ( `npm i -g @webredone/trb-cli` ) to scaffold blocks faster.
+4. In WordPress, activate the theme
+5. If you want to enable SVG uploads to the media folder, install the [**svg-support**](https://wordpress.org/plugins/svg-support/) plugin
+6. To start the compiler and make it watch for file changes, simply run the **npm start** command from the terminal
+7. Once the project is finished and ready to be deployed, run **npm run build:prod** to optimize CSS and javascript files.
+
+---
+
+<HighlightBox>
+  <p>
+    <strong>Note:</strong> Throughout the docs, we will be using XAMPP as the
+    local environment for the examples.
+  </p>
+</HighlightBox>

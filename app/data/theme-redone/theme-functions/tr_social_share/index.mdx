@@ -1,0 +1,53 @@
+---
+slug: '/theme-redone/theme-functions/tr_social_share'
+title: 'tr_social_share - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_social_share helper function to help you render multiple content share links'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_social_share', href: '/theme-redone/theme-functions/tr_social_share' }
+publishedAt: '2022-04-14T15:30:57+00:00'
+updatedAt: '2023-12-02T20:55:11+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'tr_hex_to_rgb'
+  href: '/theme-redone/theme-functions/tr_hex_to_rgb'
+nextLink:
+  text: 'tr_get_soc_name'
+  href: '/theme-redone/theme-functions/tr_get_soc_name'
+---
+
+# tr_social_share
+
+<CodeBlock language="latte" code={`{tr_social_share($soc_name)}`} />
+
+## **Generates a social media share link**
+
+Takes one of these four string options: `'facebook'` | `'twitter'` | `'linkedin'` | `'pinterest'` | `'email'` as an argument, and prints the link for sharing the current page.
+
+<div className="block-wrap mt40">
+
+<h3 id="example"><strong>Example</strong></h3>
+
+Here we are passing `'facebook'` as an argument. (Let’s assume we are on a “https://website.com/page/” page of our website)
+
+<CodeBlock
+  language="latte"
+  code={`<a href="{tr_social_share('facebook')}">
+  Share to Facebook
+</a>`}
+/>
+
+and it generates this piece of HTML for us:
+
+<CodeBlock
+  language="html"
+  code={`<a 
+  href="https://www.facebook.com/sharer/sharer.php?u=https://website.com/page/"
+>
+  Share to Facebook
+</a>`}
+/>
+
+</div>

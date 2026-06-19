@@ -1,0 +1,120 @@
+---
+slug: '/theme-redone/scss-and-js-compilation-bundling'
+title: 'SCSS and JS compilation/bundling - Theme Redone WP Starter'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - We use ESBuild to compile modern Javascript (Svelte, Vue, React) and SCSS.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'SCSS and JS compilation/bundling', href: '/theme-redone/scss-and-js-compilation-bundling' }
+publishedAt: '2022-03-20T01:32:16+00:00'
+updatedAt: '2023-12-02T20:58:32+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'SVG Handling'
+  href: '/theme-redone/svg-handling'
+nextLink:
+  text: 'Debugging & Tracy'
+  href: '/theme-redone/debugging-tracy'
+---
+
+import { CodeBlock } from '../../../components/ThemeRedone/CodeBlock';
+
+# SCSS and JS compilation/bundling
+
+<h2><strong>Theme Redone uses a combination of Gulp, SASS, EsBuild, and WebPack to compile and bundle CSS and JS. Here&#8217;s how it&#8217;s set up.</strong></h2>
+<ol>
+<li><strong>Gulp as a task runner<br /></strong> We use Gulp 4 to define and run various front-end and back-end tasks such as compilation, bundling, minification, CSS injecting and page refreshing (BrowserSync), error notifications, etc.</li>
+<li><strong>SASS (gulp-sass)<br /></strong> SCSS front-end and back-end compilation and minification.</li>
+<li><strong>WebPack (^5.0.0)<br /></strong> We use WebPack to compile back-end Javascript and JSX code required for the custom blocks.</li>
+<li><strong>EsBuild<br /></strong> EsBuild is used to compile all the front-end Javascript. By default, theme redone has support (optional) for compiling and using these libraries on the front-end: <strong>React 18, Svelte, Vue, and Petite-Vue.</strong></li>
+</ol>
+<hr />
+<h3><strong>The order in which CSS/JS files are enqueued (included on front-end)</strong></h3>
+<p>Theme Redone is a modular framework. Some CSS/JS files are included globally, and then, some are code-split (created for a specific block, and included only if that particular block is used on the page). This helps ship less code and improves site loading speed and Lighthouse results.</p>
+<hr />
+<h4><strong>Global scripts and stylesheets</strong></h4>
+<p>These are included before everything else and here we have scripts and styles responsible for the back-end and for front-end.</p>
+<h5><strong>back-end</strong></h5>
+<ol>
+<li><code>[theme-root]/prod/admin-style.css</code> &#8211; Responsible for CSS overwrites and writing custom admin stuff.</li>
+<li><code>[theme-root]/prod/blocks-backend.css</code> &#8211; Responsible for the looks of the admin blocks admin UI</li>
+<li><code>[theme-root]/prod/blocks.min.js</code> &#8211; Responsible for the back-end (editor) logic of blocks</li>
+</ol>
+<h5><strong>front-end</strong></h5>
+<ol>
+<li><code>[theme-root]/prod/critical.css</code> &#8211; Global critical CSS compiles to this file. (The file is not included via the <code>&lt;link rel=&quot;stylesheet&quot; /&gt;</code>. PHP reads from it and outputs the CSS in a <code>&lt;style&gt;</code> tag in <code>&lt;head&gt;</code>). Above the fold CSS should be considered for this file (Header styles for example).</li>
+<li><code>[theme-root]/prod/style.css</code> &#8211; Global CSS compiles to this file</li>
+<li><code>[theme-root]/prod/app.min.js</code>&#8211; Global front-end JS compiles to this file</li>
+</ol>
+<hr />
+<h4><strong>Code-split scripts and stylesheets</strong></h4>
+<h5><strong>CSS and JS shared between multiple blocks (dependencies)</strong></h5>
+<p>These are included right after the global scripts and styles.</p>
+<p>Can be defined in each block&#8217;s <code><a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json file</a></code></p>
+<p>Let&#8217;s say we have 2 blocks (&#8220;<strong>block-a</strong>&#8221; and &#8220;<strong>block-b</strong>&#8220;) that use the same styles and scripts (that we don&#8217;t want to duplicate, and instead want to write in one place and include only once).</p>
+<p>In each model.json of these 2 blocks, we can define their dependencies (shared styles and/or scripts). Like so.</p>
+
+<CodeBlock
+  language={"json"}
+  code={`{"block_meta": {
+    "BLOCK_REGISTER_NAME": "block-a",
+    "BLOCK_TITLE": "Block A",
+    ...
+    "deps": {
+      "css": ["shared-css-1", "shared-css-2"],
+      "js": ["shared-js-1"]
+    }
+  },
+  "attributes": {...}
+}`}
+/>
+
+<CodeBlock
+  language={"json"}
+  code={`{"block_meta": {
+    "BLOCK_REGISTER_NAME": "block-b",
+    "BLOCK_TITLE": "Block B",
+    ...
+    "deps": {
+      "css": ["shared-css-1"],
+      "js": ["shared-js-1"]
+    }
+  },
+  "attributes": {...}
+}`}
+/>
+
+<p><strong>Directories, where we would then create these files, would be:</strong></p>
+<ol>
+<li><code>[theme-root]/gutenberg/blocks_shared_css_and_js/css/</code> &#8211; Here we would create and write all the shared CSS files. So for the example above, we would create 2 files: <code>shared-css-1.scss</code> and <code>shared-css-2.scss</code>.</li>
+<li><code>[theme-root]/gutenberg/blocks_shared_css_and_js/js/</code> &#8211; Here we would create and write all the shared js files. So for the example above, we would create 1 file: <code>shared-js-1.js</code>.</li>
+</ol>
+<p>Note that the CSS must be written with the <code>.scss</code> extension and without &#8220;.min.scss&#8221; or something similar (the name should be the same as the name defined in model.json&#8217;s <code>block_meta</code>( <code>shared-css-1.scss</code> and <code>shared-css-2.scss</code>). Names are not important tho, we just need to follow this rule). The same rule applies to the js files. We wouldn&#8217;t create them as &#8220;some-file-name.min.js&#8221;. They need to end with only <code>.js</code> and need to have the same name as defined in the model.json&#8217;s <code>block_meta</code>.</p>
+<p>Theme Redone&#8217;s backend code will figure out what files need to be included and will include them only once, and only if the blocks depending on them exist on the page.</p>
+<p>Below we can see where these files would compile to.</p>
+<ol>
+<li><code>[theme-root]/prod/blocks-shared/shared-css-1.min.css</code></li>
+<li><code>[theme-root]/prod/blocks-shared/shared-css-2.min.css</code></li>
+<li><code>[theme-root]/prod/blocks-shared/shared-js-1.min.js</code></li>
+</ol>
+<hr />
+<h5><strong>Block-specific CSS and JS</strong></h5>
+<p>These are included after everything else.</p>
+<p>Each block will have two files: <code>frontend.js</code> and <code>frontend.scss</code>. In them, we would write CSS and JS needed only for the corresponding block.</p>
+<p>If we use the same block multiple times on a page, its CSS and JS files would only be included once.</p>
+<p>Blocks&#8217; <code>frontend.js</code> and <code>frontend.scss</code> files would compile here:</p>
+<ol>
+<li><code>[theme-root]/prod/block-specific/[block-name]/frontend.min.css</code></li>
+<li><code>[theme-root]/prod/block-specific/[block-name]/frontend.min.js</code></li>
+</ol>
+<hr />
+<h3><strong>Theme&#8217;s main CSS file</strong></h3>
+<p><code>[theme-root]/style.css</code> &#8211; Is used only for defining the theme meta. (Theme name, description, etc&#8230;).</p>
+<hr />
+<h3><strong>npm/yarn commands</strong></h3>
+<ol>
+<li><strong>npm start</strong> / <strong>yarn start</strong> &#8211; to start the server with BrowserSync and watch for file changes</li>
+<li><strong>npm run build:dev</strong> / <strong>yarn run build:dev</strong> &#8211; to build everything without minification</li>
+<li><strong>npm run build:prod</strong> / <strong>yarn run build:prod</strong> &#8211; to build and minify everything</li>
+</ol>
+<p>We are running all of this on NODE version 14.19.1.</p>

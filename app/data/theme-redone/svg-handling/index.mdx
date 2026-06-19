@@ -1,0 +1,29 @@
+---
+slug: '/theme-redone/svg-handling'
+title: 'SVG Handling - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - How Theme makes it possible to use SVGs that can be loaded asynchronously.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'SVG Handling', href: '/theme-redone/svg-handling' }
+publishedAt: '2022-03-20T00:59:14+00:00'
+updatedAt: '2023-12-02T20:57:38+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Lazy Loading'
+  href: '/theme-redone/lazy-loading'
+nextLink:
+  text: 'Theme Functions'
+  href: '/theme-redone/theme-functions'
+---
+
+import { CodeBlock } from '../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../components/ThemeRedone/ImageWithCaption';
+
+# SVG Handling
+
+<p>Theme Redone supports SVG ( uploading to media uploads, using it in on the front-end and handling via the <code className="language-php">tr_get_media()</code> function ). But, to enable this feature, go ahead and install the <a href="https://wordpress.org/plugins/svg-support/" rel="noopener" target="_blank">SVG Support plugin</a> by Benbodhi. </p>
+<p>We could&#8217;ve written our own implementation, but we opted for using this plugin instead, as it handles the SVG sanitization as well.</p>
+<div className="note mt40">
+<p>Note that on the plugin&#8217;s page you will see the information about using the &#8220;style-svg&#8221; class on img elements so that the plugin can automatically replace that image with the SVG code. Ignore this, as we are handling this via the <code className="language-php">tr_get_media()</code> function.</p>
+</div>

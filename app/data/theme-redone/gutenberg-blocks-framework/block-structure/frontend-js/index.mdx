@@ -1,0 +1,35 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/frontend-js'
+title: 'frontend.js - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Write block''s JS that will be conditionally loaded only if block is used.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: 'frontend.js', href: '/theme-redone/gutenberg-blocks-framework/block-structure/frontend-js' }
+publishedAt: '2022-07-18T13:35:16+00:00'
+updatedAt: '2023-12-02T21:15:20+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'frontend.scss'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/frontend-scss'
+nextLink:
+  text: '_editor.scss'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/_editor-scss'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# frontend.js
+
+<p>This file is optional. Most of the time, this is where we would write JS code specific to the block.</p>
+<p>&#8220;most of the time&#8221; because some scripts might be shared and written inside other files.</p>
+<p>If used, this file will be compiled to the <code>[theme-root]/prod/block-specific/[block-name]/frontend.min.js</code> file that will be automatically enqueued on the front-end if the block is used.<strong> (Note that even if we use the same block multiple times, this file will be enqueued only once)</strong>.</p>
+<hr />
+<p>To learn how to share JS between blocks, go to <a href="/theme-redone/scss-and-js-compilation-bundling/">this page</a>.</p>
+<div className="note mt40">
+<p>If you are using our <code>trb-cli</code> (&#8220;Theme Redone Blocks CLI&#8221;), this file will be created automatically upon each block creation.</p>
+<p>To learn more, go ahead and read the <a href="/theme-redone/gutenberg-blocks-framework/trb-cli/">trb-cli page</a>.</p>
+</div>

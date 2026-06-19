@@ -1,0 +1,201 @@
+---
+slug: '/theme-redone/simple-grid-system'
+title: 'Simple Grid System - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Flexbox and CSS variables based Grid system that takes a few lines of code.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Simple Grid System', href: '/theme-redone/simple-grid-system' }
+publishedAt: '2022-03-20T01:00:55+00:00'
+updatedAt: '2023-12-02T20:58:16+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Premade Blocks'
+  href: '/theme-redone/gutenberg-blocks-framework/premade-blocks'
+nextLink:
+  text: 'Javascript UI Elements & Classes'
+  href: '/theme-redone/javascript-ui-elements-classes'
+---
+
+import { CodeBlock } from '../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../components/ThemeRedone/ImageWithCaption';
+
+# Simple Grid System
+
+<p>At this point, grids can be created on the go using CSS Flexbox or Grid systems. So we believe that depending on / or creating grids that rely on predefined class names, is overkill.</p>
+<p>Instead, we created a utility for creating simpler grids, that works with the combination of Flexbox and CSS variables.</p>
+<p>This is all the SCSS that it needs.</p>
+<CodeBlock
+  language={"scss"}
+  code={`// Flex grid
+.f-row {
+  // --i-gap, --i-cols, --i-mb should be passed as inline variables to f-row
+  --cols: var(--i-cols, 2);
+  --gap: var(--i-gap, 0);
+  --mb: var(--i-mb, var(--gap));
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  width: calc(100% + var(--gap) * 1px);
+  margin-left: calc(var(--gap) * -0.5px);
+  margin-bottom: calc(var(--mb) * -1px);
+
+  .col {
+    width: calc((100% - (var(--gap) * var(--cols)) * 1px) / var(--cols));
+    margin-bottom: calc(var(--mb) * 1px);
+    margin-left: calc(var(--gap) * 0.5px);
+    margin-right: calc(var(--gap) * 0.5px);
+  }
+}`}
+/>
+<p>It works great as a helper for creating regular grids (multiple columns of the same size).</p>
+<p>Here are a few examples.</p>
+<hr />
+<style
+  id="flex-grid-examples"
+  dangerouslySetInnerHTML={{
+    __html: `.element-class-name{box-shadow: 0 0 0 1px var(--main-color);font-size: 12px;padding: 4px 8px;text-align: center;}@media(max-width:991px){.f-row--responsive-example{--cols:2;--gap:10}}@media(max-width:600px){.f-row--responsive-example{--cols:1}}`,
+  }}
+/>
+<div className="block-wrap">
+<h3><strong>Regular Grid Examples</strong></h3>
+<div className="f-row two-cols-custom" style={{"--i-cols": "3", "--i-gap": "15"}}>
+<div className="col">
+<div className="element-class-name">1</div>
+</div>
+<div className="col">
+<div className="element-class-name">2</div>
+</div>
+<div className="col">
+<div className="element-class-name">3</div>
+</div>
+<div className="col">
+<div className="element-class-name">4</div>
+</div>
+<div className="col">
+<div className="element-class-name">5</div>
+</div>
+<div className="col">
+<div className="element-class-name">6</div>
+</div>
+</div>
+<CodeBlock
+  language={"html"}
+  code={`<div 
+  class="f-row" 
+  style="--i-cols: 3; --i-gap: 15"
+>
+  <div class="col">
+    <div class="element-class-name">1</div>
+  </div>
+  <div class="col">
+    <div class="element-class-name">2</div>
+  </div>
+  <!-- ... -->
+  <div class="col">
+    <div class="element-class-name">6</div>
+  </div>
+</div><!-- f-row -->`}
+/>
+<h4><strong>Different Vertical Gap</strong></h4>
+<div className="f-row" style={{"--i-cols": "3", "--i-gap": "10", "--i-mb": "30"}}>
+<div className="col">
+<div className="element-class-name">1</div>
+</div>
+<div className="col">
+<div className="element-class-name">2</div>
+</div>
+<div className="col">
+<div className="element-class-name">3</div>
+</div>
+<div className="col">
+<div className="element-class-name">4</div>
+</div>
+<div className="col">
+<div className="element-class-name">5</div>
+</div>
+<div className="col">
+<div className="element-class-name">6</div>
+</div>
+</div>
+<CodeBlock
+  language={"html"}
+  code={`<div 
+  class="f-row" 
+  style="--i-cols: 3; --i-gap: 10; --i-mb: 30"
+>
+  <div class="col">
+    <div class="element-class-name">1</div>
+  </div>
+  <div class="col">
+    <div class="element-class-name">2</div>
+  </div>
+  <!-- ... -->
+  <div class="col">
+    <div class="element-class-name">6</div>
+  </div>
+</div><!-- f-row -->`}
+/>
+<h4><strong>Responsiveness</strong></h4>
+<div className="f-row f-row--responsive-example" style={{"--i-cols": "4", "--i-gap": "20"}}>
+<div className="col">
+<div className="element-class-name">1</div>
+</div>
+<div className="col">
+<div className="element-class-name">2</div>
+</div>
+<div className="col">
+<div className="element-class-name">3</div>
+</div>
+<div className="col">
+<div className="element-class-name">4</div>
+</div>
+<div className="col">
+<div className="element-class-name">5</div>
+</div>
+<div className="col">
+<div className="element-class-name">6</div>
+</div>
+<div className="col">
+<div className="element-class-name">7</div>
+</div>
+<div className="col">
+<div className="element-class-name">8</div>
+</div>
+</div>
+<CodeBlock
+  language={"html"}
+  code={`<div 
+  class="f-row f-row--responsive-example" 
+  style="--i-cols: 4; --i-gap: 20"
+>
+  <div class="col">
+    <div class="element-class-name">1</div>
+  </div>
+  <div class="col">
+    <div class="element-class-name">2</div>
+  </div>
+  <!-- ... -->
+  <div class="col">
+    <div class="element-class-name">8</div>
+  </div>
+</div><!-- f-row -->`}
+/>
+<CodeBlock
+  language={"scss"}
+  code={`@media (max-width: 991px) { 
+  .f-row--responsive-example {
+    --cols: 2;
+    --gap: 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .f-row--responsive-example {
+    --cols: 1;
+  }
+}`}
+/>
+<p>Note how we are not overwriting the variables that we passed to the inline style of the <code className="language-html">.f-row</code> element.</p>
+<p>We are overwriting the <code className="language-css">--cols:</code> and <code className="language-css">--gap:</code> instead of <code className="language-css">--i-cols:</code> and <code className="language-css">--i-gap:</code> to avoid using <code className="language-css">!important</code>.</p>
+</div>

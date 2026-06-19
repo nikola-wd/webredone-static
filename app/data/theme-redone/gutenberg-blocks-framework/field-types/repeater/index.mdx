@@ -1,0 +1,518 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/repeater'
+title: 'Repeater Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - How to use the Repeater Field Type to store multiple Fields inside an array.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Repeater Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/repeater' }
+publishedAt: '2022-05-01T20:33:15+00:00'
+updatedAt: '2023-12-02T21:04:22+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Object Selector'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/object-selector'
+nextLink:
+  text: 'TRB CLI'
+  href: '/theme-redone/gutenberg-blocks-framework/trb-cli'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Repeater Field Type
+
+<h2><strong>Renders a custom TrRepeater Component inside the block</strong></h2>
+<p>The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;repeater&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"repeater"</span></code></p>
+<div className="note mt40 mb40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<p>The repeater field type can be used to repeat (to create an array of) either one or more Fields (Field Types).</p>
+<p>It can also have another repeater element as a Field Type that’s been repeated, with a limitation that the inner (repeated) repeater can’t have any more nested repeaters. So the maximum level of nesting is 2.</p>
+<p>That inner repeater can, of course, wrap one or more Field Types of any type other than the repeater type. Here are a few example configurations/screenshots of simple and a bit complex repeater configurations (schemas).</p>
+<p>Apart from being used to repeat elements, this field can be used as a &#8220;pseudo group&#8221; which we will explain later.</p>
+<div id="schema-minimum" className="block-wrap mt40">
+<h3><strong>Minimum Schema needed to create the field (example)</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"titles": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",  
+    "label": "Titles",
+    "subfields": {
+      "title": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+        },
+        "default": {
+          "text": ""
+        }
+      }
+    }
+  },
+  "default": []
+}`}
+/>
+<p>This snippet of code will generate a repeater control. The field name will be &#8220;titles&#8221;, its label will be &#8220;Titles&#8221; and it will have an empty array as a default value. This example only repeats one Text Field type (Title), but, as mentioned above, it can repeat more Field Types.</p>
+<p>As we can see in the schema above, the <code>field_meta</code> property on the repeater Field Type contains a nested <code>subfields</code> property. This is the place where we would place all the nested fields that we want to use. This is a required property.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-webredone-simple-repeater-field-example.gif"}
+  alt={"Simple Repeater Field Example - Theme Redone | webredone"}
+  width={1030}
+  height={541}
+/>
+<p>As we can see from the GIF above, the simple Schema we defined for the repeater field inside the model.json file generates the wrapper repeater component. The repeater component by default allows us to add/remove, reorder, and collapse/un-collapse repeated items.</p>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<CodeBlock
+  language={"latte"}
+  code={`<div n:if="!empty($titles)">
+  <h2
+    n:foreach="$titles as $item"
+    n:ifcontent
+  >
+    {$item['title']['text']}
+  </h2>
+</div>`}
+/>
+</div>
+<hr />
+<div id="schema-multiple-nested-fields" className="block-wrap">
+<h3><strong>Repeater field with multiple sub-fields (example)</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"fields": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Fields",
+    "subfields": {
+    "title": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "label": "Title"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+    "cta": {
+      "type": "object",
+        "field_meta": {
+          "type": "cta",
+          "label": "CTA"
+        },
+        "default": {
+          "title": "",
+          "url": "",
+          "target": false
+        }
+      },
+      "image": {
+        "type": "object",
+          "field_meta": {
+            "type": "image",
+            "label": "Image"
+          },
+          "default": {
+            "src": "",
+            "id": null
+          }
+        }
+      }
+    },
+    "default": []
+  }
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/webredone-theme-redone-gutenberg-repeater-complex.jpg"}
+  alt={"Theme Redone Repeater Field Type - multiple nested fields example"}
+  width={672}
+  height={677}
+/>
+<CodeBlock
+  language={"latte"}
+  code={`<div n:if="!empty($fields)">
+  <div
+    n:foreach="$fields as $item" 
+  >
+    <h2 n:ifcontent>{$item['title']['text']}</h2>
+    {tr_a($item['cta'], "btn btn--brand")}
+    {if isset($item['image']) && $item['image']['src']}
+      {tr_get_media($item['image'])}
+    {/if}
+  </div>
+</div>`}
+/>
+</div>
+<hr />
+<div id="schema-nested-repeater" className="block-wrap">
+<h3><strong>Repeater field with a nested repeater sub-field (example)</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"fields": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Fields",
+    "subfields": {
+      "title": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+        },
+        "default": {
+          "text": ""
+        }
+      },
+      "cta": {
+        "type": "object",
+        "field_meta": {
+          "type": "cta",
+          "label": "CTA"
+        },
+        "default": {
+          "title": "",
+          "url": "",
+          "target": false
+        }
+      },
+      "nested_repeater_items": {
+        "type": "array",
+        "field_meta": {
+          "type": "repeater",
+          "label": "Nested Repeater Items",
+          "subfields": {
+            "nested_title": {
+              "type": "object",
+              "field_meta": {
+                "type": "text",
+                "label": "Nested Title"
+              },
+              "default": {
+                "text": ""
+              }
+            }
+          }
+        },
+        "default": []
+      }
+    }
+  },
+  "default": []
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-field-with-a-nested-repeater-field-theme-redone-webredone.jpg"}
+  alt={"Repeater Field type with a nested repeater field type example screenshot | webredone | wordpress starter theme"}
+  width={1011}
+  height={808}
+/>
+<CodeBlock
+  language={"latte"}
+  code={`<div
+  n:if="!empty($fields)"
+  n:foreach="$fields as $item"
+>
+  <h2 n:ifcontent>{$item['title']['text']}</h2>
+  {tr_a($item['cta'], "btn btn--brand")}
+  <h3
+    n:foreach="$item['nested_repeater_items'] as $sub_item"
+    n:ifcontent
+  >
+    {$sub_item['nested_title']['text']}
+  </h3>
+</div>`}
+/>
+</div>
+<hr />
+<div id="properties" className="block-wrap">
+<h3><strong>field_meta properties</strong></h3>
+<p>Besides the optional properties <code>help</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a>), and <code>col</code> (explained on <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>), this field type has a few more field_meta required and optional properties.</p>
+<p>Those properties are:</p>
+<ol>
+<li><code>subfields</code> &#8211; required</li>
+<li><code>grid</code> &#8211; optional</li>
+<li><code>grid_gap</code> &#8211; optional</li>
+<li><code>disable_reordering</code> &#8211; optional</li>
+<li><code>repeater__item__label</code> &#8211; optional</li>
+<li><code>repeater__item__help</code> &#8211; optional</li>
+<li><code>max_rep</code> &#8211; optional</li>
+<li><code>min_rep</code> &#8211; optional</li>
+</ol>
+<hr />
+<h4 id="property-subfields"><strong>subfields</strong></h4>
+<p><strong>subfields</strong> property is an object where we would place all the nested fields that we want to use. This is a required property.</p>
+<hr />
+<h4 id="property-grid"><strong>grid</strong></h4>
+<p>Similar to how we are using the grid and col properties on the root level Fields, we can use the grid optional property on the repeater field itself. The only difference is that the grid for the root level fields is defined inside the <code>block_meta</code> property of the main <code>model.json</code> file. Besides that, the repeater&#8217;s grid property accepts an integer as a value as opposed to the root level grid that accepts a string of 3 predefined options, as described on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a>.</p>
+<p>By default, and, if this property is not defined, repeater items will be stacked vertically. By using this property, we can change that. Here&#8217;s a quick example (We&#8217;ll use the first example schema from the top of this page).</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"titles": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Titles",
+    "grid": 3,
+    "subfields": {
+      "title": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+        },
+        "default": {
+          "text": ""
+        }
+      }
+    }
+  },
+  "default": []
+}
+...`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-grid-property-example.jpg"}
+  alt={"repeater field type with the grid property set to 3"}
+  width={1032}
+  height={380}
+/>
+<hr />
+<h4 id="property-grid-gap"><strong>grid_gap</strong></h4>
+<p>Vertical space between items (cells). If grid property is used, it also affects horizontal spacing. It accepts integer as a value. Default is 10 if not defined.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"grid_gap": 20,
+...`}
+/>
+<hr />
+<h4 id="property-disable_reordering"><strong>disable_reordering</strong></h4>
+<p>By default, repeater items can be reordered by clicking on the arrow left/right icons that are visible in the header of each repeater item. This can be disabled by defining the disable_reordering property and setting its value to true. Doing this will remove the arrow icons and disable this feature.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"disable_reordering": true,
+...`}
+/>
+<hr />
+<h4 id="property-repeater__item__label"><strong>repeater__item__label</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-field-type-item-label-overwriting.jpg"}
+  alt={"Theme Redone repeater item label"}
+  width={1034}
+  height={227}
+/>
+<p>From the screenshot above we can see that the default label for each repeater item (group wrapping the actual field/s) is &#8220;Item&#8221;. We can overwrite that via the <code>repeater__item__label</code> property. In this example, we have a repeater where each repeater item has only the title field. If we do this&#8230;</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"repeater__item__label": "Title",
+...`}
+/>
+<p>&#8230; now, instead of the generic &#8220;Item&#8221;, the labels for each repeater item as well as for the Add button are replaced with &#8220;Title&#8221;.</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-field-type-item-label-custom.jpg"}
+  alt={"Custom repeater item label"}
+  width={1033}
+  height={227}
+/>
+<hr />
+<h4 id="property-repeater__item__help"><strong>repeater__item__help</strong></h4>
+<CodeBlock
+  language={"json"}
+  code={`...
+"repeater__item__help": "This is a help text tooltip defined for each repeater item.",
+...`}
+/>
+<p>This optional property allows us to define a tooltip that will show for each repeater item.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-item-optional-tooltip.jpg"}
+  alt={"theme-redone optional repeater item tooltip"}
+  width={1036}
+  height={304}
+/>
+<hr />
+<h4 id="property-max_rep"><strong>max_rep</strong></h4>
+<p>Optional property. By default, the maximum number of items that can be added to a repeater field is set to 100.<br />
+This can be overwriten by defining the <code>max_rep</code> property and setting its value to an integer.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"max_rep": 5,
+...`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-field-type-max-rep-property.gif"}
+  alt={"repeater item max_rep property"}
+  width={1028}
+  height={469}
+/>
+<p>Notice, how, once we get to the maximum number of allowed repeater items, the &#8220;Add&#8221; button disappears.</p>
+<hr />
+<h4 id="property-min_rep"><strong>min_rep</strong></h4>
+<p>Controls the minimum number of items that the repeater can have. By default, this is 0.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"min_rep": 2,
+...`}
+/>
+<p>This property is a bit different from the max_rep one because it expects a bit more configuration in order for the repeater not to break.</p>
+<p>Up until now, we&#8217;ve been setting the repeater&#8217;s <code>default</code> property to an empty array <code>[]</code>. In order for min_rep to work, we would need to change that, and let&#8217;s say that our titles repeater needs a minimum of 2 items in order for it to work on the front-end; This is how we would write the Schema.</p>
+<CodeBlock
+  language={"json"}
+  code={`...
+"titles": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Titles",
+    "min_rep": 2,
+    "max_rep": 4,
+    "subfields": {
+      "title": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+        },
+        "default": {
+          "text": ""
+        }
+      }
+    }
+  },
+  "default": [
+    {
+      "title": {
+        "text": ""
+      }
+    },
+    {
+      "title": {
+        "text": ""
+      }
+    }
+  ]
+}
+...`}
+/>
+<p>This example only has a Title subfield that&#8217;s of the text type. For each of the repeater items (taking into account the min_rep), we need to manually populate the repeater&#8217;s default array. In the case where each repeater item contains multiple subfields, we would need to add them inside the same object where the title is written (for each repeater item). At a minimum, we need to do this min_rep number of times, but, if we want, we can prepopulate more than 2 (in this example); We can prepopulate all the repeater items. In this case, we&#8217;ve also set the max_rep property to 4, so that&#8217;s also the maximum count of objects we can prepopulate.</p>
+<hr />
+<h4 id="repeater-pseudo-group"><strong>Repeater as a &#8220;Pseudo Group&#8221;</strong></h4>
+<p>Earlier on this page, we&#8217;ve said that we can use the repeater field as a &#8220;pseudo group&#8221;. We can do that with the combination of the <code>min_rep</code> and <code>max_rep</code> properties.<br />
+Say we know we have 3 columns on the front-end (or 3 cards). The number can&#8217;t vary. It will always be 3. Each of the cards will have a title, text, and link fields. This is how we would achieve this.</p>
+<CodeBlock
+  language={"json"}
+  code={`"cards": {
+  "type": "array",
+  "field_meta": {
+    "type": "repeater",
+    "label": "Cards",
+    "repeater__item__label": "Card",
+    "min_rep": 3,
+    "max_rep": 3,
+    "grid": 3,
+    "subfields": {
+      "title": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+        },
+        "default": {
+          "text": ""
+        }
+      },
+      "text": {
+        "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Text",
+          "max_chars": 100
+        },
+        "default": {
+          "text": ""
+        }
+      },
+      "cta": {
+        "type": "object",
+        "field_meta": {
+          "type": "cta",
+          "label": "CTA",
+          "help": "Optional (Leave url field empty if you don't want to show the button)"
+        },
+        "default": {
+          "title": "",
+          "url": "",
+          "target": false
+        }
+      }
+    }
+  },
+  "default": [
+    {
+      "title": {
+        "text": ""
+      },
+      "text": {
+        "text": ""
+      },
+      "cta": {
+        "title": "",
+        "url": "",
+        "target": false
+      }
+    },
+    {
+      "title": {
+        "text": ""
+      },
+      "text": {
+        "text": ""
+      },
+      "cta": {
+        "title": "",
+        "url": "",
+        "target": false
+      }
+    },
+    {
+      "title": {
+        "text": ""
+      },
+      "text": {
+        "text": ""
+      },
+      "cta": {
+        "title": "",
+        "url": "",
+        "target": false
+      }
+    }
+  ]
+}
+...`}
+/>
+<p>This Schema will generate this UI.</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/repeater-field-used-as-a-group-webredone-theme-redone.jpg"}
+  alt={"theme redone repeater field used as a group"}
+  width={1033}
+  height={529}
+/>
+<p>Optionally, we could also use the <code className="language-json">"disable_reordering": true</code>, to lock the cards.</p>
+</div>

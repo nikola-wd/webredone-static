@@ -1,0 +1,156 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/field-types/text'
+title: 'Text Field Type - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to configure and use the Block''s Text Field Type to store data.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Field Types', href: '/theme-redone/gutenberg-blocks-framework/field-types' }
+  - { name: 'Text Field Type', href: '/theme-redone/gutenberg-blocks-framework/field-types/text' }
+publishedAt: '2022-04-30T12:13:53+00:00'
+updatedAt: '2023-12-02T21:03:47+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Field Types'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types'
+nextLink:
+  text: 'Freeform'
+  href: '/theme-redone/gutenberg-blocks-framework/field-types/freeform'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# Text Field Type
+
+<h2><strong>Renders a text control inside the block.</strong></h2>
+<p>We would use this Field Type for managing simple textual data.<br />
+The type we would use inside the schema&#8217;s field_meta property to render this field is &#8220;text&#8221;: <code><span className="syntax-json-key">"type"</span><span className="syntax-json-token">:</span> <span className="syntax-string">"text"</span></code></p>
+<div className="note mt40">
+<p>If you haven&#8217;t already, we suggest you read the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">&#8220;model.json file&#8221;</a> and <a href="/theme-redone/gutenberg-blocks-framework/field-types/">&#8220;Field Types&#8221;</a> pages before continuing.</p>
+</div>
+<div className="block-wrap mt40">
+<h3 id="minimum-schema-required"><strong>Minimum Schema needed to create the field</strong></h3>
+<CodeBlock
+  language={"json"}
+  code={`"text_field_example": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "label": "Title"
+  },
+  "default": {
+    "text": ""
+  }
+}`}
+/>
+<p>The snippet of code above will generate a simple input control for managing text data. The field name will be &#8220;text_field_example&#8221;, its label will be &#8220;Title&#8221; and it will be empty by default.</p>
+<h4><strong>What it would look like inside the block in the editor.</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-simple-text-field-example.jpg"}
+  alt={"theme-redone - Simple Text Field Type example"}
+  width={1039}
+  height={203}
+/>
+<h4><strong>Rendering field&#8217;s data on the front-end:</strong></h4>
+<p>We would use the same property that&#8217;s present inside the &#8220;default&#8221; object; <code>"text"</code>, in this case.<br />
+In latte, it would look something like this.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<p n:ifcontent>{$text_field_example['text']}</p>`}
+/>
+</div>
+<hr />
+<div id="properties" className="block-wrap">
+<h3><strong>Additional / Optional field_meta properties</strong></h3>
+<p>Besides the field_meta properties we saw above, text Field Type has a few additional and optional field_meta properties that can change its behavior.</p>
+<p>Those properties are:</p>
+<ol>
+<li><code><a href="#property-max_chars">max_chars</a></code></li>
+<li><code><a href="#property-variation">variation</a></code></li>
+<li><code>help</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/field-types/">Field Types page</a></li>
+<li><code>col</code> &#8211; written about on the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/model-json/">model.json page</a></li>
+</ol>
+<hr />
+<h4 id="property-max_chars"><strong>max_chars</strong> property</h4>
+<p>If present, this property accepts the value in the number format. It will limit the number of chars that could be written, and will also show a remaining characters counter as part of the component.</p>
+<p><code><span className="syntax-json-key">"max_chars"</span><span className="syntax-json-token">:</span> <span className="syntax-number">50</span></code> &#8211; would limit the field to allow for up to 50 characters max.</p>
+<h5><strong>Example schema using the max_chars property would look like this:</strong></h5>
+<CodeBlock
+  language={"json"}
+  code={`"text_field_example": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "label": "Title"
+    "max_chars": 50
+  },
+  "default": {
+    "text": ""
+  }
+}`}
+/>
+<h5><strong>In the editor, the field would look like this</strong></h5>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-text-field-rich-example.jpg"}
+  alt={"Text Type Field - rich variation example"}
+  width={1036}
+  height={306}
+/>
+<hr />
+<h4 id="property-variation"><strong>variation</strong> property</h4>
+<p>By default, the text field type will be shown in the form of an input field. In cases when we are working with longer text or text that should have a few formatting options, we should add the <strong>variation</strong> field_meta property.</p>
+<p>If added, its value can be either of these two options: <code><a href="#property-variation-long">"long"</a></code>, or <code><a href="#property-variation-rich">"rich"</a></code></p>
+<hr />
+<h5 id="property-variation-long"><strong>&#8220;variation&#8221;: &#8220;long&#8221;</strong> will make Text Field use <strong>textarea</strong> instead of the input element.</h5>
+<CodeBlock
+  language={"json"}
+  code={`"text_field_example": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "label": "Title"
+    "max_chars": 50
+    "variation": "long"
+  },
+  "default": {
+    "text": ""
+  }
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-text-field-long-example.jpg"}
+  alt={"Text Type Field - long variation example"}
+  width={1030}
+  height={283}
+/>
+<hr />
+<h5 id="property-variation-rich"><strong>&#8220;variation&#8221;: &#8220;rich&#8221;</strong> will make Text Field use Gutenberg&#8217;s RichText component instead of the input element.</h5>
+<CodeBlock
+  language={"json"}
+  code={`"text_field_example": {
+  "type": "object",
+  "field_meta": {
+    "type": "text",
+    "label": "Title"
+    "max_chars": 50
+    "variation": "rich"
+  },
+  "default": {
+    "text": ""
+  }
+}`}
+/>
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-text-field-rich-example.jpg"}
+  alt={"Text Type Field - rich variation example"}
+  width={1036}
+  height={306}
+/>
+<p>Since the RichText component comes with formatting options, on the front-end we would need to use latte&#8217;s <code>|noescape</code> filter to render the formatting tags.</p>
+<CodeBlock
+  language={"latte"}
+  code={`<p n:ifcontent>{$text_field_example['text']|noescape}</p>`}
+/>
+</div>

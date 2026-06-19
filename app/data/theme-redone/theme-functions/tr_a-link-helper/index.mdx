@@ -1,0 +1,122 @@
+---
+slug: '/theme-redone/theme-functions/tr_a-link-helper'
+title: 'tr_a - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - tr_a helper function to help you avoid repetition and work better with links'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Theme Functions', href: '/theme-redone/theme-functions' }
+  - { name: 'tr_a', href: '/theme-redone/theme-functions/tr_a-link-helper' }
+publishedAt: '2022-04-13T18:55:23+00:00'
+updatedAt: '2023-12-02T20:57:02+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'Theme Functions'
+  href: '/theme-redone/theme-functions'
+nextLink:
+  text: 'tr_is_ie'
+  href: '/theme-redone/theme-functions/tr_is_ie'
+---
+
+# tr_a
+
+## **This function makes it easier to work with links.**
+
+<CodeBlock
+  language="latte"
+  code={`{* $link_arr - type: array, required *}
+{* $optional_classes - type: string, optional, default: "" *}
+{* $attrs_only - type boolean, optional, default: false *}
+
+{tr_a(
+  $link_arr,
+  $optional_classes,
+  $attrs_only
+)}`}
+/>
+
+<h3 id="arguments"><strong>Arguments</strong></h3>
+
+1. `$link_arr` – required; Data for the link HTML generation.
+2. `$optional_classes` – optional; Adds the desired class name/s.
+3. `$attrs_only` – optional; If true, it will only print the attributes, instead of the whole `<a>` tag. See the [example below](#tr_a-attrs-only):
+
+<div className="block-wrap">
+
+<h3 id="a-tag-example"><strong>&lt;a&gt; Tag Example</strong></h3>
+
+<CodeBlock
+  language="latte"
+  code={`{var $link = [
+  'title' => 'Click Here',
+  'url' => 'https://webredone.com/theme-redone/',
+  'target' => true
+]}
+
+{tr_a($link, 'btn btn--brand')}`}
+/>
+
+#### **Generates the HTML snippet below**
+
+<CodeBlock
+  language="html"
+  code={`<a 
+  href="https://webredone.com/theme-redone/"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="btn btn--brand"
+>
+  Click Here
+</a>`}
+/>
+
+</div>
+
+---
+
+<div className="block-wrap">
+
+<h3 id="tr_a-attrs-only"><strong>Attributes-Only Example</strong></h3>
+
+<CodeBlock
+  language="latte"
+  code={`{var $link = [
+  'url' => 'https://webredone.com/theme-redone/',
+  'target' => false
+]}
+
+<a {tr_a($link, "", true)|noescape}>
+  <img src="./image-src.jpg" />
+</a>`}
+/>
+
+#### **Generates the HTML snippet below**
+
+<CodeBlock
+  language="html"
+  code={`<a 
+  href="https://webredone.com/theme-redone/"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Click Here
+</a>`}
+/>
+
+</div>
+
+<HighlightBox>
+The `$link` array shows the structure we need for the function to work. We wouldn’t actually write the array ourselves because ACF’s link field, and our Gutenberg CTA component both return data in this format.
+</HighlightBox>
+
+---
+
+<h2 id="why-this-fn"><strong>Why This Function?</strong></h2>
+
+We all know that the `<a>` tag is one of the most frequently used HTML elements on websites.
+
+Also, we the developers, know that we should, most of the time, if not always, use `if` statements, and conditionally render fields on the front-end only when the admin had provided all the necessary data needed for the particular field.
+
+This way, we make sure we avoid errors if the field is optional by design, or the admin had forgotten to populate it.
+
+This, being a repetitive task, and us having to write conditionals each time we wanted to render a link, led us to create this helper function that does all those checks for us behind the curtains. This helps us write cleaner, error-free code, and do it faster.

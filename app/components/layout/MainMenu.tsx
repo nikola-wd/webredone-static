@@ -105,7 +105,7 @@ export const MainMenu = () => {
           onClick={toggleMenu}
           aria-label="Toggle Mobile Menu"
         >
-          {[1, 2, 3].map((line) => (
+          {[1, 2, 3].map(line => (
             <span
               key={line}
               className={classNames(

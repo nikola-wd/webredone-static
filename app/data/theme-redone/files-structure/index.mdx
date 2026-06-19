@@ -1,0 +1,78 @@
+---
+slug: '/theme-redone/files-structure'
+title: 'Files Structure - Theme Redone WordPress Starter Theme'
+description: 'Learn about the file structure and organization of Theme Redone WordPress starter theme.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Files Structure', href: '/theme-redone/files-structure' }
+publishedAt: '2024-10-01'
+updatedAt: '2024-10-15'
+category: 'Documentation'
+prevLink:
+  text: 'What problems does theme_redone solve?'
+  href: '/theme-redone/what-problems-does-theme-redone-solve'
+nextLink:
+  text: 'Assets Folder'
+  href: '/theme-redone/assets-folder'
+---
+
+import { CodeBlock } from '../../../../components/ThemeRedone/CodeBlock';
+
+# Files Structure
+
+<CodeBlock
+  language="text"
+  code={`
+.
+├── assets
+│   ├── img
+│   └── svg
+├── cptui
+│   ├── post_types.php
+│   └── taxonomies.php
+├── gutenberg
+│   ├── blocks
+│   │   ├── new-block-blueprint
+│   │   │   ├── _editor.scss
+│   │   │   ├── controller.php
+│   │   │   ├── EditMain.js
+│   │   │   ├── EditSidebar.js
+│   │   │   ├── example.jpg
+│   │   │   ├── frontend.js
+│   │   │   ├── frontend.scss
+│   │   │   ├── model.json
+│   │   │   ├── View.js
+│   │   │   └── view.latte
+│   ├── blocks_shared_css_and_js
+│   │   ├── css
+│   │   └── js
+│   ├── components
+│   ├── core
+│   ├── helpers
+│   ├── scss
+│   ├── blocks.js
+│   ├── init.php
+│   └── register_block.js
+├── page-templates
+├── php-inc
+├── prod
+├── src
+│   ├── js
+│   └── scss
+├── vendor
+├── views
+│   ├── layout
+│   ├── parts
+│   ├── temp
+│   └── templates
+├── 404.php
+├── front-page.php
+├── functions.php
+├── index.php
+├── page.php
+├── screenshot.png
+├── single.php
+├── style.css
+└── theme_redone_global_config.json`}
+/>

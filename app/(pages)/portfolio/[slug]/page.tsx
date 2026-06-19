@@ -1,95 +1,55 @@
-// app/(pages)/portfolio/[slug]/page.tsx
-import { notFound } from 'next/navigation';
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import matter from 'gray-matter';
-import { MDXRemote } from 'next-mdx-remote/rsc';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { PortfolioSingleHero } from '@/app/components/PortfolioSingle/PortfolioSingleHero';
-import { PortfolioSingleAlternatingSection } from '@/app/components/PortfolioSingle/PortfolioSingleAlternatingSection';
-
-export interface PortfolioImage {
-  url: string;
-  alt: string;
-}
-
-interface PortfolioSection {
-  type: 'text-image';
-  title: string;
-  text: string;
-  image: PortfolioImage; // Single image instead of array
-}
-
-interface PortfolioFrontmatter {
-  slug: string;
-  title: string;
-  description: string;
-  heroText: string;
-  heroImage: string;
-  breadcrumbs: {
-    name: string;
-    href: string;
-  }[];
-  sections: PortfolioSection[];
-}
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ContactCTA } from '@/app/components/Sections/ContactCTA';
+import { PortfolioGrid } from '@/app/components/Portfolio/PortfolioGrid';
+import {
+  getPortfolioCaseStudy,
+  getRelatedPortfolioCards,
+  portfolioCaseStudies,
+} from '@/app/data/portfolio/caseStudies';
+import styles from '@/app/components/PortfolioSingle/PortfolioSingle.module.css';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-const mdxComponents = {
-  h1: (props: any) => <h1 className="text-4xl font-bold my-4" {...props} />,
-  h2: (props: any) => <h2 className="text-3xl font-semibold my-3" {...props} />,
-  strong: (props: any) => (
-    <strong className="font-bold text-[#162838]" {...props} />
-  ),
-  img: ({ src, alt, ...props }: any) => (
-    <div className="relative w-full h-[400px]">
-      <Image
-        src={src}
-        alt={alt || ''}
-        fill
-        className="rounded-lg object-cover"
-        {...props}
-      />
-    </div>
-  ),
-};
-async function getPortfolioEntry(slug: string) {
-  try {
-    const filePath = path.join(
-      process.cwd(),
-      'app/data/portfolio',
-      `${slug}.mdx`
-    );
-    const source = await fs.readFile(filePath, 'utf8');
-    const { data, content } = matter(source);
+const posts = [
+  {
+    title: 'Web Hosting Explained: A Beginner’s Guide',
+    href: '/blog/web-hosting-explained-a-beginners-guide/',
+    image: '/img/beginners-guide-to-web-hosting-thumbnail.jpg',
+    date: 'Dec 17, 2022',
+    updated: '',
+  },
+  {
+    title: 'Introducing Theme Redone – the modern WordPress Starter Theme',
+    href: '/blog/wordpress-theme-starter-theme-redone/',
+    image: '/img/introducing-theme-redone-wordpress-framework-by-webredone.jpg',
+    date: 'Aug 21, 2022',
+    updated: '',
+  },
+  {
+    title: 'Embed React Components in WordPress Websites',
+    href: '/blog/embed-react-components-in-wordpress-websites/',
+    image: '/img/how-to-render-react-components-in-wordpress-1.jpg',
+    date: 'Mar 29, 2022',
+    updated: ' (Updated: Sep 2, 2022) ',
+  },
+];
 
-    return {
-      frontmatter: data as PortfolioFrontmatter,
-      content,
-    };
-  } catch (error) {
-    return null;
-  }
+export function generateStaticParams() {
+  return portfolioCaseStudies.map(item => ({
+    slug: item.slug,
+  }));
 }
 
-export async function generateStaticParams() {
-  const dir = path.join(process.cwd(), 'app/data/portfolio');
-  const files = await fs.readdir(dir);
-  return files
-    .filter((file) => file.endsWith('.mdx'))
-    .map((file) => ({
-      slug: file.replace(/\.mdx$/, ''),
-    }));
-}
-
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const caseStudy = getPortfolioCaseStudy(slug);
 
-  const entry = await getPortfolioEntry(slug);
-
-  if (!entry) {
+  if (!caseStudy) {
     return {
       title: 'Not Found',
       description: 'The page you are looking for does not exist.',
@@ -97,47 +57,160 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: entry.frontmatter.title,
-    description: entry.frontmatter.description,
+    title: caseStudy.title,
+    description: caseStudy.description,
   };
 }
 
-export default async function PortfolioPage(props: Props) {
-  const { slug } = await props.params;
+export default async function PortfolioCaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const caseStudy = getPortfolioCaseStudy(slug);
 
-  const entry = await getPortfolioEntry(slug);
-
-  if (!entry) {
+  if (!caseStudy) {
     notFound();
   }
 
-  const { frontmatter, content } = entry;
+  const relatedCards = getRelatedPortfolioCards(caseStudy.relatedSlugs);
 
   return (
-    <article className="min-h-screen bg-[#f8f7fa]">
-      <PortfolioSingleHero
-        title={frontmatter.heroText}
-        heroImage={frontmatter.heroImage}
-        breadcrumbs={frontmatter.breadcrumbs}
-      />
-      {frontmatter.sections?.map((section, idx) => (
-        <PortfolioSingleAlternatingSection
-          key={idx}
-          title={section.title}
-          text={section.text}
-          image={section.image}
-          isAlternate={idx % 2 === 1}
-          className={idx % 2 === 0 ? 'bg-white' : 'bg-[#f8f7fa]'}
-        />
-      ))}
-      {/* MDX Content if needed */}
-      {content && (
-        <div className="container mx-auto px-4 py-16">
-          <div className="prose prose-lg max-w-none">
-            <MDXRemote source={content} components={mdxComponents} />
-          </div>
+    <main className="main-content bg-white">
+      <section
+        className={styles.caseStudyHero}
+        style={{ backgroundImage: `url('${caseStudy.heroImage}')` }}
+        role="banner"
+      >
+        <div className={styles.breadcrumbsTitleWrap}>
+          <ol className={styles.breadcrumbs}>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>/</li>
+            <li>
+              <Link href="/portfolio/">Portfolio</Link>
+            </li>
+            <li>/</li>
+            <li>
+              <Link href={`/portfolio/${caseStudy.slug}/`}>
+                {caseStudy.heading}
+              </Link>
+            </li>
+          </ol>
+          <h1>{caseStudy.heading}</h1>
         </div>
-      )}
-    </article>
+      </section>
+
+      {caseStudy.sections.map(section => (
+        <section
+          key={section.title}
+          className={[
+            styles.caseStudyBlock,
+            section.silver ? styles.silver : '',
+            section.reverse ? styles.reverse : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <div className={styles.col}>
+            <div className={styles.txt}>
+              <h2>{section.title}</h2>
+              <div dangerouslySetInnerHTML={{ __html: section.html }} />
+            </div>
+          </div>
+          <div className={`${styles.col} ${styles.imageCol}`}>
+            {section.images.map(image => (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={857}
+                height={620}
+                sizes="(max-width: 991px) 100vw, 50vw"
+                unoptimized={image.src.endsWith('.gif')}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className={styles.moreImages}>
+        <div className={styles.moreImagesContainer}>
+          {caseStudy.moreImages.map(image => (
+            <Image
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              width={1000}
+              height={1200}
+              sizes="(max-width: 1040px) 100vw, 1000px"
+              unoptimized={image.src.endsWith('.gif')}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.moreCaseStudies}>
+        <div className="container">
+          <h2 className="sec-title text-center">
+            <span>More Projects</span>
+          </h2>
+          <PortfolioGrid items={relatedCards} />
+        </div>
+      </section>
+
+      <section
+        className="more-blog-posts bg-white py-[90px] md:py-[120px]"
+        aria-label="Latest Blog Posts Section"
+      >
+        <div className="container text-center">
+          <h2 className="sec-title text-center">
+            <span>Latest Blog Posts</span>
+          </h2>
+          <div className="grid gap-[45px] text-left md:grid-cols-3 xl:gap-[60px]">
+            {posts.map(post => (
+              <article key={post.title} className="card card--blog">
+                <Link
+                  href={post.href}
+                  className="relative mb-7 block aspect-[1.876/1] overflow-hidden bg-silver"
+                  title={post.title}
+                  aria-label={`Read more about ${post.title}`}
+                >
+                  <Image
+                    src={post.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 720px) 33vw, 100vw"
+                    className="object-cover transition duration-300 hover:scale-105"
+                  />
+                </Link>
+                <div>
+                  <h3 className="mb-5 text-[27px] font-black leading-[1.12] tracking-[1px] text-brand xl:text-[34px]">
+                    <Link href={post.href} title={post.title}>
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mb-0 text-[15px] tracking-[0.6px] text-[#777] lg:text-[16px]">
+                    <span>
+                      <time>{post.date}</time>
+                      {post.updated && (
+                        <span className="last-updated-on">{post.updated}</span>
+                      )}
+                      &nbsp;
+                    </span>
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <Link
+            href="/blog/"
+            className="mx-auto mt-[60px] inline-flex min-w-[220px] items-center justify-center rounded-[15px] bg-main-gradient px-[35px] py-[18px] text-[18px] font-bold text-white shadow-[0_10px_25px_rgba(29,129,204,0.3)] transition hover:opacity-90"
+          >
+            <span>Go to Blog</span>
+          </Link>
+        </div>
+      </section>
+
+      <ContactCTA />
+    </main>
   );
 }

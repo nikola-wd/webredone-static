@@ -1,0 +1,584 @@
+---
+slug: '/theme-redone/gutenberg-blocks-framework/block-structure/view-js'
+title: 'View.js - Theme Redone WordPress Starter Theme'
+description: 'Theme Redone Gutenberg WordPress Framework by WebRedone - Docs - Learn how to render saved fields values on the front end via React''s JSX.'
+breadcrumbs:
+  - { name: 'Home', href: '/' }
+  - { name: 'Theme Redone', href: '/theme-redone' }
+  - { name: 'Gutenberg Blocks Framework', href: '/theme-redone/gutenberg-blocks-framework' }
+  - { name: 'Block Structure', href: '/theme-redone/gutenberg-blocks-framework/block-structure' }
+  - { name: 'View.js', href: '/theme-redone/gutenberg-blocks-framework/block-structure/view-js' }
+publishedAt: '2022-07-06T10:36:05+00:00'
+updatedAt: '2023-12-02T21:14:20+00:00'
+category: 'Documentation'
+prevLink:
+  text: 'view.latte'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/view-latte'
+nextLink:
+  text: 'frontend.scss'
+  href: '/theme-redone/gutenberg-blocks-framework/block-structure/frontend-scss'
+---
+
+import { CodeBlock } from '../../../../../components/ThemeRedone/CodeBlock';
+import { ImageWithCaption } from '../../../../../components/ThemeRedone/ImageWithCaption';
+
+# View.js
+
+<p>As we&#8217;ve explained in the <a href="/theme-redone/gutenberg-blocks-framework/block-structure/view-latte/">view.latte page</a> (please read it before continuing), Gutenberg offers us two ways for rendering blocks. Via PHP and via JS. Our primary method and the preferred one is via PHP (latte). But, there are still use cases where we&#8217;d want to render it via JS. We would do that with this file.</p>
+<div className="note mt40">
+<p>Even if we are not using this file to render the block, but doing that via PHP, we still need to have this file. When rendering via PHP, this file (View.js), should have these two lines of code present.</p>
+<CodeBlock
+  language={"javascript"}
+  fileName={"[block-dir]/View.js"}
+  code={`const View = () => null;
+export default View;`}
+/>
+</div>
+<hr />
+<div className="block-wrap">
+<h2><strong>Rendering via JS</strong></h2>
+<p>Let&#8217;s start with a simple example and with the model.json Schema definition. We will only have one text field, to begin with.</p>
+<CodeBlock
+  language={"json"}
+  fileName={"[block-dir]/model.json"}
+  code={`{
+  "block_meta": {
+    "BLOCK_REGISTER_NAME": "js-rendered-block-example",
+    "BLOCK_TITLE": "Js Rendered Block Example",
+    "keywords": ["test", "js"],
+    "hasSidebar": false,
+    "hasExample": true,
+    "isJsRendered": true
+  },
+  "attributes": {
+    "title": {
+      "type": "object",
+        "field_meta": {
+          "type": "text",
+          "label": "Title"
+      },
+        "default": {
+        "text": ""
+      }
+    }
+  }
+}`}
+/>
+<p>The only difference in model.json file, when we want to render the block via JS is that now, inside the <code>block_meta</code> object we have defined the <code>isJsRendered</code> property, and set it to true. <code className="language-json">"isJsRendered": true</code>. Everything else remains the same.</p>
+<p>This is needed for rendering the block via JS.</p>
+<hr />
+<p>The UI in the admin stays the same, and this is how it would look like for this particular example.</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/theme-redone-js-rendered-block-admin-ui-example.jpg"}
+  alt={"JavaScript rendered block admin UI example | webredone"}
+  width={1032}
+  height={147}
+/>
+<hr />
+<h3><strong>Using the View.js to render the data from this example block.</strong></h3>
+<p>Let&#8217;s use JSON.stringify to see how the data is saved.</p>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[block-dir]/View.js"}
+  code={`const View = (props) => {
+  return (
+    <section className="js-rendered-block">
+      <pre>{JSON.stringify(props, null, 2)}</pre>
+    </section>
+  )
+}
+export default View`}
+/>
+<p>If we now inspect the front-end of the page where we used this block, this is what we would get.</p>
+<CodeBlock
+  language={"json"}
+  fileName={"[site]/page/block-output"}
+  code={`{
+  "title": {
+    "text": "This is a title"
+  },
+  "className": "wp-block-custom-js-rendered-block-example"
+}`}
+/>
+<p>So, to show the title on the front-end, we would modify the View.js file&#8217;s JSX to look something like this.</p>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[block-dir]/View.js"}
+  code={`
+const View = (props) => {
+  const title = props.title
+  return (
+    <section className="js-rendered-block">
+      {title.text && <h1>{title.text}</h1>}
+    </section>
+  )
+}
+
+export default View
+`}
+/>
+<p>And, if we now inspect the source code on the front-end, we would get what we expect:</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/js-rendered-block-jsx-frontend-output.jpg"}
+  alt={"source code screenshot for the jsx rendered block | theme-redone"}
+  width={1328}
+  height={243}
+/>
+<p>It works as expected, but there&#8217;s a <a href="#the-quirk">quirk to this</a></p>
+</div>
+<hr />
+<div id="the-quirk" className="block-wrap">
+<h3><strong>The Quirk Explained</strong></h3>
+<p>The quirk is related to the difference in how the block in the admin would behave. (as opposed to when we are using PHP to render it on the front-end).</p>
+<p>Let&#8217;s say that instead of showing the <code>title</code> inside an h1 tag that lives in a section, we instead want to have this structure <code>section&gt;div&gt;h2&gt;[title]</code>.</p>
+<p>Let&#8217;s do this and see what happens.</p>
+<video className="my-8 w-full rounded-lg" width={1920} height={1080} controls preload="metadata">
+  <source src={"/images/theme-redone/refactoring-jsx-code-in-a-js-rendered-block-editor-behavior.mp4"} type={"video/mp4"} />
+</video>
+<p>As you&#8217;ve noticed, once we refactor our JSX code and save, the front-end doesn&#8217;t immediately update. Our refactor didn&#8217;t affect it.</p>
+<p>What we need to do is, go to the admin screen. Once we go there and refresh the page, we see something strange. The block temporarily breaks and we see a <strong>&#8220;The block contains unexpected or invalid content.&#8221;</strong> warning message.</p>
+<p>This always happens when we refactor JSX (HTML) (and it&#8217;s not a theme-redone&#8217;s bug, it&#8217;s just how Gutenberg blocks natively work, there are a lot of explanations about this all over the internet), and, we all know that in real-life scenarios when we are developing websites, we are always doing this; We realize that we might have structured the HTML better, or the client has feedback and wants to change something, etc&#8230;</p>
+<p>The thing is, that we have that <strong>&#8220;Attempt Block Recovery&#8221;</strong> button, that will fix everything; most of the time. Sometimes the block might completely break, and you would need to remove it from the content in admin, then re-add it, and re-populate it. This is not a problem during the development phase. But, let&#8217;s say we&#8217;ve finished the website and it went live. The website has about 20 pages, and this block is used multiple times on most of those pages. The client at that point requests a change, and we refactor the code and push it to live.</p>
+<p>He/she would then need to go to each page where the block is used and try to do the recovery fix, or if that doesn&#8217;t work out, recreate the block from scratch.</p>
+<p>For this simple example block containing only a title, this is not such a problem, but again, we can avoid that by using PHP rendered blocks, where refactoring how the block is presented on the front-end doesn&#8217;t cause this, and this is one of the reasons why we <strong>prefer the PHP way</strong>.</p>
+<p>We also prefer the PHP way because of quite a few <a href="/theme-redone/theme-functions/">helper functions</a> that can make our life easier and help us develop faster.</p>
+<div className="note mt40">
+<p>With all this said, we don&#8217;t suggest not using the JS rendering approach, but be aware of this behavior and approach it with caution.</p>
+<p>It still has some really good use cases where we specifically need to use the JS approach. We&#8217;ll explain those further down on this page.</p>
+</div>
+</div>
+<hr />
+<div id="comparing-jsx-and-latte" className="block-wrap">
+<h3><strong>Let&#8217;s compare the PHP and JS rendering a bit more</strong></h3>
+<p>Our example block is a bit simple; We only have one simple text field.</p>
+<p>Let&#8217;s add more different fields and compare the two approaches.</p>
+<CodeBlock
+  language={"json"}
+  fileName={"[block-dir]/model.json"}
+  code={`{
+  "block_meta": {
+    "BLOCK_REGISTER_NAME": "js-rendered-block-example",
+    "BLOCK_TITLE": "Js Rendered Block Example",
+    "keywords": ["test", "js"],
+    "hasSidebar": false,
+    "hasExample": true,
+    "isJsRendered": true,
+    "grid": "2"
+  },
+  "attributes": {
+    "title": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "label": "Title",
+        "variation": "rich",
+        "col": "1"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+    "subtitle": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "label": "Subtitle",
+        "col": "1"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+    "text": {
+      "type": "object",
+      "field_meta": {
+        "type": "freeform",
+        "label": "Text",
+        "col": "1"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+    "cta": {
+      "type": "object",
+      "field_meta": {
+        "type": "cta",
+        "label": "Button",
+        "col": "1"
+      },
+      "default": {
+        "title": "",
+        "url": "",
+        "target": false
+      }
+    },
+    "image": {
+      "type": "object",
+      "field_meta": {
+        "type": "image",
+        "label": "Image",
+        "col": "2"
+      },
+      "default": {
+        "src": "",
+        "id": null
+      }
+    },
+    "list": {
+      "type": "array",
+      "field_meta": {
+        "type": "repeater",
+        "label": "List",
+        "max_rep": 4,
+        "col": "after",
+        "subfields": {
+          "list_item": {
+            "type": "object",
+            "field_meta": {
+              "type": "text",
+              "variation": "rich",
+              "label": "List Item"
+            },
+            "default": {
+              "text": ""
+            }
+          }
+        }
+      },
+      "default": []
+    }
+  }
+}`}
+/>
+<h4><strong>This Schema will generate these fields in the admin</strong></h4>
+<ImageWithCaption
+  src={"/images/theme-redone/complex-block-example-admin-ui.jpg"}
+  alt={"Complex Block Example with multiple different field types | admin screen | theme-redone"}
+  width={1031}
+  height={964}
+/>
+<p>In summary, we added and populated these Field Types:</p>
+<ul>
+<li>The <strong>Title</strong> field is now a <a href="/theme-redone/gutenberg-blocks-framework/field-types/text/#property-variation-rich" target="_blank" rel="noopener"><strong>RichText component</strong></a></li>
+<li><strong>Subtitle</strong> &#8211; <a href="/theme-redone/gutenberg-blocks-framework/field-types/text/" target="_blank" rel="noopener"><strong>regular text input field</strong></a></li>
+<li><strong>Text</strong> &#8211; <a href="/theme-redone/gutenberg-blocks-framework/field-types/freeform/" target="_blank" rel="noopener"><strong>Freeform component</strong></a></li>
+<li><strong>Button (cta) </strong>&#8211; <strong><a href="/theme-redone/gutenberg-blocks-framework/field-types/cta/" target="_blank" rel="noopener">CTA component</a></strong></li>
+<li><strong>Image </strong>&#8211; <a href="/theme-redone/gutenberg-blocks-framework/field-types/image/" target="_blank" rel="noopener"><strong>Image component</strong></a></li>
+<li><strong>List </strong>&#8211; <a href="/theme-redone/gutenberg-blocks-framework/field-types/repeater/" target="_blank" rel="noopener"><strong>Repeater component</strong></a> with each <strong>List Item </strong>being a <strong>RichText component</strong></li>
+</ul>
+<hr />
+<h4 id="comparing-jsx-and-latte--jsx"><strong>Rendering via JS (JSX)</strong></h4>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[block-dir]/View.js"}
+  code={`const View = (props) => {
+  const title = props.title
+  const subtitle = props.subtitle
+  const text = props.text
+  const cta = props.cta
+  const image = props.image
+  const list = props.list
+
+  let cta_attributes = {}
+  if (cta.target) {
+    cta_attributes = {
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }
+  }
+
+  return (
+    <section className="js-rendered-block">
+      <div className="container">
+        {title.text && <h1 dangerouslySetInnerHTML={{ __html: title.text }} />}
+
+        {subtitle.text && <h2>{subtitle.text}</h2>}
+
+        {text.text && <div dangerouslySetInnerHTML={{ __html: text.text }} />}
+
+        {cta.url && cta.title && (
+          <a href={cta.url} className="btn btn--brand" {...cta_attributes}>
+            {cta.title}
+          </a>
+        )}
+
+        {image.src && (
+          <img src={image.src} alt="We would need to write it on our own" />
+        )}
+
+        {list.length && (
+          <ul>
+            {list.map((obj, index) => {
+              if (!obj.list_item.text) return null
+
+              return (
+                <li
+                  key={index}
+                  dangerouslySetInnerHTML={{ __html: obj.list_item.text }}
+                />
+              )
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export default View`}
+/>
+<div className="note">
+<p>Note that with each JSX update, we caused the block to break in the editor (as explained above), and after each JSX update, we needed to go to admin, click that &#8220;Attempt Recovery&#8221; button, and then refresh the page.</p>
+<p>Sometimes that alone didn&#8217;t work, and we needed to recreate the block. To finish writing the JSX and make sure nothing broke, we needed about 10 minutes because of its quirks.</p>
+</div>
+<hr />
+<h4 id="comparing-jsx-and-latte--latte"><strong>Rendering via PHP (latte)</strong></h4>
+<CodeBlock
+  language={"latte"}
+  fileName={"[block-dir]/view.latte"}
+  code={`<section class="js-rendered-block">
+  <div class="container">
+    <h1 n:ifcontent>{$title['text']|noescape}</h1>
+
+    <h2 n:ifcontent>{$subtitle['text']}</h2>
+
+    <div n:if="!empty($text['text'])">
+      {$text['text']|noescape}
+    </div>
+
+    {tr_a($cta, "btn btn--brand")}
+
+    {if $image['src']}
+      {tr_get_media($image, true)}
+    {/if}
+
+    <ul n:if="!empty($list)">
+      <li n:foreach="$list as $item" n:ifcontent>
+        {$item['list_item']['text']|noescape}
+      </li>
+    </ul>
+  </div>
+</section>`}
+/>
+<p>When we compare latte to JSX, we see how much cleaner and shorted the code is.</p>
+<p>The block inside the admin never broke while we were refactoring the latte file.</p>
+<p>Looping is so much easier and concise, plus, we have the benefit of using some of our helper functions (<code className="language-php"><a href="/theme-redone/theme-functions/tr_a-link-helper/">tr_a()</a></code> and <code className="language-php"><a href="/theme-redone/theme-functions/tr_get_media/">tr_get_media()</a></code>) that do the &#8220;heavy-lifting&#8221; for us. Additionally, with the <code className="language-php">tr_get_media()</code> function, we have that second boolean attribute (when present and set to true, it will make the image load asynchronously). And in the end, as opposed to JSX, where we needed about 10  minutes to finish writing the rendering logic, with latte, we did that in 2 &#8211; 3 minutes only.</p>
+<div className="note mt40">
+<p>To summarize the comparison. We would suggest you use the PHP (latte) rendering approach most of the time to avoid headaches. And use the JS (JSX) approach for specific scenarios that are <a href="#jsx-rendering-use-cases">described below</a>.</p>
+</div>
+</div>
+<hr />
+<h2 id="jsx-rendering-use-cases"><strong>When to consider rendering via JS (JSX)</strong></h2>
+<p>We&#8217;ll show you 2 examples where rendering the block via JSX can be extremely useful.</p>
+<div id="example-1-wrapper-block" className="block-wrap mt40">
+<h4><strong>Example 1: The Wrapper Block</strong></h4>
+<p>Let&#8217;s imagine that we want the possibility of having a wrapper block.</p>
+<p>A block that doesn&#8217;t render anything on its own, but actually renders blocks that are nested within it.</p>
+<p>Additionally, this wrapper block will have a <a href="/theme-redone/gutenberg-blocks-framework/field-types/select/">Select Field</a> where we can determine the background color of the section (block) that will wrap around the nested blocks.</p>
+<p>For the brevity of this example, we will have only 2 blocks:</p>
+<ul>
+<li><strong>simple-title-block </strong>&#8211; this will be a simple block that only renders a title inside a div.</li>
+<li><strong>example-wrapper-block</strong> &#8211; this will be our wrapper block that wraps two <strong>simple-title-block</strong>s</li>
+</ul>
+<p>This will be the code responsible for creating the <strong>simple-title-block</strong>.</p>
+<ImageWithCaption
+  src={"/images/theme-redone/simple-title-block-example-wordpress-starter-theme.jpg"}
+  alt={"Simple Title Block Example | WebRedone"}
+  width={1135}
+  height={1310}
+/>
+
+<p>This block&#8217;s logic should be self-explanatory based on the screenshot. It&#8217;s just a simple block with one Text Field, that renders the <code>div&gt;h2&gt;[title]</code> on the front-end.</p>
+<h5 className="mt40"><strong>Let&#8217;s focus on the example-wrapper-block</strong></h5>
+<CodeBlock
+  language={"json"}
+  fileName={"[example-wrapper-block]/model.json"}
+  code={`{
+  "block_meta": {
+    "BLOCK_REGISTER_NAME": "example-wrapper-block",
+    "BLOCK_TITLE": "Example Wrapper Block",
+    "keywords": ["wrap", "background"],
+    "hasSidebar": false,
+    "hasExample": true,
+    "isJsRendered": true
+  },
+  "attributes": {
+    "wrapper_bg_color": {
+      "type": "object",
+      "field_meta": {
+        "type": "select",
+        "options": [
+          { "label": "White", "value": "--c-white" },
+          { "label": "Silver", "value": "--c-silver" }
+        ],
+        "label": "Background Color"
+      },
+      "default": {
+        "value": "--c-white"
+      }
+    }
+  }
+}`}
+/>
+<p>Two things to note about the Schema above are that the <code className="language-json">"isJsRendered": true</code> is present, and we have a Field Schema for the Select Field Type (with 2 options: white and silver. White is the option selected by default) that we will use in the admin.</p>
+<CodeBlock
+  language={"scss"}
+  fileName={"[example-wrapper-block]/_frontend.scss"}
+  code={`.example-wrapper-block {
+  --c-white: #fff;
+  --c-silver: #cecece;
+  padding-top: 200px;
+  padding-bottom: 200px;
+}`}
+/>
+<p>In this file, we are just defining the 2 CSS variables that will be set via the Select Field in the admin and used on the front-end.</p>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[example-wrapper-block]/EditMain.js"}
+  code={`const { InnerBlocks } = wp.blockEditor
+import TrDefaultFieldsHandler from '../../components/block-elements/TrDefaultFieldsHandler'
+
+const EditMain = (props) => {
+  const { className } = props
+
+  return (
+    <div className={\`\${className}\`}>
+      <TrDefaultFieldsHandler data={{ ...props }} />
+      <InnerBlocks onClick={(e) => e.stopPropagation()} />
+    </div>
+  )
+}
+
+export default EditMain`}
+/>
+<div className="note mt20 mb20">
+<p>Please read the EditMain.js page, if you haven&#8217;t already, before continuing.</p>
+</div>
+<p>In the EditMain.js file of the example-wrapper-block we have two important lines of code:</p>
+<ul>
+<li>Line 9: TrDefaultFieldsHandler component, explained in the EditMain.js page. It handles the Select Field in this example</li>
+<li>Like 10: InnerBlocks &#8211; This is Gutenberg&#8217;s component that makes it possible to nest blocks into another block.</li>
+</ul>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[example-wrapper-block]/View.js"}
+  code={`const { InnerBlocks } = wp.blockEditor
+
+const View = ({ wrapper_bg_color }) => {
+  return (
+    <section
+      className="example-wrapper-block"
+      style={{ backgroundColor: \`var(\${wrapper_bg_color.value})\` }}
+    >
+      <InnerBlocks.Content />
+    </section>
+  )
+}
+
+export default View`}
+/>
+<p>And finally, in the <code>View.js</code> file we are rendering everything on the front-end.</p>
+<p>We are destructuring the <code>wrapper_bg_color</code> from props and passing its value as a CSS variable to the style attribute of the wrapper section.</p>
+<p>Right below that line, on line 9, we are again using Gutenberg&#8217;s <code>InnerBlocks</code> component, but now like this <code className="language-jsx">&lt;InnerBlocks.Content /&gt;</code>. This is responsible for outputting the nested blocks inside our wrapper block.</p>
+<h5 className="mt40"><strong>This is the result</strong></h5>
+<ImageWithCaption
+  src={"/images/theme-redone/jsx-rendering-inner-blocks-wrapper-block-example.gif"}
+  alt={"jsx rendering innerblocks gutenberg example | nested blocks"}
+  width={1229}
+  height={709}
+/>
+<p>This was a simple example. You can imagine adding more controls.</p>
+<p>For example, padding-top and padding-bottom controls. Then, maybe if you want to have two sections, and then in between them some SVG graphic, what you could do is create horizontal and vertical position sliders by which you could position the graphic, and so on.</p>
+<p>In the end, this is just regular React code (enhanced by WP stuff), and almost anything is possible.</p>
+</div>
+<hr />
+<div className="block-wrap">
+<h4><strong>Example 2. Using Gutenberg&#8217;s <code>core/table</code> (or any other) block inside InnerBlocks and adding additional fields</strong></h4>
+<p>Let&#8217;s say we want to use Gutenberg&#8217;s <code>core/table</code> block, but also add our title field that will be shown above the table on the front-end.</p>
+<p>To achieve this, this is everything we need.</p>
+<CodeBlock
+  language={"json"}
+  fileName={"[custom-table]/model.json"}
+  code={`{
+  "block_meta": {
+    "BLOCK_REGISTER_NAME": "custom-table",
+    "BLOCK_TITLE": "Custom Table",
+    "keywords": [
+      "table",
+      "custom"
+    ],
+    "hasSidebar": false,
+    "hasExample": true,
+    "isJsRendered": true
+  },
+  "attributes": {
+    "title": {
+      "type": "object",
+      "field_meta": {
+        "type": "text",
+        "label": "Title"
+      },
+      "default": {
+        "text": ""
+      }
+    },
+  }
+}`}
+/>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[custom-table]/EditMain.js"}
+  code={`const { InnerBlocks } = wp.blockEditor
+import TrDefaultFieldsHandler from '../../components/block-elements/TrDefaultFieldsHandler'
+const BLOCKS_TEMPLATE = [['core/table', {}]]
+
+const EditMain = (props) => {
+  const { className } = props
+
+  return (
+    <div className={\`\${className}\`}>
+      <TrDefaultFieldsHandler data={{ ...props }} />
+      <InnerBlocks template={BLOCKS_TEMPLATE} templateLock={true} />
+    </div>
+  )
+}
+
+export default EditMain`}
+/>
+<p>Here, we are locking the InnerBlocks to only use one table block. We won&#8217;t be able to remove it or add any other blocks.</p>
+<CodeBlock
+  language={"jsx"}
+  fileName={"[custom-table]/View.js"}
+  code={`const { InnerBlocks } = wp.blockEditor
+
+const View = ({ title }) => {
+  return (
+    <section className="custom-table">
+      {title.text && <h2>{title.text}</h2>}
+      <InnerBlocks.Content />
+    </section>
+  )
+}
+
+export default View`}
+/>
+<p>In the admin, this block would look like this</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/jsx-rendered-block-innerblocks-locked-table-example-admin.jpg"}
+  alt={"jsx rendered block with innerblocks locked table admin ui example"}
+  width={1036}
+  height={252}
+/>
+<p>And this is how it might look like on the front-end</p>
+
+<ImageWithCaption
+  src={"/images/theme-redone/jsx-rendered-block-innerblocks-locked-table-example-front-end.jpg"}
+  alt={"jsx rendered block with innerblocks locked table front-end ui example | Gutenberg"}
+  width={872}
+  height={311}
+/>
+</div>

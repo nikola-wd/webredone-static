@@ -189,7 +189,7 @@ export const HomeWhatWeDo = () => {
           style={{ opacity: 1 }}
         >
           <div className={containerClasses} style={containerStyle}>
-            {slides.map((slide) => (
+            {slides.map(slide => (
               <div
                 key={slide.title}
                 className="embla__slide relative transition-opacity duration-300"
@@ -200,7 +200,7 @@ export const HomeWhatWeDo = () => {
                     <h3 className="text-secondary font-black leading-none mb-6 transition-all duration-200 text-[45px] xl:text-[35px] lg:text-[25px]">
                       {slide.title}
                     </h3>
-                    {slide.content.map((paragraph) => (
+                    {slide.content.map(paragraph => (
                       <p
                         key={paragraph}
                         className="mb-4 text-[16px] text-[#666] tracking-[0.8px] leading-[1.45] lg:text-[20px] mt-0"
