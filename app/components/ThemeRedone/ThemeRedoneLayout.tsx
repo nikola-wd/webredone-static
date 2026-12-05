@@ -1,35 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { ThemeRedoneHeader } from './ThemeRedoneHeader';
 import { ThemeRedoneSidebar } from './ThemeRedoneSidebar';
 import { SocialFollow } from './SocialFollow';
-import { PageNavigation } from './PageNavigation';
 import { useTheme } from '../../contexts/ThemeContext';
-
-interface NavigationLink {
-  text: string;
-  href: string;
-}
-
-interface ThemeRedoneLayoutProps {
-  children: React.ReactNode;
-  currentPath?: string;
-  prevLink?: NavigationLink;
-  nextLink?: NavigationLink;
-}
 
 /**
  * Docs shell: sticky header (h-16) + sidebar that is exactly viewport-high
  * (scrolls internally) + fluid content column. Dark mode is scoped to this
  * wrapper via the `dark` class.
+ *
+ * Mounted from app/(pages)/theme-redone/layout.tsx so it PERSISTS across docs
+ * navigations — the sidebar keeps its scroll position instead of remounting.
  */
-export function ThemeRedoneLayout({
-  children,
-  currentPath,
-  prevLink,
-  nextLink,
-}: ThemeRedoneLayoutProps) {
+export function ThemeRedoneLayout({ children }: { children: React.ReactNode }) {
+  const currentPath = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isDarkMode, toggleTheme } = useTheme();
 
@@ -69,10 +56,6 @@ export function ThemeRedoneLayout({
 
               <div className="mt-12">
                 <SocialFollow title="Follow us to stay updated" />
-              </div>
-
-              <div className="mt-10">
-                <PageNavigation prevLink={prevLink} nextLink={nextLink} />
               </div>
             </div>
           </div>

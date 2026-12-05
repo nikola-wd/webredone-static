@@ -24,7 +24,7 @@ export function ImageWithCaption({
   return (
     <figure className={`not-prose my-10 ${className}`}>
       <div
-        className="mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-28px_rgba(22,40,56,0.45)] dark:border-white/10 dark:bg-[#0f1b27]"
+        className="w-fit max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-28px_rgba(22,40,56,0.45)] dark:border-white/10 dark:bg-[#0f1b27]"
         style={{ width }}
       >
         <div
@@ -45,7 +45,7 @@ export function ImageWithCaption({
         />
       </div>
       {caption && (
-        <figcaption className="mt-4 text-center text-sm italic text-slate-600 dark:text-slate-400">
+        <figcaption className="mt-4 text-sm italic text-slate-600 dark:text-slate-400">
           {caption}
         </figcaption>
       )}

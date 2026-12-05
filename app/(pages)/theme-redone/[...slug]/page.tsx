@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { PageNavigation } from '@/app/components/ThemeRedone/PageNavigation';
 import { DocsArticle } from '@/app/components/ThemeRedone/DocsArticle';
-import { ThemeRedoneLayout } from '@/app/components/ThemeRedone/ThemeRedoneLayout';
 import { CodeBlock } from '@/app/components/ThemeRedone/CodeBlock';
 import { ImageWithCaption } from '@/app/components/ThemeRedone/ImageWithCaption';
 import { HighlightBox } from '@/app/components/ThemeRedone/HighlightBox';
@@ -170,19 +170,19 @@ export default async function ThemeRedonePage(props: Props) {
 
   const { frontmatter, content } = entry;
 
-  const currentPath = `/theme-redone/${slugPath.join('/')}`;
-
   return (
-    <ThemeRedoneLayout
-      currentPath={currentPath}
-      prevLink={frontmatter.prevLink}
-      nextLink={frontmatter.nextLink}
-    >
+    <>
       <DocsArticle
         breadcrumbs={frontmatter.breadcrumbs}
         content={content}
         components={mdxComponents}
       />
-    </ThemeRedoneLayout>
+      <div className="mt-10">
+        <PageNavigation
+          prevLink={frontmatter.prevLink}
+          nextLink={frontmatter.nextLink}
+        />
+      </div>
+    </>
   );
 }

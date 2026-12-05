@@ -45,7 +45,7 @@ export const baseDocsMdxComponents = {
       src={typeof src === 'string' ? src : ''}
       alt={alt || ''}
       loading="lazy"
-      className="mx-auto block h-auto max-w-full rounded-xl border border-slate-200 dark:border-white/10"
+      className="block h-auto max-w-full rounded-xl border border-slate-200 dark:border-white/10"
     />
   ),
 };

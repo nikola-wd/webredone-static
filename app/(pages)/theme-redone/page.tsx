@@ -3,7 +3,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { DocsArticle } from '@/app/components/ThemeRedone/DocsArticle';
-import { ThemeRedoneLayout } from '@/app/components/ThemeRedone/ThemeRedoneLayout';
 import { HeroVideo } from '@/app/components/ThemeRedone/HeroVideo';
 import { ImagesSection } from '@/app/components/ThemeRedone/ImagesSection';
 import { DescriptionSection } from '@/app/components/ThemeRedone/DescriptionSection';
@@ -166,16 +165,15 @@ export default async function ThemeRedonePage() {
   const nextLink = frontmatter.nextLink;
 
   return (
-    <ThemeRedoneLayout
-      currentPath="/theme-redone"
-      prevLink={prevLink}
-      nextLink={nextLink}
-    >
+    <>
       <DocsArticle
         breadcrumbs={frontmatter.breadcrumbs}
         content={content}
         components={mdxComponents}
       />
-    </ThemeRedoneLayout>
+      <div className="mt-10">
+        <PageNavigation prevLink={prevLink} nextLink={nextLink} />
+      </div>
+    </>
   );
 }
