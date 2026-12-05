@@ -129,7 +129,9 @@ export async function generateStaticParams() {
     }
   }
 
-  return await getAllMdxFiles(dir);
+  // Root index.mdx (empty slug) is served by theme-redone/page.tsx; a
+  // catch-all [...slug] cannot be empty, so it would break `next build`.
+  return (await getAllMdxFiles(dir)).filter(p => p.slug.length > 0);
 }
 
 export async function generateMetadata({ params }: Props) {

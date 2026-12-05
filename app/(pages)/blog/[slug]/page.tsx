@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { PageHero } from '@/app/components/Sections/PageHero';
 import { ContactCTA } from '@/app/components/Sections/ContactCTA';
 import { getAllPostSlugs, getPost } from '@/app/lib/blog';
 import { buildPostMetadata, PostSchemaGraph } from '@/app/lib/seo';
