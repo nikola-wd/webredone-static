@@ -3,8 +3,24 @@
 import { type FC, useEffect, useRef } from 'react';
 import noise from 'perlin.js';
 
-export const AnimatedCanvasGrid: FC<{ color?: string }> = ({
+interface AnimatedCanvasGridProps {
+  /** rgb triplet, e.g. "255, 255, 255" */
+  color?: string;
+  /** spacing between dots in px — smaller = denser field */
+  resolution?: number;
+  className?: string;
+}
+
+/**
+ * Signature Web Redone hero element: a field of dots driven by Perlin noise,
+ * each rotating and fading with the flow. Adapted for the 2026 redesign with
+ * crisp DPR rendering, noise-scaled dot sizes for depth, and a static
+ * fallback when the visitor prefers reduced motion.
+ */
+export const AnimatedCanvasGrid: FC<AnimatedCanvasGridProps> = ({
   color = '255, 255, 255',
+  resolution = 28,
+  className = 'pointer-events-none absolute inset-0 z-0 h-full w-full opacity-60',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -12,50 +28,47 @@ export const AnimatedCanvasGrid: FC<{ color?: string }> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const parentSection = canvas.parentElement;
+    const parent = canvas.parentElement;
     const ctx = canvas.getContext('2d');
+    if (!ctx || !parent) return;
 
-    if (!ctx || !parentSection) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    let width = 0;
+    let height = 0;
 
-    canvas.width = parentSection.scrollWidth;
-    canvas.height = parentSection.scrollHeight;
-
-    const resizeCanvas = () => {
-      canvas.width = parentSection.scrollWidth;
-      canvas.height = parentSection.scrollHeight;
+    const sizeCanvas = () => {
+      width = parent.scrollWidth;
+      height = parent.scrollHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-
-    window.addEventListener('resize', resizeCanvas);
-
-    let noiseVal: number;
-    let incN: number;
-    let speed: number;
-    let xOff: number;
-    let yOff: number;
-    let resolution: number;
-    let inflate: number;
-    let zInc = 0;
 
     noise.seed(Math.random() * 256);
 
+    const speed = 0.0011;
+    const incN = 0.044;
+    const inflate = 174;
+    let zInc = 0;
+
     const drawNoise = () => {
-      speed = 0.001;
-      incN = 0.044;
-      xOff = 0;
-      resolution = 30;
-      inflate = 174;
-
-      for (let x = -inflate; x <= canvas.width + inflate; x += resolution) {
-        yOff = 0;
-
-        for (let y = 0; y <= canvas.height + inflate; y += resolution) {
-          noiseVal = noise.simplex3(xOff, yOff, zInc);
+      let xOff = 0;
+      for (let x = -inflate; x <= width + inflate; x += resolution) {
+        let yOff = 0;
+        for (let y = 0; y <= height + inflate; y += resolution) {
+          const n = noise.simplex3(xOff, yOff, zInc);
+          const r = 1.1 + (n + 1) * 1.15; // 1.1 → 3.4px, depth via noise
           ctx.save();
           ctx.translate(x + inflate, y + inflate);
-          ctx.rotate(noiseVal * (Math.PI * 0.25));
+          ctx.rotate(n * (Math.PI * 0.25));
           ctx.beginPath();
-          ctx.fillStyle = `rgba(${color}, ${noiseVal})`;
-          ctx.arc(-inflate, -inflate, 2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${color}, ${Math.max(0, n)})`;
+          ctx.arc(-inflate, -inflate, r, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
           yOff += incN;
@@ -65,24 +78,36 @@ export const AnimatedCanvasGrid: FC<{ color?: string }> = ({
       zInc += speed;
     };
 
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
       drawNoise();
-      requestAnimationFrame(animate);
     };
 
-    animate();
+    // Repaint the (static) frame on resize so reduced-motion users don't end
+    // up with a blank canvas after a viewport / orientation change.
+    const onResize = () => {
+      sizeCanvas();
+      render();
+    };
+
+    sizeCanvas();
+    render();
+    window.addEventListener('resize', onResize);
+
+    let raf = 0;
+    if (!reduce) {
+      const animate = () => {
+        render();
+        raf = requestAnimationFrame(animate);
+      };
+      animate();
+    }
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
     };
-  }, [color]);
+  }, [color, resolution]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full bg-transparent opacity-50"
-      id="noise-canvas"
-    />
-  );
+  return <canvas ref={canvasRef} className={className} id="noise-canvas" />;
 };

@@ -1,73 +1,13 @@
-.caseStudyHero {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: calc(100vh - 200px);
-  min-height: 420px;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-}
-
-.caseStudyHero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(45deg, #1d81cc, #162838 50%);
-  opacity: 0.5;
-}
-
-.breadcrumbsTitleWrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1200px;
-  padding-left: 20px;
-  padding-right: 20px;
-  text-align: center;
-}
-
-.breadcrumbs {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 16px;
-}
-
-.breadcrumbs a {
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: none;
-}
-
-.breadcrumbs a:hover {
-  color: #fff;
-}
-
-.caseStudyHero h1 {
-  position: relative;
-  text-align: center;
-  line-height: 0.8;
-  color: #fff;
-  font-size: 180px;
-  font-weight: 700;
-  text-shadow: 1px 1px 30px rgba(0, 0, 0, 0.15);
-}
-
 .caseStudyBlock {
   display: flex;
-  padding: 80px;
   align-items: center;
-  min-height: 100vh;
+  gap: 70px;
+  padding: 90px 80px;
   background-color: #fff;
 }
 
 .silver {
-  background-color: #f4eff6;
+  background-color: var(--mist, #f5f7fa);
 }
 
 .reverse {
@@ -82,31 +22,29 @@
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
-  padding-top: 60px;
-  padding-bottom: 60px;
-  padding-right: 60px;
 }
 
 .reverse .txt {
-  padding-left: 60px;
-  padding-right: 0;
+  margin-left: auto;
 }
 
 .txt h2 {
-  color: #234059;
-  font-weight: 700;
-  font-size: 64px;
-  margin-bottom: 48px;
-  line-height: 1.05;
+  color: #16314a;
+  font-weight: 800;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  margin-bottom: 36px;
 }
 
 .txt p {
-  font-size: 21px;
-  color: #666;
+  font-size: 19px;
+  line-height: 1.62;
+  color: var(--muted, #5d6b78);
 }
 
 .txt p:not(:last-of-type) {
-  margin-bottom: 44px;
+  margin-bottom: 26px;
 }
 
 .txt p:last-of-type {
@@ -116,10 +54,13 @@
 .txt a {
   color: #1d81cc;
   text-decoration: none;
+  border-bottom: 1px solid rgba(29, 129, 204, 0.35);
+  transition: all 0.2s ease;
 }
 
 .txt a:hover {
   color: #162838;
+  border-bottom-color: #162838;
 }
 
 .txt strong {
@@ -127,16 +68,19 @@
   font-weight: 700;
 }
 
+.imageCol {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
 .imageCol img {
   display: block;
   max-width: 857px;
   width: 100%;
   height: auto;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.17);
-}
-
-.imageCol img:not(:last-of-type) {
-  margin-bottom: 34px;
+  border-radius: 18px;
+  box-shadow: 0 30px 70px -30px rgba(12, 24, 36, 0.45);
 }
 
 .moreImages {
@@ -145,6 +89,9 @@
 }
 
 .moreImagesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
   width: 100%;
   max-width: 1000px;
   margin-left: auto;
@@ -158,96 +105,57 @@
   max-width: 100%;
   width: 100%;
   height: auto;
-  box-shadow: 0 0 15px 5px rgba(22, 40, 56, 0.11);
-}
-
-.moreImagesContainer img:not(:last-of-type) {
-  margin-bottom: 80px;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -32px rgba(12, 24, 36, 0.4);
 }
 
 .moreCaseStudies {
   padding: 100px 0;
-  background-color: #f4eff6;
+  background-color: var(--mist, #f5f7fa);
 }
 
 .moreCaseStudies h2 {
-  margin-bottom: 100px;
-}
-
-@media (max-width: 1600px) {
-  .caseStudyHero h1 {
-    font-size: 124px;
-  }
-
-  .txt h2 {
-    font-size: 50px;
-  }
+  margin-bottom: 80px;
 }
 
 @media (max-width: 1199px) {
-  .caseStudyHero h1 {
-    font-size: 90px;
-  }
-
   .caseStudyBlock {
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-
-  .txt h2 {
-    font-size: 34px;
+    padding: 70px 50px;
+    gap: 50px;
   }
 }
 
 @media (max-width: 991px) {
-  .caseStudyHero {
-    height: calc(100vh - 130px);
-  }
-
-  .caseStudyHero h1 {
-    font-size: 70px;
-  }
-
   .caseStudyBlock,
   .reverse {
     flex-direction: column;
+    gap: 40px;
   }
 
   .caseStudyBlock {
     padding: 70px 30px;
-    min-height: 0;
   }
 
   .col {
     width: 100%;
   }
 
-  .txt,
-  .reverse .txt {
-    padding: 0 0 45px;
+  .txt {
+    max-width: 100%;
   }
 
   .txt p {
-    font-size: 19px;
+    font-size: 18px;
   }
 }
 
 @media (max-width: 575px) {
-  .caseStudyHero h1 {
-    font-size: 40px;
-  }
-
-  .breadcrumbs {
-    font-size: 14px;
-  }
-
   .caseStudyBlock {
     padding: 55px 20px;
   }
 
   .txt h2 {
-    font-size: 30px;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
   }
 
   .txt p {
@@ -255,7 +163,7 @@
   }
 
   .txt p:not(:last-of-type) {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .moreImages {
@@ -263,6 +171,6 @@
   }
 
   .moreImagesContainer img:not(:last-of-type) {
-    margin-bottom: 50px;
+    margin-bottom: 40px;
   }
 }

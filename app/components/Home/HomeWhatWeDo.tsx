@@ -1,11 +1,5 @@
-'use client';
+import Link from 'next/link';
 
-import { useCallback, useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
-import type { EmblaOptionsType } from 'embla-carousel';
-import { Button } from '../Button/Button';
-
-// The slides data:
 const slides = [
   {
     title: 'Custom WordPress Development',
@@ -39,137 +33,17 @@ const slides = [
   },
 ];
 
-// Breakpoints array as in old code
-// [mediaQuery, slidesToScroll, slideWidth%, draggable, flexWrap, gap]
-const breakpoints = [
-  ['(min-width: 1521px)', 1, 100 / 3, false, 'wrap', 50],
-  ['(max-width: 1520px)', 1, 100 / 3, false, 'wrap', 20],
-  ['(max-width: 1250px)', 1, 100, false, 'wrap', 0],
-  ['(max-width: 991px)', 1, 60, true, 'nowrap', 20],
-  ['(max-width: 767px)', 1, 80, true, 'nowrap', 20],
-  ['(max-width: 530px)', 1, 93, true, 'nowrap', 20],
-];
-
 export const HomeWhatWeDo = () => {
-  const [emblaNode, embla] = useEmblaCarousel();
-  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
-  const [nextBtnEnabled, setNextBtnEnabled] = useState(false);
-
-  const [currentSettings, setCurrentSettings] = useState<{
-    slidesToScroll: number;
-    slideWidth: number;
-    draggable: boolean;
-    flexWrap: string;
-    gap: number;
-  }>({
-    slidesToScroll: 1,
-    slideWidth: 100 / 3,
-    draggable: false,
-    flexWrap: 'wrap',
-    gap: 50,
-  });
-
-  const applyBreakpoints = useCallback(() => {
-    for (const bp of breakpoints) {
-      const [query, slidesToScroll, slideWidth, draggable, flexWrap, gap] =
-        bp as [string | false, number, number, boolean, string, number];
-
-      if (query === false || window.matchMedia(query).matches) {
-        setCurrentSettings({
-          slidesToScroll,
-          slideWidth,
-          draggable,
-          flexWrap,
-          gap,
-        });
-        return;
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      applyBreakpoints();
-      window.addEventListener('resize', applyBreakpoints);
-      return () => {
-        window.removeEventListener('resize', applyBreakpoints);
-      };
-    }
-  }, [applyBreakpoints]);
-
-  const options: EmblaOptionsType = {
-    loop: false,
-    align: 'center',
-    containScroll: false,
-    speed: 10,
-    slidesToScroll: currentSettings.slidesToScroll,
-    // We won't set "draggable" directly (since it doesn't exist).
-    // Instead, we use dragThreshold to simulate non-draggable behavior.
-  };
-
-  const onSelect = useCallback(() => {
-    if (!embla) return;
-    setSelectedIndex(embla.selectedScrollSnap());
-    setPrevBtnEnabled(embla.canScrollPrev());
-    setNextBtnEnabled(embla.canScrollNext());
-  }, [embla]);
-
-  useEffect(() => {
-    if (embla) {
-      // If draggable is false, set a large dragThreshold to disable dragging.
-      // If draggable is true, set it to 0 to enable normal dragging.
-      const dragThresholdValue = currentSettings.draggable ? 0 : 99999;
-
-      embla.reInit({
-        ...options,
-        dragFree: false, // We keep dragFree false as old code had no free dragging
-        dragThreshold: dragThresholdValue,
-      });
-      onSelect();
-      setScrollSnaps(embla.scrollSnapList());
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSettings, embla]);
-
-  useEffect(() => {
-    if (!embla) return;
-    setScrollSnaps(embla.scrollSnapList());
-    embla.on('select', onSelect);
-    embla.on('reInit', onSelect);
-  }, [embla, onSelect]);
-
-  const scrollPrev = useCallback(() => embla?.scrollPrev(), [embla]);
-  const scrollNext = useCallback(() => embla?.scrollNext(), [embla]);
-
-  const containerClasses = `embla__container flex ${
-    !currentSettings.draggable ? 'no-transform' : ''
-  }`;
-
-  const containerStyle = {
-    width: `calc(100% + ${currentSettings.gap}px)`,
-    marginLeft: `-${currentSettings.gap * 0.5}px`,
-    flexWrap: currentSettings.flexWrap as 'wrap' | 'nowrap',
-  } as React.CSSProperties;
-
-  const slideStyle = {
-    flex: `0 0 ${currentSettings.slideWidth}%`,
-    maxWidth: `${currentSettings.slideWidth}%`,
-    paddingLeft: `${currentSettings.gap * 0.5}px`,
-    paddingRight: `${currentSettings.gap * 0.5}px`,
-  } as React.CSSProperties;
-
   return (
     <section
-      className="home-what-we-do pt-0"
+      className="relative overflow-hidden bg-white"
       aria-label="Homepage What We Do Section"
     >
-      <div className="container pt-[100px] xl:pt-[80px] lg:pt-[70px]">
-        <h2 className="sec-title sec-title--with-lead text-brand font-bold text-center relative mb-[60px] leading-none sm:mb-[80px] lg:mb-[130px] uppercase">
+      <div className="container pt-[110px] lg:pt-[90px] pb-[20px]">
+        <h2 className="sec-title sec-title--with-lead" data-reveal>
           <span>What We Do</span>
         </h2>
-        <p className="lead text-center max-w-[956px] mx-auto text-[18px] font-light px-4 lg:text-[21px] xl:text-[24px] mt-0 text-[#666] tracking-[0.8px] leading-[1.45] mb-[60px] lg:mb-[80px] xl:mb-[120px]">
+        <p className="lead text-center" data-reveal>
           <span>
             We are a full-stack web development studio that specializes in
             crafting custom and scalable web solutions.
@@ -183,71 +57,56 @@ export const HomeWhatWeDo = () => {
           </span>
         </p>
 
-        <div
-          className="relative embla embla--home-services"
-          ref={emblaNode}
-          style={{ opacity: 1 }}
-        >
-          <div className={containerClasses} style={containerStyle}>
-            {slides.map(slide => (
-              <div
-                key={slide.title}
-                className="embla__slide relative transition-opacity duration-300"
-                style={slideStyle}
-              >
-                <div className="embla__slide__inner">
-                  <div className="new-home-service-card relative bg-white border-[3px] border-secondary p-[40px] transition-all duration-200 hover:translate-x-[3px] hover:-translate-y-[3px]">
-                    <h3 className="text-secondary font-black leading-none mb-6 transition-all duration-200 text-[45px] xl:text-[35px] lg:text-[25px]">
-                      {slide.title}
-                    </h3>
-                    {slide.content.map(paragraph => (
-                      <p
-                        key={paragraph}
-                        className="mb-4 text-[16px] text-[#666] tracking-[0.8px] leading-[1.45] lg:text-[20px] mt-0"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                    <p className="mb-0">
-                      <a
-                        href={slide.link}
-                        className="text-secondary font-normal"
-                      >
-                        {slide.linkText}
-                      </a>
-                    </p>
-                  </div>
-                </div>
+        {/* Desktop (lg+) grid → swipeable scroll-snap row below */}
+        <div className="-mx-[15px] flex snap-x snap-mandatory gap-6 overflow-x-auto px-[15px] pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+          {slides.map((slide, index) => (
+            <article
+              key={slide.title}
+              data-reveal
+              style={{ '--reveal-delay': `${index * 110}ms` } as React.CSSProperties}
+              className="group relative flex w-[85%] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] border border-black/[0.07] bg-white p-[36px] shadow-card transition-all duration-300 ease-spring hover:-translate-y-1.5 hover:border-secondary/30 hover:shadow-lift sm:w-[70%] md:w-[48%] lg:w-auto"
+            >
+              <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-secondary to-accent transition-transform duration-300 ease-spring group-hover:scale-x-100" />
+              <span className="mb-6 font-mono text-[13px] font-medium tracking-[0.2em] text-secondary/70">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mb-5 text-[25px] font-bold leading-[1.1] text-brand xl:text-[27px]">
+                {slide.title}
+              </h3>
+              <div className="flex-1 space-y-4">
+                {slide.content.map(paragraph => (
+                  <p
+                    key={paragraph}
+                    className="text-[15px] leading-[1.55] text-[color:var(--muted)] lg:text-[16px]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
-            ))}
-          </div>
+              <Link
+                href={slide.link}
+                className="group/link mt-7 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.06em] text-secondary transition-colors hover:text-brand"
+              >
+                {slide.linkText}
+                <span className="transition-transform duration-200 group-hover/link:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </article>
+          ))}
         </div>
 
-        <div className="buttons">
-          <button
-            type="button"
-            className="embla__btn embla__btn-prev"
-            onClick={scrollPrev}
-            disabled={!prevBtnEnabled}
-            aria-label="Go to previous slide"
-          />
-          <div className="embla__dots" />
-          <button
-            type="button"
-            className="embla__btn embla__btn-next"
-            onClick={scrollNext}
-            disabled={!nextBtnEnabled}
-            aria-label="Go to next slide"
-          />
+        <div className="mt-12 flex justify-center pb-[10px]">
+          <Link
+            href="/services"
+            className="group inline-flex items-center gap-3 rounded-full border-2 border-secondary px-9 py-3.5 text-[15px] font-bold uppercase tracking-[0.12em] text-secondary transition-all duration-200 ease-spring hover:bg-secondary hover:text-white"
+          >
+            Services
+            <span className="transition-transform duration-200 group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
         </div>
-
-        <Button
-          href="/services"
-          theme="gradient"
-          className="mx-auto mt-[120px] lg:mt-10"
-        >
-          services
-        </Button>
       </div>
     </section>
   );

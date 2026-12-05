@@ -13,12 +13,27 @@ export interface PortfolioCaseStudySection {
   silver: boolean;
 }
 
+export interface PortfolioCaseStudySeo {
+  /** Yoast dates from the live page */
+  datePublished: string;
+  dateModified: string;
+  /** live primary image (og:image + schema ImageObject), verbatim */
+  image: {
+    url: string;
+    width: number;
+    height: number;
+    type: string;
+    caption?: string;
+  };
+}
+
 export interface PortfolioCaseStudy {
   slug: string;
   title: string;
   description: string;
   heading: string;
   heroImage: string;
+  seo: PortfolioCaseStudySeo;
   sections: PortfolioCaseStudySection[];
   moreImages: PortfolioCaseStudyImage[];
   relatedSlugs: string[];
@@ -101,6 +116,18 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
     heading: 'Beach Front',
     heroImage:
       '/img/portfolio/beach-front/webredone-wordpress-website-beachfrontpropertymanagement-hero-1.webp',
+    seo: {
+      datePublished: '2019-09-19T21:31:54+00:00',
+      dateModified: '2022-08-10T21:14:36+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2019/09/webredone-wordpress-website-beachfrontpropertymanagement-hero-1.webp',
+        width: 1920,
+        height: 800,
+        type: 'image/webp',
+        caption:
+          'custom wordpress theme beachfront property management - webredone.com',
+      },
+    },
     sections: [
       {
         title: 'ABOUT BEACH FRONT',
@@ -128,7 +155,7 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       },
       {
         title: 'HOW WE DID IT',
-        html: '<p>We approached developing Beach Front&#8217;s new website as we do for any WordPress-based project. From scratch, based on our tested and proven theme starter.</p> <p>At that time, <a href="https://webredone.com/blog/wordpress-gutenberg-editor-what-it-is-and-why-its-great/">Gutenberg</a> hadn&#8217;t yet been developed; In order to get as much possibility regarding different layouts and the ease of reusing and rearranging sections, we went with the ACF&#8217;s Flexible Content field.</p>',
+        html: '<p>We approached developing Beach Front&#8217;s new website as we do for any WordPress-based project. From scratch, based on our tested and proven theme starter.</p> <p>At that time, <a href="/blog/wordpress-gutenberg-editor-what-it-is-and-why-its-great/">Gutenberg</a> hadn&#8217;t yet been developed; In order to get as much possibility regarding different layouts and the ease of reusing and rearranging sections, we went with the ACF&#8217;s Flexible Content field.</p>',
         images: [
           {
             src: '/img/portfolio/beach-front/beachfront_webredone_design_and_development_studio_3.jpg',
@@ -160,6 +187,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
     heading: 'NuLife',
     heroImage:
       '/img/portfolio/nulife/webredone_web-design-and-development-agency_nuliferecovery-hero-image.jpg',
+    seo: {
+      datePublished: '2019-05-09T09:20:59+00:00',
+      dateModified: '2019-09-26T22:37:25+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2019/05/webredone_web-design-and-development-agency_nuliferecovery-hero-image.jpg',
+        width: 1920,
+        height: 860,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT NULIFE',
@@ -217,6 +254,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       'Custom Wordpress with twig templating language website. We coded the website based on the web design that 100Danish provided. Large website, heavy ajax use.',
     heading: 'REFUGEPOINT',
     heroImage: '/img/portfolio/refugepoint/map.jpg',
+    seo: {
+      datePublished: '2018-12-24T21:13:32+00:00',
+      dateModified: '2019-09-26T22:40:45+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/map.jpg',
+        width: 1901,
+        height: 862,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT REFUGEPOINT',
@@ -275,6 +322,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
     heading: 'Zakuvavanje',
     heroImage:
       '/img/portfolio/zakuvavanje/zakuvavanje_recept_azijska_pileca_krilca1.jpg',
+    seo: {
+      datePublished: '2018-12-16T22:25:52+00:00',
+      dateModified: '2019-09-26T22:46:35+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/zakuvavanje_recept_azijska_pileca_krilca1.jpg',
+        width: 800,
+        height: 533,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT ZAKUVAVANJE',
@@ -328,6 +385,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       'Custom Web design and development of a web e-commerce platform for a french start-up Peemz. Our team did the front-end part while their team coded back-end.',
     heading: 'Peemz Ecommerce',
     heroImage: '/img/portfolio/peemz-ecommerce/login-boutique-bg-3.jpg',
+    seo: {
+      datePublished: '2018-12-16T21:12:31+00:00',
+      dateModified: '2019-09-26T22:43:46+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/login-boutique-bg-3.jpg',
+        width: 1920,
+        height: 1205,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT PEEMZ',
@@ -385,6 +452,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       'Web design and development for a french e-commerce and fashion start-up Peemz. We did web design, development and optimization of the website.',
     heading: 'Peemz',
     heroImage: '/img/portfolio/peemz/peemzhero.jpg',
+    seo: {
+      datePublished: '2018-12-16T16:19:22+00:00',
+      dateModified: '2019-09-26T22:42:59+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/peemzhero.jpg',
+        width: 1902,
+        height: 870,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT PEEMZ',
@@ -443,6 +520,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
     heading: 'Dreamhost',
     heroImage:
       '/img/portfolio/dreamhost/af85c7c7-7716-483f-aed9-9861cbc5bdf9_Instagram20and20WordPress-750x498.jpg',
+    seo: {
+      datePublished: '2018-12-15T23:57:47+00:00',
+      dateModified: '2019-09-26T22:35:43+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/af85c7c7-7716-483f-aed9-9861cbc5bdf9_Instagram20and20WordPress-750x498.jpg',
+        width: 750,
+        height: 498,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT DREAMHOST',
@@ -501,6 +588,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       'New website and blog coded for Bixlabs based on their web design. Website itself is static and coded in PHP while the blog is coded in Wordpress.',
     heading: 'Bixlabs',
     heroImage: '/img/portfolio/bixlabs/bixlabshero.jpg',
+    seo: {
+      datePublished: '2018-12-15T23:37:36+00:00',
+      dateModified: '2019-09-26T22:32:51+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/bixlabshero.jpg',
+        width: 1901,
+        height: 857,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT BIXLABS',
@@ -559,6 +656,16 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       'Custom WooCommerce website coded for SiliPint based on the design their team provided. It featureds ACF custom fields and cart gifts logic integration.',
     heading: 'SiliPint',
     heroImage: '/img/portfolio/silipint/candy-cane-hero.jpg',
+    seo: {
+      datePublished: '2018-12-15T23:04:33+00:00',
+      dateModified: '2019-09-26T22:45:54+00:00',
+      image: {
+        url: 'https://webredone.com/wp-content/uploads/2018/12/candy-cane-hero.jpg',
+        width: 1800,
+        height: 703,
+        type: 'image/jpeg',
+      },
+    },
     sections: [
       {
         title: 'ABOUT SILIPINT',

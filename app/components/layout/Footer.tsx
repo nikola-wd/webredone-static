@@ -4,9 +4,10 @@ export const Footer: React.FC = () => {
   return (
     <footer
       className="
-        relative z-[1] pt-[90px] pb-[40px] overflow-hidden 
-        bg-main-gradient 
-        [box-shadow:inset_0_4px_20px_rgba(0,0,0,0.23)]
+        relative z-[1] overflow-hidden pt-[90px] pb-[40px]
+        bg-ink-gradient
+        before:pointer-events-none before:absolute before:inset-0 before:bg-grid-light before:bg-[length:54px_54px] before:opacity-40 before:[mask-image:radial-gradient(circle_at_50%_0%,#000,transparent_72%)]
+        after:pointer-events-none after:absolute after:left-1/2 after:top-0 after:h-px after:w-[60%] after:-translate-x-1/2 after:bg-gradient-to-r after:from-transparent after:via-secondary/50 after:to-transparent
       "
     >
       <div className="absolute w-[1150px] right-[-20px] top-0 opacity-[0.08]">
@@ -49,10 +50,9 @@ export const Footer: React.FC = () => {
       <div className="px-[15px] w-full mx-auto md:w-[960px] lg:w-[1199px] xl:w-[1470px] relative max-w-[calc(100%-30px)]">
         <div className="flex flex-wrap gap-[30px] lg:flex-nowrap">
           <div className="flex-1 max-w-[500px] max-[810px]:mb-[60px] max-[810px]:min-h-[290px]">
-            TODO: Replace with Link
             <a
               href="/"
-              className="block translate-y-[-14px] mb-[14px]"
+              className="block translate-y-[-14px] mb-[14px] transition-opacity duration-200 hover:opacity-80"
               aria-label="Web Redone Logo Footer - Go to homepage"
             >
               <svg width="240" viewBox="0 0 336.2 86">
@@ -155,40 +155,24 @@ export const Footer: React.FC = () => {
             aria-label="footer navigation"
             className="flex flex-col items-center pr-[50px] max-[810px]:min-h-[290px] max-[810px]:mb-[60px] max-[810px]:align-start max-[810px]:pl-[60px] max-[540px]:p-0 max-[490px]:p-0"
           >
-            <h5>Site Links</h5>
-            <ul className="m-0 p-0 list-none flex flex-col space-y-[10px] max-[810px]:space-y-[4px]">
-              <li>
-                <a
-                  href="/about"
-                  className="text-[#fefeff] text-[20px] tracking-[1.2px] no-underline"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services"
-                  className="text-[#fefeff] text-[20px] tracking-[1.2px] no-underline"
-                >
-                  Services
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/portfolio"
-                  className="text-[#fefeff] text-[20px] tracking-[1.2px] no-underline"
-                >
-                  Portfolio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                  className="text-[#fefeff] text-[20px] tracking-[1.2px] no-underline"
-                >
-                  Contact
-                </a>
-              </li>
+            <h5 className="mb-[26px] text-white font-semibold">Site Links</h5>
+            <ul className="m-0 flex list-none flex-col space-y-[14px] p-0 max-[810px]:space-y-[8px]">
+              {[
+                { href: '/about-us', label: 'About' },
+                { href: '/services', label: 'Services' },
+                { href: '/portfolio', label: 'Portfolio' },
+                { href: '/contact-us', label: 'Contact' },
+              ].map(link => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 text-[19px] tracking-[0.4px] text-white/80 no-underline transition-colors duration-200 hover:text-white"
+                  >
+                    <span className="h-px w-0 bg-accent transition-all duration-300 ease-spring group-hover:w-5" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
           <div className="w-[350px] max-[1070px]:w-[260px] max-[810px]:w-[340px] max-[810px]:max-w-[340px] max-[810px]:min-h-[290px] max-[810px]:mb-[60px] max-[810px]:pl-0 max-[490px]:w-full max-[490px]:max-w-full max-[490px]:min-w-full">
@@ -312,106 +296,6 @@ export const Footer: React.FC = () => {
                 </svg>
               </a>
             </div>
-            <div className="mt-[30px]">
-              <a
-                href="https://clutch.co/profile/web-redone#reviews"
-                aria-label="WebRedone Clutch Profile"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <svg
-                  width="130"
-                  viewBox="0 0 132.7 45"
-                  className="w-[130px] h-auto"
-                >
-                  <g>
-                    <path
-                      fill="#EF4234;"
-                      d="M52.5,16.5l-4.6,2.4c-0.3,0.2-0.7-0.1-0.6-0.4l0.9-5.1c0-0.1,0-0.3-0.1-0.4l-3.6-3.5
-										c-0.3-0.3-0.1-0.7,0.3-0.7l4.9,0c0.2,0,0.3-0.1,0.4-0.3l2.3-5.3c0.1-0.3,0.6-0.3,0.8,0l2.3,5.3c0.1,0.2,0.2,0.3,0.4,0.3l4.9,0
-										c0.4,0,0.6,0.4,0.3,0.7L57.3,13c-0.1,0.1-0.1,0.2-0.1,0.4l0.9,5.1c0.1,0.3-0.3,0.6-0.6,0.4l-4.6-2.4C52.7,16.4,52.6,16.4,52.5,16.5
-										z"
-                    />
-                    <path
-                      fill="#EF4234;"
-                      d="M70.1,16.5l-4.6,2.4c-0.3,0.2-0.7-0.1-0.6-0.4l0.9-5.1c0-0.1,0-0.3-0.1-0.4l-3.6-3.5
-										c-0.3-0.3-0.1-0.7,0.3-0.7l4.9,0c0.2,0,0.3-0.1,0.4-0.3l2.3-5.3c0.1-0.3,0.6-0.3,0.8,0L73,8.6c0.1,0.2,0.2,0.3,0.4,0.3l4.9,0
-										c0.4,0,0.6,0.4,0.3,0.7L74.9,13c-0.1,0.1-0.1,0.2-0.1,0.4l0.9,5.1c0.1,0.3-0.3,0.6-0.6,0.4l-4.6-2.4C70.4,16.4,70.2,16.4,70.1,16.5
-										z"
-                    />
-                    <path
-                      fill="#EF4234;"
-                      d="M87.8,16.5l-4.6,2.4c-0.3,0.2-0.7-0.1-0.6-0.4l0.9-5.1c0-0.1,0-0.3-0.1-0.4l-3.6-3.5
-										c-0.3-0.3-0.1-0.7,0.3-0.7l4.9,0c0.2,0,0.3-0.1,0.4-0.3l2.3-5.3c0.1-0.3,0.6-0.3,0.8,0l2.3,5.3c0.1,0.2,0.2,0.3,0.4,0.3l4.9,0
-										c0.4,0,0.6,0.4,0.3,0.7L92.6,13c-0.1,0.1-0.1,0.2-0.1,0.4l0.9,5.1c0.1,0.3-0.3,0.6-0.6,0.4l-4.6-2.4C88.1,16.4,88,16.4,87.8,16.5z"
-                    />
-                    <path
-                      fill="#EF4234;"
-                      d="M105.5,16.5l-4.6,2.4c-0.3,0.2-0.7-0.1-0.6-0.4l0.9-5.1c0-0.1,0-0.3-0.1-0.4l-3.6-3.5
-										c-0.3-0.3-0.1-0.7,0.3-0.7l4.9,0c0.2,0,0.3-0.1,0.4-0.3l2.3-5.3c0.1-0.3,0.6-0.3,0.8,0l2.3,5.3c0.1,0.2,0.2,0.3,0.4,0.3l4.9,0
-										c0.4,0,0.6,0.4,0.3,0.7l-3.6,3.5c-0.1,0.1-0.1,0.2-0.1,0.4l0.9,5.1c0.1,0.3-0.3,0.6-0.6,0.4l-4.6-2.4
-										C105.8,16.4,105.7,16.4,105.5,16.5z"
-                    />
-                    <path
-                      fill="#EF4234;"
-                      d="M123,16.5l-4.6,2.4c-0.3,0.2-0.7-0.1-0.6-0.4l0.9-5.1c0-0.1,0-0.3-0.1-0.4L115,9.5
-										c-0.3-0.3-0.1-0.7,0.3-0.7l4.9,0c0.2,0,0.3-0.1,0.4-0.3l2.3-5.3c0.1-0.3,0.6-0.3,0.8,0l2.3,5.3c0.1,0.2,0.2,0.3,0.4,0.3l4.9,0
-										c0.4,0,0.6,0.4,0.3,0.7l-3.6,3.5c-0.1,0.1-0.1,0.2-0.1,0.4l0.9,5.1c0.1,0.3-0.3,0.6-0.6,0.4l-4.6-2.4
-										C123.2,16.4,123.1,16.4,123,16.5z"
-                    />
-                  </g>
-                  <g>
-                    <circle fill="#EF4234;" cx="21" cy="22.8" r="6" />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M35.6,35.4c-4,4.8-10.3,7.6-17.2,6.7C9.6,41,2.5,33.9,1.6,25.1
-										C0.3,13.4,9.4,3.4,20.8,3.4c5.8,0,11,2.6,14.6,6.6l-5.3,6.1c-6.1-4.9-13.2-4.4-17-0.1c-3.2,3.7-3,9.2-0.1,13.1
-										c3.7,5,10.4,5.6,17.2-0.1L35.6,35.4z"
-                    />
-                  </g>
-                  <g>
-                    <path
-                      fill="#FFFFFF"
-                      d="M50.7,32.5h1.4v1h-1.4v2.3h-1.3v-2.3h-4.5v-0.7l4.5-6.9h1.3V32.5z M46.4,32.5h3.1v-4.9l-0.2,0.3
-										L46.4,32.5z"
-                    />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M63.4,31.8h-2.7v4h-1.5v-10H63c1.3,0,2.3,0.3,3,0.8c0.7,0.5,1,1.3,1,2.2
-										c0,0.6-0.2,1.2-0.6,1.6s-0.9,0.8-1.6,1l2.7,4.2v0.1h-1.6L63.4,31.8z M60.7,30.7h2.3c0.8,0,1.4-0.2,1.8-0.5c0.4-0.3,0.7-0.8,0.7-1.4
-										c0-0.6-0.2-1.1-0.6-1.4c-0.4-0.3-1-0.5-1.8-0.5h-2.3V30.7z"
-                    />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M75.7,31.2h-5v3.5h5.8v1.1h-7.3v-10h7.2V27h-5.7v3.2h5V31.2z"
-                    />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M82.2,34.1l3.3-8.2h1.7l-4.3,10h-1.3l-4.3-10h1.6L82.2,34.1z"
-                    />
-                    <path fill="#FFFFFF;" d="M90.3,35.8h-1.5v-10h1.5V35.8z" />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M99.5,31.2h-5v3.5h5.8v1.1H93v-10h7.2V27h-5.7v3.2h5V31.2z"
-                    />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M104.7,32.7l0.2,1.3l0.3-1.2l2.3-6.9h1.3l2.2,6.9l0.3,1.2l0.2-1.3l1.8-6.8h1.5
-										l-2.8,10h-1.4l-2.4-7.3l-0.2-0.8l-0.2,0.8l-2.5,7.3h-1.4l-2.8-10h1.5L104.7,32.7z"
-                    />
-                    <path
-                      fill="#FFFFFF;"
-                      d="M119.9,31.4c-1.3-0.3-2.2-0.7-2.8-1.2c-0.6-0.5-0.9-1.1-0.9-1.7
-										c0-0.8,0.4-1.4,1.1-1.9c0.7-0.5,1.7-0.8,2.8-0.8c0.8,0,1.5,0.1,2.1,0.4c0.6,0.3,1.1,0.6,1.4,1.1c0.3,0.5,0.5,1,0.5,1.5h-1.5
-										c0-0.6-0.2-1.1-0.7-1.4c-0.4-0.3-1.1-0.5-1.9-0.5c-0.7,0-1.3,0.1-1.7,0.4c-0.4,0.3-0.6,0.7-0.6,1.2c0,0.4,0.2,0.8,0.6,1
-										c0.4,0.3,1.1,0.5,2,0.8c1,0.2,1.7,0.5,2.2,0.8c0.5,0.3,0.9,0.6,1.2,1c0.3,0.4,0.4,0.8,0.4,1.3c0,0.8-0.4,1.5-1.1,1.9
-										c-0.7,0.5-1.7,0.7-2.9,0.7c-0.8,0-1.5-0.1-2.2-0.4c-0.7-0.3-1.2-0.6-1.6-1.1s-0.6-1-0.6-1.6h1.5c0,0.6,0.3,1.1,0.8,1.4
-										c0.5,0.3,1.2,0.5,2.1,0.5c0.8,0,1.4-0.1,1.8-0.4c0.4-0.3,0.6-0.7,0.6-1.2s-0.2-0.9-0.6-1.1C121.7,31.9,121,31.7,119.9,31.4z"
-                    />
-                  </g>
-                </svg>
-              </a>
-            </div>
 
             <address className="not-italic mt-[20px]">
               <h6 className="text-white text-[17px] tracking-[1px] mb-[4px]">
@@ -425,27 +309,26 @@ export const Footer: React.FC = () => {
                     <span>Belgrade</span>, <span>Serbia</span>{' '}
                     <span>11000</span>
                   </span>
-                  <br />
                 </span>
-                <a href="tel:+381649068222" className="underline text-white">
-                  (+381) 64-906-82-22
-                </a>
               </p>
             </address>
 
-            <div className="mt-4">
-              <ul className="list-none p-0 m-0 inline-flex space-x-[10px]">
-                {/* TODO: Replace ith link */}
-                <li className="relative text-white">
-                  <a href="/privacy-policy" className="text-[13px] underline">
+            <div className="mt-6">
+              <ul className="m-0 flex list-none items-center gap-3 p-0">
+                <li>
+                  <a
+                    href="/privacy-policy"
+                    className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
+                  >
                     Privacy Policy
                   </a>
-                  <span className="absolute left-[calc(100%+5px)] top-[16px] text-white text-[12px]">
-                    |
-                  </span>
                 </li>
+                <li aria-hidden className="h-3 w-px bg-white/20" />
                 <li>
-                  <a href="/terms" className="text-[13px] underline">
+                  <a
+                    href="/terms-of-use"
+                    className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
+                  >
                     Terms of Service
                   </a>
                 </li>

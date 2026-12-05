@@ -1,14 +1,31 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatedCanvasGrid } from '@/app/components/AnimatedCanvasGrid';
+import { PageHero } from '@/app/components/Sections/PageHero';
+import { LatestBlogPosts } from '@/app/components/Sections/LatestBlogPosts';
 import { ContactCTA } from '@/app/components/Sections/ContactCTA';
+import {
+  buildPageMetadata,
+  SchemaGraph,
+  type PageSeo,
+} from '@/app/lib/seo';
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
+  path: '/services/',
   title: 'Services - Web Redone',
   description:
     'Web Redone Full Stack Web Design & Development agency - Services page',
+  ogTitle: 'Services',
+  ogType: 'article',
+  datePublished: '2018-11-19T15:11:12+00:00',
+  dateModified: '2019-02-14T19:12:16+00:00',
+  breadcrumbs: [
+    { name: 'Home', item: 'https://webredone.com/' },
+    { name: 'Services' },
+  ],
 };
+
+export const metadata: Metadata = buildPageMetadata(seo);
 
 const services = [
   {
@@ -126,84 +143,26 @@ const techStack = [
   },
 ];
 
-const posts = [
-  {
-    title: 'Web Hosting Explained: A Beginner’s Guide',
-    href: '/blog/web-hosting-explained-a-beginners-guide/',
-    image: '/img/beginners-guide-to-web-hosting-thumbnail.jpg',
-    date: 'Dec 17, 2022',
-    updated: '',
-  },
-  {
-    title: 'Introducing Theme Redone – the modern WordPress Starter Theme',
-    href: '/blog/wordpress-theme-starter-theme-redone/',
-    image: '/img/introducing-theme-redone-wordpress-framework-by-webredone.jpg',
-    date: 'Aug 21, 2022',
-    updated: '',
-  },
-  {
-    title: 'Embed React Components in WordPress Websites',
-    href: '/blog/embed-react-components-in-wordpress-websites/',
-    image: '/img/how-to-render-react-components-in-wordpress-1.jpg',
-    date: 'Mar 29, 2022',
-    updated: ' (Updated: Sep 2, 2022) ',
-  },
-];
-
-function ArrowIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 792.033 792.033"
-      aria-hidden="true"
-      className="ml-3 fill-current"
-    >
-      <path d="M617.858,370.896L221.513,9.705c-13.006-12.94-34.099-12.94-47.105,0c-13.006,12.939-13.006,33.934,0,46.874 l372.447,339.438L174.441,735.454c-13.006,12.94-13.006,33.935,0,46.874s34.099,12.939,47.104,0l396.346-361.191 c6.932-6.898,9.904-16.043,9.441-25.087C627.763,386.972,624.792,377.828,617.858,370.896z" />
-    </svg>
-  );
-}
-
 export default function ServicesPage() {
   return (
     <main className="main-content bg-white">
-      <section
-        className="relative isolate flex min-h-[360px] items-center overflow-hidden bg-main-gradient pt-[74px] text-white md:min-h-[430px]"
-        role="banner"
-      >
-        <AnimatedCanvasGrid />
-        <div className="container relative z-[1]">
-          <div className="max-w-[900px]">
-            <ol className="mb-8 flex items-center gap-3 text-[15px] tracking-[0.7px] text-white/80 md:text-[17px]">
-              <li>
-                <Link className="text-white/85 hover:text-white" href="/">
-                  Home
-                </Link>
-              </li>
-              <li className="text-white/60">/</li>
-              <li>
-                <Link
-                  className="text-white/85 hover:text-white"
-                  href="/services/"
-                >
-                  Services
-                </Link>
-              </li>
-            </ol>
-            <h1 className="text-[54px] font-bold uppercase leading-none text-white sm:text-[68px] md:text-[90px] xl:text-[112px]">
-              Services
-            </h1>
-          </div>
-        </div>
-      </section>
+      <SchemaGraph {...seo} />
+      <PageHero
+        title="Services"
+        crumbs={[
+          { name: 'Home', href: '/' },
+          { name: 'Services', href: '/services/' },
+        ]}
+      />
 
-      <section className="flow">
+      {/* Intro */}
+      <section className="bg-white">
         <div className="container py-[90px] md:py-[110px] xl:py-[130px]">
-          <h2 className="sec-title sec-title--with-lead text-center">
+          <h2 className="sec-title sec-title--with-lead text-center" data-reveal>
             Full-Stack
             <br /> web development team
           </h2>
-          <p className="lead text-center">
+          <p className="lead text-center" data-reveal>
             Rather than being a full-service agency, we focus on what we know
             the best.
             <br />
@@ -213,37 +172,43 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="services-grid pb-[90px] md:pb-[120px]">
-        <div className="container space-y-[70px] md:space-y-[95px]">
-          {services.map(service => (
+      {/* Services */}
+      <section className="services-grid bg-white pb-[90px] md:pb-[120px]">
+        <div className="container space-y-[40px] md:space-y-[50px]">
+          {services.map((service, index) => (
             <article
               key={service.title}
-              className={`grid items-center gap-0 overflow-hidden bg-white shadow-[0_15px_35px_rgba(22,40,56,0.12)] md:grid-cols-2 ${
+              data-reveal
+              className={`group grid items-center overflow-hidden rounded-[24px] border border-black/[0.06] bg-white shadow-card transition-all duration-300 ease-spring hover:-translate-y-1 hover:shadow-lift md:grid-cols-2 ${
                 service.reverse ? 'md:[&>*:first-child]:order-2' : ''
               }`}
             >
-              <div className="relative aspect-square min-h-[300px] w-full overflow-hidden bg-silver">
+              {/* Single site-wide service-image ratio: 3:2 (1536x1024). */}
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-silver">
                 <Image
                   src={service.image}
                   alt={service.alt}
-                  width={720}
-                  height={720}
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(min-width: 720px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 ease-spring group-hover:scale-[1.04]"
                 />
+                <span className="absolute left-6 top-6 grid h-12 w-12 place-items-center rounded-full bg-white/90 font-mono text-[15px] font-bold text-secondary backdrop-blur">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
-              <div className="p-[35px] sm:p-[45px] md:p-[60px] xl:p-[80px]">
-                <h3 className="mb-7 text-[32px] font-black leading-[1.05] tracking-[1.6px] text-brand md:text-[42px] xl:text-[52px]">
+              <div className="p-[34px] sm:p-[48px] md:p-[56px] xl:p-[72px]">
+                <h3 className="mb-6 text-[30px] font-bold leading-[1.05] text-brand md:text-[38px] xl:text-[46px]">
                   {service.title}
                 </h3>
-                <p className="mb-8 max-w-[620px] text-[18px] leading-[1.55] tracking-[0.8px] text-[#666] md:text-[20px]">
+                <p className="mb-8 max-w-[560px] text-[17px] leading-[1.6] text-[color:var(--muted)] md:text-[19px]">
                   {service.text}
                 </p>
                 <Link
                   href={service.href}
-                  className="inline-flex items-center text-[18px] font-bold uppercase tracking-[1px] text-secondary transition hover:text-brand"
+                  className="inline-flex items-center gap-2 text-[15px] font-bold uppercase tracking-[0.08em] text-secondary transition hover:gap-3 hover:text-brand"
                 >
                   Read More
-                  <ArrowIcon />
+                  <span aria-hidden>→</span>
                 </Link>
               </div>
             </article>
@@ -251,23 +216,29 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="tech-stack bg-silver py-[90px] md:py-[110px] xl:py-[130px]">
+      {/* Tech stack */}
+      <section className="tech-stack bg-mist py-[90px] md:py-[110px] xl:py-[130px]">
         <div className="container">
-          <h2 className="sec-title sec-title--with-lead">Tech Stack</h2>
-          <p className="lead text-center">
+          <h2 className="sec-title sec-title--with-lead" data-reveal>
+            Tech Stack
+          </h2>
+          <p className="lead text-center" data-reveal>
             Languages, tools, frameworks and other tech we are experts at and
             use on a daily basis at WebRedone
           </p>
 
-          <div className="grid grid-cols-1 gap-[15px] sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:gap-x-[20px] xl:gap-y-[15px]">
+          <div
+            className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+            data-reveal
+          >
             {techStack.map(tech => (
               <div
                 key={tech.name}
                 tabIndex={0}
-                className="group relative min-h-[60px] rounded-[6px] bg-white p-[10px] shadow-[0_6px_18px_rgba(22,40,56,0.06)] outline-none transition hover:-translate-y-1 hover:z-20 hover:shadow-[0_18px_35px_rgba(22,40,56,0.14)] focus-visible:-translate-y-1 focus-visible:z-20 focus-visible:shadow-[0_18px_35px_rgba(22,40,56,0.14)]"
+                className="group relative min-h-[64px] rounded-[14px] border border-black/[0.05] bg-white p-[14px] shadow-soft outline-none transition-all duration-300 ease-spring hover:z-20 hover:-translate-y-1 hover:border-secondary/30 hover:shadow-lift focus-visible:z-20 focus-visible:-translate-y-1 focus-visible:shadow-lift"
               >
-                <div className="flex items-center gap-[12px] transition duration-200">
-                  <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[5px] bg-brand p-[7px]">
+                <div className="flex items-center gap-[12px]">
+                  <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[10px] bg-brand p-[8px] transition-transform duration-300 ease-spring group-hover:scale-105">
                     <Image
                       src={tech.icon}
                       alt=""
@@ -276,12 +247,12 @@ export default function ServicesPage() {
                       className="h-full w-full object-contain"
                     />
                   </div>
-                  <div className="text-[20px] font-normal leading-none tracking-[0] text-black md:text-[21px]">
+                  <div className="text-[18px] font-semibold leading-none text-brand md:text-[19px]">
                     {tech.name}
                   </div>
                 </div>
-                <div className="pointer-events-none absolute left-1/2 top-[-14px] z-30 w-[270px] -translate-x-1/2 -translate-y-full rounded-[5px] bg-brand px-[15px] py-[12px] opacity-0 shadow-[0_15px_35px_rgba(22,40,56,0.25)] transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <p className="m-0 text-[13px] leading-[1.3] tracking-[0] text-white lg:text-[13px]">
+                <div className="pointer-events-none absolute left-1/2 top-[-14px] z-30 w-[260px] -translate-x-1/2 -translate-y-full rounded-[12px] bg-brand px-[16px] py-[13px] opacity-0 shadow-lift transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <p className="m-0 text-[13px] leading-[1.35] text-white/90 lg:text-[13px]">
                     {tech.description}
                   </p>
                   <span className="absolute left-1/2 top-full h-0 w-0 -translate-x-1/2 border-x-[7px] border-t-[7px] border-x-transparent border-t-brand" />
@@ -292,60 +263,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section
-        className="more-blog-posts py-[90px] md:py-[120px]"
-        aria-label="Latest Blog Posts Section"
-      >
-        <div className="container text-center">
-          <h2 className="sec-title text-center">
-            <span>Latest Blog Posts</span>
-          </h2>
-          <div className="grid gap-[45px] text-left md:grid-cols-3 xl:gap-[60px]">
-            {posts.map(post => (
-              <article key={post.title} className="card card--blog">
-                <Link
-                  href={post.href}
-                  className="relative mb-7 block aspect-[1.876/1] overflow-hidden bg-silver"
-                  title={post.title}
-                  aria-label={`Read more about ${post.title}`}
-                >
-                  <Image
-                    src={post.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 720px) 33vw, 100vw"
-                    className="object-cover transition duration-300 hover:scale-105"
-                  />
-                </Link>
-                <div>
-                  <h3 className="mb-5 text-[27px] font-black leading-[1.12] tracking-[1px] text-brand xl:text-[34px]">
-                    <Link href={post.href} title={post.title}>
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="mb-0 text-[15px] tracking-[0.6px] text-[#777] lg:text-[16px]">
-                    <span>
-                      <time>{post.date}</time>
-                      {post.updated && (
-                        <span className="last-updated-on">
-                          {post.updated}
-                        </span>
-                      )}
-                      &nbsp;
-                    </span>
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <Link
-            href="/blog/"
-            className="mx-auto mt-[60px] inline-flex min-w-[220px] items-center justify-center rounded-[15px] bg-main-gradient px-[35px] py-[18px] text-[18px] font-bold text-white shadow-[0_10px_25px_rgba(29,129,204,0.3)] transition hover:opacity-90"
-          >
-            <span>Go to Blog</span>
-          </Link>
-        </div>
-      </section>
+      <LatestBlogPosts />
 
       <ContactCTA />
     </main>

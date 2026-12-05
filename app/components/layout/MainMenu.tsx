@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -12,23 +12,47 @@ const menuItems = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/about-us', label: 'About Us' },
   { href: '/blog', label: 'Blog' },
-  { href: '/contact-us', label: 'Contact Us' },
 ];
+
+const isCurrent = (pathname: string, href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+
 export const MainMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    document.body.classList.toggle('js-is-open');
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Lock body scroll while the mobile drawer is open.
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  const close = () => setIsOpen(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-white shadow-[0_0_15px_rgba(0,0,0,0.3)] overflow-visible md:overflow-hidden">
-      <div className="mx-auto px-4 flex justify-between items-center py-[7px] pb-[10px]">
+    <header
+      className={classNames(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-spring',
+        scrolled
+          ? 'border-b border-black/5 bg-white/80 shadow-[0_8px_30px_-12px_rgba(22,40,56,0.22)] backdrop-blur-xl'
+          : 'border-b border-white/0 bg-white/55 backdrop-blur-md'
+      )}
+    >
+      <div className="mx-auto flex max-w-[1620px] items-center justify-between px-5 py-3 md:px-8">
         <Link
           href="/"
-          className="flex items-center w-[170px] translate-y-[3px] lg:translate-y-[1px] max-lg:w-[150px]"
+          onClick={close}
+          className="relative z-[60] flex w-[160px] items-center max-lg:w-[142px]"
           aria-label="Web Redone Logo - Go to homepage"
         >
           <Image
@@ -40,102 +64,125 @@ export const MainMenu = () => {
           />
         </Link>
 
+        {/* Desktop nav */}
         <nav
-          className={classNames(
-            'fixed md:relative md:translate-x-0',
-            'top-[53px] md:top-auto left-full md:left-auto',
-            'bg-white md:bg-transparent',
-            'w-[400px] md:w-auto h-screen md:h-auto',
-            'z-30 transition-transform duration-400 ease-cubic-in-out',
-            isOpen ? 'translate-x-[-100%]' : 'translate-x-0',
-            'max-sm:w-[80%]'
-          )}
+          className="hidden items-center gap-1 md:flex"
           aria-label="main navigation"
         >
-          <ul
-            className={classNames(
-              'flex flex-col md:flex-row md:gap-[20px] lg:gap-[30px] m-0 p-0 list-none',
-              'h-[calc(100vh-53px)] md:h-auto',
-              'md:items-center'
-            )}
-          >
-            {menuItems.map((item, index) => {
-              const isLast = index === menuItems.length - 1;
-              const isActive = pathname === item.href;
-
-              return (
-                <li
-                  key={item.href}
+          {menuItems.map(item => {
+            const active = isCurrent(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={classNames(
+                  'group relative whitespace-nowrap px-3 py-2 text-[15px] font-medium tracking-[0.01em] transition-colors duration-200 lg:px-4',
+                  active ? 'text-brand' : 'text-brand/70 hover:text-brand'
+                )}
+              >
+                {item.label}
+                <span
                   className={classNames(
-                    'md:first:ml-0',
-                    'w-full md:w-auto h-[53px] md:h-auto m-0',
-                    'border-b md:border-b-0 border-[#lightgrey]',
-                    index === 0 && 'border-t md:border-t-0',
-                    isActive && 'md:font-bold'
+                    'absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full bg-gradient-to-r from-secondary to-accent transition-transform duration-300 ease-spring',
+                    active
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
                   )}
-                >
-                  <Link
-                    href={item.href}
-                    className={classNames(
-                      'text-brand text-[18px] font-normal leading-none no-underline',
-                      'flex md:inline-flex relative',
-                      'w-full md:w-auto h-full md:h-auto justify-center items-center',
-                      isLast &&
-                        'bg-main-gradient !text-white md:rounded-[25px] px-[30px] py-3 hover:opacity-90 transition-all duration-200 ease-cubic-in-out md:ml-0',
-                      // Desktop hover effect
-                      'md:before:content-[""] md:before:absolute md:before:top-0 md:before:left-1/2 md:before:-translate-x-1/2 md:before:w-[50px] md:before:h-[10px] md:before:bg-secondary md:before:-translate-y-[42px] md:before:transition-transform md:before:duration-200 md:before:ease-cubic-in-out',
-                      'hover:text-brand md:hover:before:-translate-y-[28px]'
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                />
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact-us"
+            className="group ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(22,40,56,0.7)] transition-all duration-200 ease-spring hover:bg-secondary hover:shadow-glow lg:ml-3 lg:px-6"
+          >
+            Contact Us
+            <span className="transition-transform duration-200 group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
         </nav>
 
+        {/* Mobile toggle */}
         <button
           type="button"
-          className={classNames(
-            'flex md:hidden flex-col justify-between h-[25px] bg-transparent border-0 p-0 cursor-pointer outline-none',
-            isOpen &&
-              'w-[36px] h-[29px] translate-x-[6px] transition-all duration-200 ease-cubic-in-out'
-          )}
-          onClick={toggleMenu}
-          aria-label="Toggle Mobile Menu"
+          className="relative z-[60] flex h-[26px] w-[34px] flex-col items-center justify-center gap-[6px] md:hidden"
+          onClick={() => setIsOpen(o => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
         >
-          {[1, 2, 3].map(line => (
-            <span
-              key={line}
-              className={classNames(
-                'block w-[35px] h-[3px] bg-secondary transition-all duration-200 ease-cubic-in-out',
-                isOpen && [
-                  'w-[36px]',
-                  line === 1 && 'origin-left rotate-45',
-                  line === 2 && 'origin-center scale-x-0',
-                  line === 3 && 'origin-left -rotate-45',
-                ]
-              )}
-            />
-          ))}
+          <span
+            className={classNames(
+              'block h-[3px] w-[30px] rounded-full bg-brand transition-all duration-300 ease-spring',
+              isOpen && 'translate-y-[9px] rotate-45'
+            )}
+          />
+          <span
+            className={classNames(
+              'block h-[3px] w-[30px] rounded-full bg-brand transition-all duration-300 ease-spring',
+              isOpen && 'opacity-0'
+            )}
+          />
+          <span
+            className={classNames(
+              'block h-[3px] w-[30px] rounded-full bg-brand transition-all duration-300 ease-spring',
+              isOpen && '-translate-y-[9px] -rotate-45'
+            )}
+          />
         </button>
       </div>
 
-      {/* Mobile backdrop */}
+      {/* Mobile drawer */}
       <button
         type="button"
+        aria-hidden={!isOpen}
+        tabIndex={-1}
+        onClick={close}
         className={classNames(
-          'md:hidden fixed top-[64px] left-0 w-full h-screen bg-black transition-opacity duration-400 ease-cubic-in-out z-10',
-          isOpen
-            ? 'opacity-30 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+          'fixed inset-0 z-40 bg-brand/40 backdrop-blur-sm transition-opacity duration-300 md:hidden',
+          isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
-        onClick={() => {
-          setIsOpen(false);
-          document.body.classList.remove('js-is-open');
-        }}
       />
+      <nav
+        className={classNames(
+          'fixed right-0 top-0 z-50 flex h-[100dvh] w-[84%] max-w-[360px] flex-col bg-white shadow-2xl transition-transform duration-300 ease-spring md:hidden',
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        )}
+        aria-label="mobile navigation"
+      >
+        <div className="h-[64px] shrink-0 border-b border-black/5" />
+        <ul className="flex flex-1 flex-col gap-1 px-6 py-8">
+          {menuItems.map(item => {
+            const active = isCurrent(pathname, item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={close}
+                  className={classNames(
+                    'flex items-center justify-between rounded-xl px-4 py-3.5 text-[19px] font-semibold transition-colors',
+                    active
+                      ? 'bg-mist text-secondary'
+                      : 'text-brand hover:bg-mist'
+                  )}
+                >
+                  {item.label}
+                  <span className="text-secondary">→</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="px-6 pb-10">
+          <Link
+            href="/contact-us"
+            onClick={close}
+            className="flex items-center justify-center gap-2 rounded-full bg-main-gradient px-6 py-4 text-[16px] font-semibold text-white shadow-glow"
+          >
+            Contact Us <span>→</span>
+          </Link>
+        </div>
+      </nav>
     </header>
   );
 };
