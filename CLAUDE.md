@@ -2,7 +2,7 @@
 
 ## Node version — always use nvm
 
-This project runs on **Node v24.22.2**, managed with **nvm**. The version is pinned in `.nvmrc` (and `engines.node` in `package.json`).
+This project runs on **Node v24.22.2**, managed with **nvm**. The version is pinned in `.nvmrc`; `engines.node` in `package.json` holds the major (`24.x`) — Vercel only selects major versions, and a `>=` range would make it build on the newest major.
 
 Before running any `node` / `npm` / `npx` command:
 
@@ -12,7 +12,7 @@ source ~/.nvm/nvm.sh && nvm use
 
 - Never run with whatever `node` happens to be on PATH — older versions (e.g. v10) are installed and break `next dev` ("SyntaxError: Unexpected token ?").
 - Do not hardcode other version paths (e.g. `~/.nvm/versions/node/v22.x`). `.nvmrc` is the source of truth.
-- If the Node version is changed: update `.nvmrc` and `engines.node` together, delete `node_modules` and `.next`, then run `npm install` again.
+- If the Node version is changed: update `.nvmrc` and `engines.node` (major, e.g. `26.x`) together, delete `node_modules` and `.next`, then run `npm install` again.
 - npm 11 only runs package install scripts that are approved in `allowScripts` in `package.json` (currently `sharp`, `fsevents`). Approve new ones with `npm install-scripts approve <pkg>`.
 
 ## Dev server
@@ -22,6 +22,11 @@ source ~/.nvm/nvm.sh && nvm use && npm run dev
 ```
 
 Runs at http://localhost:3000 (Next.js 15 + Turbopack).
+
+## Branches, hosting, indexing
+
+- Hosted on Vercel. `main` → Production, `develop` → staging (Preview). Push to deploy. Details: `docs/adr/0003-vercel-hosting-and-indexing.md`.
+- Search indexing is off everywhere unless the build has `SITE_INDEXING=on` (then no `X-Robots-Tag: noindex` header). Set it only on Vercel Production, only after the domain points here.
 
 ## Architecture Decision Records
 

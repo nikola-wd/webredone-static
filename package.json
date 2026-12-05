@@ -47,6 +47,6 @@
     "fsevents@2.3.3": true
   },
   "engines": {
-    "node": ">=24.22.2"
+    "node": "24.x"
   }
 }

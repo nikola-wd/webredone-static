@@ -35,3 +35,4 @@ Pure styling tweaks and bug fixes don't need one.
 | ---- | ---------------------------------------------------------------------- | -------- | ---------- |
 | 0001 | [Remove the Theme Redone newsletter signup](0001-remove-theme-redone-newsletter.md) | Accepted | 2026-12-05 |
 | 0002 | [One sitemap.xml instead of Yoast's sitemap index](0002-single-sitemap.md) | Accepted | 2026-12-05 |
+| 0003 | [Host on Vercel; indexing off by default](0003-vercel-hosting-and-indexing.md) | Accepted | 2026-12-06 |
