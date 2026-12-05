@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { MDX_OPTIONS } from '@/app/lib/mdxOptions';
 import { ContactCTA } from '@/app/components/Sections/ContactCTA';
 import { getAllPostSlugs, getPost } from '@/app/lib/blog';
 import { buildPostMetadata, PostSchemaGraph } from '@/app/lib/seo';
@@ -134,7 +135,11 @@ export default async function BlogPostPage({ params }: Props) {
           prose-code:rounded prose-code:bg-mist prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-brand prose-code:before:content-none prose-code:after:content-none
           prose-pre:rounded-[14px] prose-pre:bg-ink prose-pre:shadow-soft"
         >
-          <MDXRemote source={post.content} components={mdxComponents} />
+          <MDXRemote
+            source={post.content}
+            components={mdxComponents}
+            options={MDX_OPTIONS}
+          />
         </div>
       </article>
 

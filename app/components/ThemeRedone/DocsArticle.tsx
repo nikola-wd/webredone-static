@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { MDX_OPTIONS } from '@/app/lib/mdxOptions';
 import { DOCS_PROSE, baseDocsMdxComponents } from './docsMdx';
 
 interface Crumb {
@@ -66,6 +67,7 @@ export function DocsArticle({
           <MDXRemote
             source={content}
             components={{ ...baseDocsMdxComponents, ...components }}
+            options={MDX_OPTIONS}
           />
         </div>
       </div>

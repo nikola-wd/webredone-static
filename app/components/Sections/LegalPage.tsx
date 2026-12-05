@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { MDX_OPTIONS } from '@/app/lib/mdxOptions';
 import { PageHero } from './PageHero';
 import { SchemaGraph, type PageSeo } from '@/app/lib/seo';
 
@@ -58,7 +59,7 @@ export function LegalPage({ slug }: { slug: string }) {
           prose-a:text-secondary prose-a:decoration-secondary/40 prose-a:underline-offset-4 hover:prose-a:text-brand
           prose-strong:text-brand"
         >
-          <MDXRemote source={content} />
+          <MDXRemote source={content} options={MDX_OPTIONS} />
         </div>
       </article>
     </main>
