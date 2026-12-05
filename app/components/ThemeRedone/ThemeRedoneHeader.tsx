@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, Menu, X, Mail, Sun, Moon } from 'lucide-react';
+import { Search, Menu, X, Sun, Moon } from 'lucide-react';
 import { LogoWhite } from '../SVG/LogoWhite';
 
 interface ThemeRedoneHeaderProps {
@@ -43,21 +43,6 @@ export function ThemeRedoneHeader({
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link
-            href="#newsletter"
-            className="mr-2 hidden text-sm font-medium text-slate-600 transition-colors hover:text-brand dark:text-slate-300 dark:hover:text-white md:inline"
-          >
-            Newsletter
-          </Link>
-
-          <a
-            href="mailto:contact@webredone.com"
-            className={`${iconBtn} max-sm:hidden`}
-            aria-label="Email us"
-          >
-            <Mail className="h-5 w-5" />
-          </a>
-
           <button
             type="button"
             onClick={onThemeToggle}

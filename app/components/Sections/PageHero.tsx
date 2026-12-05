@@ -44,7 +44,9 @@ export const PageHero = ({
             aria-hidden
           />
           <div
-            className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(29,129,204,0.78),rgba(12,24,36,0.86))]"
+            // Light scrim: the case-study photo must stay clearly visible (as
+            // on the live site); just enough darkening for the white title.
+            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(12,24,36,0.55),rgba(12,24,36,0.2)_70%),linear-gradient(180deg,rgba(12,24,36,0.45),transparent_35%)]"
             aria-hidden
           />
         </>
@@ -63,22 +65,27 @@ export const PageHero = ({
 
       <div className={`container relative z-10 ${center ? 'text-center' : ''}`}>
         <ol
-          className={`mb-7 flex flex-wrap items-center gap-2 font-mono text-[13px] tracking-[0.12em] text-white/55 md:text-[14px] ${
-            center ? 'justify-center' : ''
-          }`}
+          className={`mb-7 flex flex-wrap items-center gap-2 font-mono text-[13px] tracking-[0.12em] md:text-[14px] ${
+            bgImage
+              ? 'text-white/85 [text-shadow:0_1px_8px_rgba(12,24,36,0.6)]'
+              : 'text-white/55'
+          } ${center ? 'justify-center' : ''}`}
           data-reveal
         >
           {crumbs.map((crumb, i) => {
             const last = i === crumbs.length - 1;
             return (
-              <li key={`${crumb.href}-${i}`} className="flex items-center gap-2">
+              <li
+                key={`${crumb.href}-${i}`}
+                className="flex items-center gap-2"
+              >
                 {i > 0 && <span className="text-accent/70">/</span>}
                 <Link
                   href={crumb.href}
                   className={
                     last
                       ? 'text-white'
-                      : 'text-white/55 transition-colors hover:text-white'
+                      : `${bgImage ? 'text-white/85' : 'text-white/55'} transition-colors hover:text-white`
                   }
                 >
                   {crumb.name}
@@ -90,8 +97,8 @@ export const PageHero = ({
 
         <h1
           className={`text-[clamp(2.8rem,8vw,7rem)] font-extrabold uppercase leading-[0.95] text-white ${
-            center ? 'mx-auto max-w-[18ch]' : 'max-w-[14ch]'
-          }`}
+            bgImage ? '[text-shadow:0_4px_30px_rgba(12,24,36,0.45)]' : ''
+          } ${center ? 'mx-auto max-w-[18ch]' : 'max-w-[14ch]'}`}
           data-reveal
           style={{ '--reveal-delay': '90ms' } as React.CSSProperties}
         >

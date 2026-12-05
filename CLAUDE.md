@@ -22,3 +22,7 @@ source ~/.nvm/nvm.sh && nvm use && npm run dev
 ```
 
 Runs at http://localhost:3000 (Next.js 15 + Turbopack).
+
+## Architecture Decision Records
+
+Decisions that remove/replace a feature or service, change a cross-cutting convention, or leave follow-up work outside the repo get an ADR in `docs/adr/` — copy `docs/adr/TEMPLATE.md` to the next `NNNN-title.md`, add it to the index in `docs/adr/README.md`, and commit it with the change. Read existing ADRs before reversing a past decision.

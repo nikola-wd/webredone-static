@@ -8,7 +8,6 @@ import { CodeBlock } from '@/app/components/ThemeRedone/CodeBlock';
 import { ImageWithCaption } from '@/app/components/ThemeRedone/ImageWithCaption';
 import { HighlightBox } from '@/app/components/ThemeRedone/HighlightBox';
 import { ComparisonTable } from '@/app/components/ThemeRedone/ComparisonTable';
-import { SocialNewsletter } from '@/app/components/ThemeRedone/SocialNewsletter';
 
 export interface ThemeRedoneImage {
   url: string;
@@ -57,7 +56,6 @@ const mdxComponents = {
   ImageWithCaption,
   HighlightBox,
   ComparisonTable,
-  SocialNewsletter,
 };
 
 async function getThemeRedoneEntry(slugPath: string[]) {

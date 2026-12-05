@@ -163,6 +163,42 @@ body {
   }
 }
 
+/* ---------- Blog: Theme Redone CTA (verbatim WP markup `.tr-post-cta`) ----
+   The ported HTML carries a white "{THEME:REDONE}" SVG wordmark, so the card
+   is always dark (as on the live site) — readable in light and dark themes. */
+@layer components {
+  .tr-post-cta {
+    @apply relative my-12 overflow-hidden rounded-[22px] px-6 pb-9 pt-11 text-center shadow-lift md:px-12;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(47, 155, 232, 0.28), transparent 55%),
+      linear-gradient(160deg, #16314a 0%, #0e1c2b 60%, #0a1622 100%);
+  }
+
+  .tr-post-cta h3 {
+    @apply mx-auto mb-4 mt-0 max-w-[22ch] font-display text-[clamp(1.4rem,3vw,2rem)] font-extrabold uppercase leading-[1.1] text-white;
+  }
+
+  .tr-post-cta p {
+    @apply mx-auto mb-8 max-w-[52ch] text-[17px] leading-[1.6] text-white/80;
+  }
+
+  .tr-post-cta > a {
+    @apply mx-auto mb-8 block max-w-[440px] no-underline transition-transform duration-300 hover:scale-[1.02];
+  }
+
+  .tr-post-cta > a svg {
+    @apply h-auto w-full;
+  }
+
+  .tr-post-cta > div {
+    @apply flex flex-wrap justify-center gap-3;
+  }
+
+  .tr-post-cta .btn--tr-entry-white {
+    @apply inline-flex items-center rounded-full bg-white px-7 py-2.5 text-[14px] font-bold uppercase tracking-[0.08em] text-brand no-underline transition-colors duration-200 hover:bg-accent hover:text-ink;
+  }
+}
+
 /* ---------- Scroll reveal ----------
    Hidden state is gated behind `.js` (set before paint by an inline script in
    the layout). Without JavaScript — or for crawlers that don't run the

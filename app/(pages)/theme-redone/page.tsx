@@ -8,7 +8,6 @@ import { HeroVideo } from '@/app/components/ThemeRedone/HeroVideo';
 import { ImagesSection } from '@/app/components/ThemeRedone/ImagesSection';
 import { DescriptionSection } from '@/app/components/ThemeRedone/DescriptionSection';
 import { FeaturesSection } from '@/app/components/ThemeRedone/FeaturesSection';
-import { SocialNewsletter } from '@/app/components/ThemeRedone/SocialNewsletter';
 import { GitHubLink } from '@/app/components/ThemeRedone/GitHubLink';
 import { DependenciesSection } from '@/app/components/ThemeRedone/DependenciesSection';
 import { InstallationSteps } from '@/app/components/ThemeRedone/InstallationSteps';
@@ -31,8 +30,7 @@ interface ThemeRedoneSection {
     | 'hero-video'
     | 'images'
     | 'description'
-    | 'features'
-    | 'social-newsletter';
+    | 'features';
   title?: string;
   text?: string;
   image?: ThemeRedoneImage;
@@ -48,10 +46,8 @@ interface ThemeRedoneSection {
   content?: string;
   // Features
   featureItems?: Array<{ text: string; icon: string }>;
-  // Social Newsletter
+  // Social
   socialTitle?: string;
-  newsletterTitle?: string;
-  newsletterSubtitle?: string;
   nextLink?: { text: string; href: string };
 }
 
@@ -84,7 +80,6 @@ const mdxComponents = {
   ImagesSection,
   DescriptionSection,
   FeaturesSection,
-  SocialNewsletter,
   GitHubLink,
   DependenciesSection,
   InstallationSteps,

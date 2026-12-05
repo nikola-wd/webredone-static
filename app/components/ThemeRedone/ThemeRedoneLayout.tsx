@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ThemeRedoneHeader } from './ThemeRedoneHeader';
 import { ThemeRedoneSidebar } from './ThemeRedoneSidebar';
-import { SocialNewsletter } from './SocialNewsletter';
+import { SocialFollow } from './SocialFollow';
 import { PageNavigation } from './PageNavigation';
 import { useTheme } from '../../contexts/ThemeContext';
 
@@ -67,12 +67,8 @@ export function ThemeRedoneLayout({
             <div className="mx-auto w-full max-w-[1180px]">
               {children}
 
-              <div id="newsletter" className="mt-12 scroll-mt-24">
-                <SocialNewsletter
-                  socialTitle="Follow us to stay updated"
-                  newsletterTitle="Join Our Newsletter"
-                  newsletterSubtitle="To get updates about Theme Redone"
-                />
+              <div className="mt-12">
+                <SocialFollow title="Follow us to stay updated" />
               </div>
 
               <div className="mt-10">

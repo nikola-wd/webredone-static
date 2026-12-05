@@ -32,7 +32,10 @@ export function DocsArticle({
               return (
                 <li key={crumb.href} className="flex items-center">
                   {index > 0 && (
-                    <span aria-hidden="true" className="mx-2.5 text-slate-300 dark:text-slate-600">
+                    <span
+                      aria-hidden="true"
+                      className="mx-2.5 text-slate-300 dark:text-slate-600"
+                    >
                       /
                     </span>
                   )}
