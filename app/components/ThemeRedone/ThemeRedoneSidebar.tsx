@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 interface SidebarItem {
@@ -331,6 +331,29 @@ export function ThemeRedoneSidebar({
   currentPath,
 }: ThemeRedoneSidebarProps) {
   const navRef = useRef<HTMLElement>(null);
+  // Scroll-edge shadows: shown only while there is more content that way.
+  const [edges, setEdges] = useState({ top: false, bottom: false });
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const update = () => {
+      const top = nav.scrollTop > 2;
+      const bottom = nav.scrollTop + nav.clientHeight < nav.scrollHeight - 2;
+      setEdges(prev =>
+        prev.top === top && prev.bottom === bottom ? prev : { top, bottom }
+      );
+    };
+    update();
+    nav.addEventListener('scroll', update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(nav);
+    Array.from(nav.children).forEach(child => ro.observe(child));
+    return () => {
+      nav.removeEventListener('scroll', update);
+      ro.disconnect();
+    };
+  }, []);
 
   // Keep the active entry visible inside the (independently scrolling) nav.
   useEffect(() => {
@@ -382,6 +405,19 @@ export function ThemeRedoneSidebar({
             ))}
           </ul>
         </nav>
+
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-slate-900/[0.14] to-transparent transition-opacity duration-200 dark:from-black/90 ${
+            edges.top ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-900/[0.14] to-transparent transition-opacity duration-200 dark:from-black/90 ${
+            edges.bottom ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
       </aside>
     </>
   );
