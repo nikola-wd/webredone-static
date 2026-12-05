@@ -34,3 +34,4 @@ Pure styling tweaks and bug fixes don't need one.
 | #    | Title                                                                  | Status   | Date       |
 | ---- | ---------------------------------------------------------------------- | -------- | ---------- |
 | 0001 | [Remove the Theme Redone newsletter signup](0001-remove-theme-redone-newsletter.md) | Accepted | 2026-12-05 |
+| 0002 | [One sitemap.xml instead of Yoast's sitemap index](0002-single-sitemap.md) | Accepted | 2026-12-05 |
