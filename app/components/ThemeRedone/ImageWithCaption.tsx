@@ -9,35 +9,43 @@ interface ImageWithCaptionProps {
   height?: number;
 }
 
+/**
+ * Screenshot in a "window" frame. Rendered at (max) its intrinsic width and
+ * never upscaled or hover-zoomed — upscaling made small screenshots blurry.
+ */
 export function ImageWithCaption({
   src,
   alt,
   caption,
-  className = 'w-full my-12',
+  className = '',
   width = 800,
   height = 600,
 }: ImageWithCaptionProps) {
   return (
-    <figure className={className}>
-      <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-gray-200/30 dark:border-gray-700/30 group">
-        {/* Image Header with 3 dots */}
-        <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
-          <div className="w-3 h-3 rounded-full bg-red-400"></div>
-          <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-          <div className="w-3 h-3 rounded-full bg-green-400"></div>
+    <figure className={`not-prose my-10 ${className}`}>
+      <div
+        className="mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-28px_rgba(22,40,56,0.45)] dark:border-white/10 dark:bg-[#0f1b27]"
+        style={{ width }}
+      >
+        <div
+          className="flex h-9 items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 dark:border-white/10 dark:bg-white/5"
+          aria-hidden="true"
+        >
+          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </div>
-
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          className="w-full h-auto transition-all duration-500 group-hover:scale-105"
+          sizes={`(max-width: ${width}px) 100vw, ${width}px`}
+          className="block h-auto w-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </div>
       {caption && (
-        <figcaption className="text-base text-gray-600 dark:text-gray-400 mt-6 text-center italic bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/50 dark:to-gray-900/50 py-4 px-6 rounded-2xl border border-gray-200/30 dark:border-gray-700/30 backdrop-blur-sm">
+        <figcaption className="mt-4 text-center text-sm italic text-slate-600 dark:text-slate-400">
           {caption}
         </figcaption>
       )}

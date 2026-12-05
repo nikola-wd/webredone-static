@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { LogoWhite } from '../SVG/LogoWhite';
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
@@ -50,98 +52,13 @@ export const Footer: React.FC = () => {
       <div className="px-[15px] w-full mx-auto md:w-[960px] lg:w-[1199px] xl:w-[1470px] relative max-w-[calc(100%-30px)]">
         <div className="flex flex-wrap gap-[30px] lg:flex-nowrap">
           <div className="flex-1 max-w-[500px] max-[810px]:mb-[60px] max-[810px]:min-h-[290px]">
-            <a
+            <Link
               href="/"
               className="block translate-y-[-14px] mb-[14px] transition-opacity duration-200 hover:opacity-80"
               aria-label="Web Redone Logo Footer - Go to homepage"
             >
-              <svg width="240" viewBox="0 0 336.2 86">
-                <polygon
-                  fill="#fff"
-                  points="86,43 79.1,43 79.1,7 66.3,7 66.3,43 59.3,43 59.3,0 86,0"
-                />
-                <path
-                  fill="#fff"
-                  d="M43,86c23.7,0,43-19.3,43-43h-7c0,19.9-16.2,36-36,36c-19.9,0-36-16.2-36-36V7
-							h12.8v36c0,12.8,10.4,23.3,23.3,23.3c12.8,0,23.3-10.4,23.3-23.3h-7c0,9-7.3,16.3-16.3,16.3c-9,0-16.3-7.3-16.3-16.3V0H0v43
-							C0,66.7,19.3,86,43,86z"
-                />
-                <path
-                  fill="#bbbdbf"
-                  d="M86,3.2v14.3c-2.6,1.7-5,3.8-7,6.1V7h-0.2C81.1,5.5,83.5,4.2,86,3.2z"
-                />
-                <path
-                  fill="#a6a8ac"
-                  d="M63.6,72.6c1.4,1.9,3,3.6,4.6,5.3c1.6-1.1,3.1-2.4,4.5-3.7c1.7-1.6,3.2-3.4,4.6-5.2
-							c-1.7-1.7-3.3-3.5-4.7-5.5c-1.4,2-2.9,3.8-4.6,5.5C66.6,70.3,65.1,71.5,63.6,72.6z"
-                />
-                <path
-                  fill="#fff"
-                  d="M102.3,86c-23.7,0-43-19.3-43-43h7c0,19.9,16.2,36,36,36c19.9,0,36-16.2,36-36V7
-							h-12.8v36c0,12.8-10.4,23.3-23.3,23.3c-12.8,0-23.3-10.4-23.3-23.3h7c0,9,7.3,16.3,16.3,16.3c9,0,16.3-7.3,16.3-16.3V0h26.7v43
-							C145.3,66.7,126,86,102.3,86z"
-                />
-                <path
-                  fill="#fff"
-                  d="M105.8,0v26.7h-3.5C93.3,26.7,86,34,86,43h-7c0-11.6,8.6-21.3,19.8-23V7.1
-							C94.3,7.6,90,8.9,86,10.9c-2.5,1.3-4.8,2.8-7,4.6C71.2,22.1,66.3,32,66.3,43h-7c0-15.1,7.8-28.4,19.6-36c2.2-1.5,4.6-2.7,7.2-3.8
-							c5-2.1,10.5-3.2,16.3-3.2H105.8z"
-                />
-                <path
-                  fill="#fff"
-                  d="M183.5,13.4h4.7v17.5c0,2.9-1.4,4.4-4.1,4.4h-2.5c-1.6,0-2.8-0.5-3.5-1.6
-							c-0.6,1.1-1.8,1.6-3.5,1.6h-2.5c-2.8,0-4.1-1.5-4.1-4.4V13.4h4.7v17.9c0,0.2,0.1,0.3,0.2,0.5c0.1,0.1,0.3,0.2,0.5,0.2h1.8
-							c0.2,0,0.3-0.1,0.5-0.2c0.1-0.1,0.2-0.3,0.2-0.5V13.4h4.7v17.9c0,0.2,0.1,0.3,0.2,0.5c0.1,0.1,0.3,0.2,0.5,0.2h1.8
-							c0.2,0,0.3-0.1,0.4-0.2c0.1-0.1,0.2-0.3,0.2-0.5V13.4z"
-                />
-                <path
-                  fill="#fff"
-                  d="M201.6,31.1h5.2V35h-9.8V13.4h9.8v3.8h-5.2v5.1h4.8V26h-4.8V31.1z"
-                />
-                <path
-                  fill="#fff"
-                  d="M226.1,23.2c1.4,0.5,2.2,1.7,2.2,3.5v3.9c0,2.9-1.4,4.4-4.1,4.4h-8.6V13.4h8.3
-							c2.8,0,4.1,1.5,4.1,4.4v2C228,21.6,227.4,22.7,226.1,23.2z M222.7,16.6h-2.5v5.8h2.5c0.2,0,0.3-0.1,0.4-0.2
-							c0.1-0.1,0.2-0.3,0.2-0.5v-4.4c0-0.2-0.1-0.3-0.2-0.5C223,16.7,222.9,16.6,222.7,16.6z M223.6,31.1v-4.8c0-0.2-0.1-0.3-0.2-0.5
-							c-0.1-0.1-0.3-0.2-0.5-0.2h-2.7v6.2h2.7c0.2,0,0.3-0.1,0.5-0.2C223.5,31.5,223.6,31.3,223.6,31.1z"
-                />
-                <rect
-                  x="234.9"
-                  y="22.7"
-                  fill="#fff"
-                  width="99.6"
-                  height="3.4"
-                />
-                <path
-                  fill="#fff"
-                  d="M179.9,62.1h-0.6h-5.4v7.4H168v-26h11.3c6.8,0,10.7,3.3,10.7,9
-							c0,4-1.7,6.9-4.9,8.4l5.5,8.6H184L179.9,62.1z M179.3,57.2c3.2,0,5.1-1.5,5.1-4.5c0-2.9-1.9-4.4-5.1-4.4h-5.4v8.8H179.3z"
-                />
-                <path
-                  fill="#fff"
-                  d="M202.7,48.4v5.7h12.6v4.9h-12.6v5.8H217v4.9h-20.2v-26h19.8v4.9H202.7z"
-                />
-                <path
-                  fill="#fff"
-                  d="M234.6,43.5c8.1,0,13.7,5.3,13.7,13c0,7.7-5.7,13-13.9,13h-10.8v-26H234.6z
-							M229.4,64.6h5.3c4.3,0,7.5-3.3,7.5-8c0-4.8-3.3-8.1-7.8-8.1h-5.1V64.6z"
-                />
-                <path
-                  fill="#fff"
-                  d="M279.4,56.6c0,7.5-6,13.3-14,13.3c-8,0-14-5.7-14-13.3c0-7.6,6-13.2,14-13.2
-							C273.4,43.4,279.4,49,279.4,56.6z M257.5,56.6c0,4.6,3.7,8.1,8,8.1s7.9-3.6,7.9-8.1c0-4.6-3.5-8.1-7.9-8.1
-							C261.1,48.5,257.5,52,257.5,56.6z"
-                />
-                <path
-                  fill="#fff"
-                  d="M303.4,69.6l-12.6-16.7v16.7h-5.6v-26h5.4l12.6,16.7V43.5h5.6v26H303.4z"
-                />
-                <path
-                  fill="#fff"
-                  d="M322.2,48.4v5.7h12.6v4.9h-12.6v5.8h14.4v4.9h-20.2v-26h19.8v4.9H322.2z"
-                />
-              </svg>
-            </a>
+              <LogoWhite width={240} />
+            </Link>
             <p className="text-[#fefefe] leading-[1.7]">
               WebREDONE is a team of skilled full-stack developers, each having
               years of experience and eager to help you bring your idea to life.
@@ -178,7 +95,7 @@ export const Footer: React.FC = () => {
           <div className="w-[350px] max-[1070px]:w-[260px] max-[810px]:w-[340px] max-[810px]:max-w-[340px] max-[810px]:min-h-[290px] max-[810px]:mb-[60px] max-[810px]:pl-0 max-[490px]:w-full max-[490px]:max-w-full max-[490px]:min-w-full">
             <h5 className="text-white font-normal mb-[30px]">Get in Touch</h5>
             <p className="text-[#fefefe] mb-4">
-              We'd love to hear about your idea. Let's bring it to life
+              We&apos;d love to hear about your idea. Let&apos;s bring it to life
               together.
             </p>
 
@@ -316,21 +233,21 @@ export const Footer: React.FC = () => {
             <div className="mt-6">
               <ul className="m-0 flex list-none items-center gap-3 p-0">
                 <li>
-                  <a
+                  <Link
                     href="/privacy-policy"
                     className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
                   >
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li aria-hidden className="h-3 w-px bg-white/20" />
                 <li>
-                  <a
+                  <Link
                     href="/terms-of-use"
                     className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
                   >
                     Terms of Service
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

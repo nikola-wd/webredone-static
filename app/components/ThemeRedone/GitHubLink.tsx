@@ -9,7 +9,7 @@ export function GitHubLink({ href }: GitHubLinkProps) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-[#1d81cc] hover:text-[#162838] underline font-medium"
+        className="inline-flex items-center gap-2 text-secondary hover:text-brand dark:text-blue-bright dark:hover:text-white underline font-medium"
       >
         <svg
           className="w-5 h-5"

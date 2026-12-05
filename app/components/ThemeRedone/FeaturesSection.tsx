@@ -20,7 +20,7 @@ export function FeaturesSection({ title, features }: FeaturesSectionProps) {
       <ul className="space-y-3">
         {features.map((feature, index) => (
           <li key={index} className="flex items-start space-x-3">
-            <span className="text-green-600 dark:text-green-400 font-bold text-lg">
+            <span className="text-green-700 dark:text-green-400 font-bold text-lg">
               {feature.icon}
             </span>
             <div

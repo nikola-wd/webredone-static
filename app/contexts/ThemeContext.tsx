@@ -9,26 +9,31 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+/**
+ * Light/dark preference for the Theme Redone docs.
+ *
+ * Dark mode is scoped: ThemeRedoneLayout puts the `dark` class on its own
+ * wrapper. We deliberately never toggle `dark` on <html>, so the rest of the
+ * marketing site (light-only design) is never affected by the OS preference
+ * or by the docs toggle.
+ */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    // Check for saved theme preference or default to light mode
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia(
       '(prefers-color-scheme: dark)'
     ).matches;
-    const shouldBeDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-
-    setIsDarkMode(shouldBeDark);
-    document.documentElement.classList.toggle('dark', shouldBeDark);
+    setIsDarkMode(savedTheme === 'dark' || (!savedTheme && prefersDark));
+    // Clean up the class older builds put on <html>.
+    document.documentElement.classList.remove('dark');
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    document.documentElement.classList.toggle('dark', newTheme);
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    const next = !isDarkMode;
+    setIsDarkMode(next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
   };
 
   return (

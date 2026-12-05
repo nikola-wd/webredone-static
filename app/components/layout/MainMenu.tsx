@@ -39,6 +39,10 @@ export const MainMenu = () => {
 
   const close = () => setIsOpen(false);
 
+  // Theme Redone docs render their own app-style header (ThemeRedoneHeader);
+  // the fixed marketing nav would otherwise sit underneath it.
+  if (pathname.startsWith('/theme-redone')) return null;
+
   return (
     <header
       className={classNames(
@@ -84,9 +88,7 @@ export const MainMenu = () => {
                 <span
                   className={classNames(
                     'absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full bg-gradient-to-r from-secondary to-accent transition-transform duration-300 ease-spring',
-                    active
-                      ? 'scale-x-100'
-                      : 'scale-x-0 group-hover:scale-x-100'
+                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   )}
                 />
               </Link>

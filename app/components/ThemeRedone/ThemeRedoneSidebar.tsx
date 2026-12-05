@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 interface SidebarItem {
@@ -15,90 +16,49 @@ interface SidebarItemComponentProps {
   level?: number;
 }
 
+/** Trailing-slash-insensitive path compare (site uses trailingSlash: true). */
+const samePath = (a?: string, b?: string) =>
+  !!a && !!b && a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+
 function SidebarItemComponent({
   item,
   currentPath,
   level = 0,
 }: SidebarItemComponentProps) {
-  const isActive = currentPath === item.href;
-  const hasChildren = item.children && item.children.length > 0;
-
-  // Static tree: always open, no dropdown state
-
-  const isParentActive =
-    hasChildren &&
-    item.children?.some(
-      child =>
-        currentPath === child.href ||
-        child.children?.some(grandChild => currentPath === grandChild.href)
-    );
-
-  // No icons in reverted version
+  const isActive = samePath(currentPath, item.href);
+  const hasChildren = !!item.children?.length;
 
   return (
-    <li className="relative">
+    <li>
       {item.href ? (
         <Link
           href={item.href}
-          className={`group block px-4 py-3 text-sm transition-all duration-300 relative rounded-xl mx-2 ${
+          aria-current={isActive ? 'page' : undefined}
+          className={`block rounded-lg px-3 py-2 text-[14px] leading-snug transition-colors ${
             isActive
-              ? 'bg-gradient-to-r from-[#1d81cc] to-blue-600 text-white shadow-lg transform scale-[1.02]'
+              ? 'bg-[#176bab] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(23,107,171,0.8)]'
               : item.isHighlighted
-                ? 'text-[#1d81cc] hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/20 hover:shadow-md hover:scale-[1.01]'
-                : 'text-gray-700 hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 hover:text-[#162838] dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white hover:shadow-md hover:scale-[1.01]'
+                ? 'font-medium text-[#176bab] hover:bg-secondary/10 dark:text-blue-bright dark:hover:bg-white/5'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-brand dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white'
           }`}
-          style={{ paddingLeft: `${16 + level * 20}px` }}
         >
-          {/* Tree connector lines using Tailwind */}
-          {level > 0 && (
-            <>
-              {/* Vertical line from parent */}
-              <div
-                className="absolute left-0 top-0 bottom-0 w-px bg-gray-300 dark:bg-gray-600"
-                style={{ left: `${16 + (level - 1) * 20 + 8}px` }}
-              />
-              {/* Horizontal line to item */}
-              <div
-                className="absolute top-1/2 w-2 h-px bg-gray-300 dark:bg-gray-600 -translate-y-1/2"
-                style={{ left: `${16 + (level - 1) * 20 + 8}px` }}
-              />
-            </>
-          )}
-          <span className="block">{item.title}</span>
+          {item.title}
         </Link>
       ) : (
-        <div
-          className={`px-4 py-3 text-sm font-bold relative rounded-xl mx-2 transition-all duration-300 ${
-            isParentActive
-              ? 'text-[#1d81cc] dark:text-blue-400 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 shadow-md'
-              : 'text-gray-900 dark:text-white'
-          }`}
-          style={{ paddingLeft: `${16 + level * 20}px` }}
-        >
-          {/* Tree connector lines using Tailwind */}
-          {level > 0 && (
-            <>
-              {/* Vertical line from parent */}
-              <div
-                className="absolute left-0 top-0 bottom-0 w-px bg-gray-300 dark:bg-gray-600"
-                style={{ left: `${16 + (level - 1) * 20 + 8}px` }}
-              />
-              {/* Horizontal line to item */}
-              <div
-                className="absolute top-1/2 w-2 h-px bg-gray-300 dark:bg-gray-600 -translate-y-1/2"
-                style={{ left: `${16 + (level - 1) * 20 + 8}px` }}
-              />
-            </>
-          )}
-          <span className="block">{item.title}</span>
-        </div>
+        <span className="block px-3 py-2 text-[14px] font-semibold text-brand dark:text-white">
+          {item.title}
+        </span>
       )}
 
       {hasChildren && (
-        <ul className="relative">
-          {item.children?.map((child, index) => (
+        <ul
+          className={`mt-1 space-y-0.5 border-l border-slate-200 pl-3 dark:border-white/10 ${
+            level === 0 ? 'ml-3' : 'ml-2'
+          }`}
+        >
+          {item.children?.map(child => (
             <SidebarItemComponent
-              key={index}
+              key={child.title}
               item={child}
               level={level + 1}
               currentPath={currentPath}
@@ -112,6 +72,7 @@ function SidebarItemComponent({
 
 interface ThemeRedoneSidebarProps {
   isOpen: boolean;
+  onClose: () => void;
   currentPath?: string;
 }
 
@@ -366,36 +327,55 @@ const sidebarData: SidebarItem[] = [
 
 export function ThemeRedoneSidebar({
   isOpen,
+  onClose,
   currentPath,
 }: ThemeRedoneSidebarProps) {
+  const navRef = useRef<HTMLElement>(null);
+
+  // Keep the active entry visible inside the (independently scrolling) nav.
+  useEffect(() => {
+    // Scroll only the nav itself — scrollIntoView would also scroll the page.
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !active) return;
+    const top = active.offsetTop - nav.offsetTop;
+    if (top < nav.scrollTop || top > nav.scrollTop + nav.clientHeight - 48) {
+      nav.scrollTop = top - nav.clientHeight / 3;
+    }
+  }, [currentPath]);
+
   return (
     <>
-      {/* Mobile Overlay */}
-      {isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" />
-      )}
+      {/* Mobile overlay */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`fixed inset-0 top-16 z-40 bg-ink/50 backdrop-blur-sm transition-opacity lg:hidden ${
+          isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
 
-      {/* Sidebar */}
+      {/*
+        Desktop: sticky, exactly viewport-high under the 4rem header; only the
+        nav scrolls. Mobile: off-canvas drawer with the same internal scroll.
+      */}
       <aside
-        className={`fixed top-16 left-0 h-full w-80 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-r border-gray-200/50 dark:border-gray-700/50 z-50 transform transition-all duration-300 ease-in-out shadow-2xl ${
+        className={`fixed bottom-0 left-0 top-16 z-40 w-[300px] max-w-[85vw] border-r border-slate-200 bg-white transition-transform duration-300 ease-spring dark:border-white/10 dark:bg-[#0f1b27] lg:sticky lg:top-16 lg:z-auto lg:h-[calc(100vh-4rem)] lg:w-auto lg:max-w-none lg:translate-x-0 lg:bg-white/60 lg:dark:bg-transparent ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } md:translate-x-0 md:static md:top-0 md:shadow-none`}
+        }`}
       >
-        <nav className="h-full overflow-y-auto py-8 relative">
-          {/* Subtle gradient frame */}
-          <div className="pointer-events-none absolute inset-0 rounded-none ring-1 ring-black/5 dark:ring-white/5" />
-          <div className="px-6 mb-8">
-            <div className="flex items-center space-x-3">
-              <div className="w-2 h-8 bg-gradient-to-b from-[#1d81cc] to-blue-600 rounded-full"></div>
-              <h2 className="text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
-                Documentation
-              </h2>
-            </div>
-          </div>
-          <ul className="space-y-2 px-4">
-            {sidebarData.map((item, index) => (
+        <nav
+          ref={navRef}
+          aria-label="Theme Redone documentation"
+          className="h-full overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-width:thin]"
+        >
+          <p className="mb-4 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-slate-600 dark:text-slate-400">
+            Documentation
+          </p>
+          <ul className="space-y-0.5">
+            {sidebarData.map(item => (
               <SidebarItemComponent
-                key={index}
+                key={item.title}
                 item={item}
                 currentPath={currentPath}
               />

@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss';
 import typography from '@tailwindcss/typography';
+import colors from 'tailwindcss/colors';
 import type { PluginAPI } from 'tailwindcss/types/config';
 
 export default {
@@ -48,7 +49,11 @@ export default {
         accent: '#ecf03a',
         success: '#5e7f2c',
         txt: '#7c7c7c',
-        gray: '#f5f5f5',
+        // Keep Tailwind's full gray scale (gray-50…950 — used heavily by the
+        // theme-redone docs, incl. every dark: variant) and add the brand
+        // light gray as the bare `gray` token. A plain string here would
+        // REPLACE the whole scale and silently drop every gray-N class.
+        gray: { ...colors.gray, DEFAULT: '#f5f5f5' },
       },
       transitionTimingFunction: {
         'cubic-in-out': 'cubic-bezier(0.65, 0.05, 0.36, 1)',

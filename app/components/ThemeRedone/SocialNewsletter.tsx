@@ -31,7 +31,7 @@ export function SocialNewsletter({
   prevLink,
 }: SocialNewsletterProps) {
   return (
-    <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-3xl p-6 md:p-10 shadow-lg border border-gray-200 dark:border-gray-700">
       {/* Social Media Section */}
       <div className="mb-10">
         <h5 className="text-xl font-bold mb-6 text-[#162838] dark:text-white flex items-center">
@@ -39,7 +39,7 @@ export function SocialNewsletter({
           {socialTitle}
         </h5>
 
-        <div className="flex space-x-6">
+        <div className="flex flex-wrap gap-3 sm:gap-4">
           <Link
             href="https://www.facebook.com/webredone/"
             className="group p-3 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-200 dark:border-gray-700"
@@ -89,13 +89,13 @@ export function SocialNewsletter({
           {newsletterSubtitle}
         </p>
 
-        <div className="flex space-x-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <input
             type="email"
             placeholder="Your Email Address"
-            className="flex-1 px-6 py-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-[#1d81cc]/20 focus:border-[#1d81cc] transition-all duration-200 text-lg"
+            className="min-w-0 flex-1 px-5 py-3.5 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-[#1d81cc]/20 focus:border-[#1d81cc] transition-all duration-200 text-lg"
           />
-          <button className="px-8 py-4 bg-gradient-to-r from-[#1d81cc] to-blue-600 text-white rounded-xl hover:from-[#162838] hover:to-[#1d81cc] transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+          <button className="px-8 py-4 bg-gradient-to-r from-[#1d81cc] to-blue-600 text-white rounded-xl hover:from-[#162838] hover:to-[#1d81cc] transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 shrink-0">
             Subscribe
           </button>
         </div>

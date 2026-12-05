@@ -28,7 +28,7 @@ export function InstallationSteps({ steps }: InstallationStepsProps) {
                 href={step.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1d81cc] hover:text-[#162838] underline font-medium"
+                className="text-secondary hover:text-brand dark:text-blue-bright dark:hover:text-white underline font-medium"
               >
                 {step.link.text}
               </a>
