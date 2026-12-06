@@ -40,6 +40,22 @@ duplicate content next to the live WordPress site.
 - `engines.node` = `24.x` (was `>=24.22.2`, which would build on Node 26).
   `.nvmrc` keeps the exact local version.
 
+## Setup as built (2026-12-06)
+
+- Production: <https://webredone-static.vercel.app> (branch `main`).
+- Staging: <https://webredone-static-staging.vercel.app> (custom environment
+  `staging`, branch `develop`; the 1 custom environment included in Pro,
+  $0). Vercel Authentication (default Deployment Protection) asks for a
+  Vercel login on it and on all preview URLs.
+- Vercel refused to deploy until two vulnerable packages were upgraded:
+  Next.js 15.1.0 → 15.1.12 (CVE-2025-66478; first patched 15.1.x is
+  15.1.9 per <https://vercel.link/CVE-2025-66478>) and next-mdx-remote
+  5.0.0 → 6.0.0 (CVE-2026-0969, <https://vercel.link/CVE-2026-0969>).
+  v6 strips MDX JS expressions by default; `app/lib/mdxOptions.ts` sets
+  `blockJS: false` because our MDX is repo content that uses expression
+  props (`blockDangerousJS` stays on). All 99 pages rendered identically
+  before/after (text, images, code blocks, tables, links).
+
 ## Consequences
 
 - Push to `develop` → staging deploy; push to `main` → production deploy.
@@ -53,6 +69,10 @@ duplicate content next to the live WordPress site.
   then submit `/sitemap.xml` (ADR 0002).
 - Deployment-time redirects still to port from WordPress (`/home/`,
   `/author/*`, legacy blog slugs).
+
+- `npm audit` still lists Next.js advisories fixed only in 15.5.x
+  (image-optimizer cache/content injection, middleware redirect SSRF, …).
+  Upgrade from 15.1 to the latest 15.x as its own change.
 
 ## Open questions
 
