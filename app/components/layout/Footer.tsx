@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
 
             <p className="mb-[26px]">
               <a
-                href="mailto:contact@webredone.com"
+                href="mailto:nikola@webredone.com"
                 aria-label="Email Webredone"
                 className="inline-flex items-center text-white no-underline"
               >
@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
                     fill="#fff"
                   />
                 </svg>
-                contact@webredone.com
+                nikola@webredone.com
               </a>
             </p>
             <div className="flex items-center space-x-[15px]">

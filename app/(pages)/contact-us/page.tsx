@@ -23,7 +23,7 @@ const seo: PageSeo = {
 
 export const metadata: Metadata = buildPageMetadata(seo);
 
-const EMAIL = 'contact@webredone.com';
+const EMAIL = 'nikola@webredone.com';
 
 const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/webredone' },

@@ -377,7 +377,7 @@ export function ThemeRedoneHeader({
 
             {/* Email Icon */}
             <Link
-              href="mailto:contact@webredone.com"
+              href="mailto:nikola@webredone.com"
               className="p-2 text-gray-600 hover:text-[#162838] dark:text-gray-400 dark:hover:text-white transition-colors"
             >
               <Mail className="h-5 w-5" />
