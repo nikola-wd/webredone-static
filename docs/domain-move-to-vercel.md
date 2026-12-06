@@ -1,9 +1,11 @@
 # Moving webredone.com from WordPress (DreamHost) to Vercel
 
 Checklist for repointing `webredone.com` to the Vercel project
-`webredone-static`. Findings below were collected on **2026-12-06** with
-read-only commands (`dig`, `whois`, `curl`, `openssl s_client`) — re-check
-before acting, DNS may have changed.
+`webredone-static`. Findings collected on **2026-12-06**: public lookups
+(`dig`, `whois`, `curl`, `openssl`) plus a read-only pass through the
+Cloudflare dashboard (zone `webredone.com`, account
+`13c366ece0f540a912310ba40a8100f4`). Nothing was changed. Re-check before
+acting.
 
 Related: [ADR 0002 (sitemap)](adr/0002-single-sitemap.md),
 [ADR 0003 (Vercel hosting & indexing)](adr/0003-vercel-hosting-and-indexing.md),
@@ -13,23 +15,48 @@ Related: [ADR 0002 (sitemap)](adr/0002-single-sitemap.md),
 
 ## Current state (2026-12-06)
 
-| Item | Finding |
-| --- | --- |
-| Registrar | **Cloudflare Registrar** (WHOIS). Created 2018-12-16, **expires 2027-12-16**. `clientTransferProhibited` on. |
-| DNS | Cloudflare nameservers `chad.ns.cloudflare.com`, `cortney.ns.cloudflare.com`. DNSSEC unsigned. |
-| Website | `webredone.com` + `www` → Cloudflare proxy IPs (`188.114.96.3`, `188.114.97.3`, `2a06:98c1:3120::3`, `2a06:98c1:3121::3`) — orange cloud. Origin (DreamHost WordPress) hidden behind it. |
-| Redirects | `http` → `https`; `www` → `https://webredone.com/` (301). |
-| TLS | Cloudflare edge cert, Google Trust Services (CN=WE1), SAN `webredone.com`, `*.webredone.com`, valid until 2027-01-31. |
-| HSTS | `strict-transport-security: max-age=31536000;` |
-| Email | **Google Workspace**. MX: `1 aspmx.l.google.com`, `5 alt1/alt2.aspmx.l.google.com`, `10 alt3/alt4.aspmx.l.google.com`. |
-| SPF | `v=spf1 include:_spf.google.com ~all` |
-| DKIM | Key present at `default._domainkey.webredone.com`. Nothing at `google._domainkey`. |
-| DMARC | `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net` (monitor only, reports to Cloudflare). |
-| Other TXT | Two `google-site-verification=…` records (Search Console). |
-| CAA | None. |
-| Subdomains | None of ~40 common names resolve (mail, webmail, ftp, admin, api, app, blog, dev, staging, cdn, docs, smtp, imap, autodiscover, …). No wildcard. |
+### Registrar
 
-**Email is not on DreamHost** — moving the website does not affect mail.
+- **Cloudflare Registrar**, same Cloudflare account. Status Active,
+  **auto-renew ON**, expires **2027-12-16**. Transfer lock on.
+- DNS must stay on Cloudflare: Cloudflare Registrar domains always use
+  Cloudflare nameservers (<https://developers.cloudflare.com/registrar/faq/>).
+
+### Cloudflare zone (Free plan, full setup)
+
+DNS records — all 15 (dashboard, 2026-12-06):
+
+| Name | Type | Content | Proxy | Notes |
+| --- | --- | --- | --- | --- |
+| `webredone.com` | A | `69.163.147.170` | Proxied | **Website origin** — DreamHost (`dp-8ecc71920e.dreamhostps.com`). Serves the WordPress site. |
+| `www` | CNAME | `webredone.com` | Proxied | Website. WordPress redirects `www` → apex. |
+| `whm` | A | `67.205.53.152` | Proxied | DreamHost IP (`ip-67-205-53-152.dreamhost.com`). **Dead**: times out both through Cloudflare and directly. |
+| `webredone.com` | MX ×5 | `aspmx.l.google.com` (1), `alt1`/`alt2` (5), `alt3`/`alt4` (10) | DNS only | Google Workspace mail. |
+| `webredone.com` | TXT | `v=spf1 include:_spf.google.com ~all` | DNS only | SPF (Google). |
+| `_dmarc` | TXT | `v=DMARC1; p=none; rua=…@dmarc-reports.cloudflare.net` | DNS only | DMARC, monitor only. |
+| `google-contact._domainkey` | TXT | `v=DKIM1; k=rsa; p=…` | DNS only | DKIM — record comment: "dkim record for contact@webredone.com gmail smtp". |
+| `default._domainkey` | TXT | `v=DKIM1; k=rsa; p=…` | DNS only | DKIM, origin unknown. |
+| `1522905495316._domainkey` | TXT | `k=rsa; p=…` (1024-bit) | DNS only | DKIM, origin unknown (looks old). |
+| `webredone.com` | TXT ×2 | `google-site-verification=…` | DNS only | Search Console. |
+
+TTL: all `Auto` = 300 s
+(<https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/>),
+so a change (or rollback) takes ~5 minutes.
+
+Other zone settings:
+
+| Area | State |
+| --- | --- |
+| SSL/TLS mode | **Full** (automatic mode). Universal cert `webredone.com`, `*.webredone.com`, expires 2027-01-31. |
+| Edge certificates | Always Use HTTPS **on**, Automatic HTTPS Rewrites on, TLS 1.3 on, Min TLS 1.0, **HSTS off** in Cloudflare (the HSTS header seen today comes from WordPress/DreamHost). |
+| **Page Rules** (2 of 3) | `https://www.webredone.com/*` → Cache Level: **Cache Everything**; `https://webredone.com/*` → **Cache Everything**. Both enabled. |
+| Redirect Rules | none |
+| Cache Rules | none |
+| Workers Routes | none |
+| Security (WAF) rules | none |
+
+**Email is Google Workspace, not DreamHost** — moving the website does not
+affect mail.
 
 ---
 
@@ -44,69 +71,86 @@ Related: [ADR 0002 (sitemap)](adr/0002-single-sitemap.md),
       `grep -rhoE "https://webredone\.com/wp-(content|json|includes)[^\"' )]*" app | sort -u`
 - [ ] **Add WordPress redirects** not yet ported: `/home/`, `/author/*`,
       3 legacy blog slugs.
+- [ ] Push to `main`, confirm the Production deploy is Ready.
 
-### 2. Vercel
+### 2. Vercel — get the DNS values
 
-- [ ] Project → **Settings → Domains**: add `webredone.com` and
-      `www.webredone.com`, assign to **Production**.
-- [ ] Redirect `www` → apex (keeps current behaviour and canonicals).
-- [ ] Copy the exact DNS values Vercel shows. Apex uses an **A** record;
-      subdomains get a **project-specific CNAME** (Vercel docs:
-      <https://vercel.com/docs/domains/working-with-domains/add-a-domain>).
+- [ ] Project `webredone-static` → **Settings → Domains**: add
+      `webredone.com` and `www.webredone.com`, assign to **Production**.
+- [ ] Set `www.webredone.com` to **redirect** to `webredone.com`
+      (today WordPress does this; afterwards Vercel must).
+- [ ] Copy the exact values Vercel shows: an **A** record for the apex and
+      a **project-specific CNAME** for `www`
+      (<https://vercel.com/docs/domains/working-with-domains/add-a-domain>).
       Don't reuse values from old guides.
 
-### 3. Cloudflare DNS (DNS stays on Cloudflare)
+### 3. Cloudflare — the cutover (DNS → Records)
 
-- [ ] Apex `webredone.com` → the Vercel **A** record.
-- [ ] `www` → the Vercel **CNAME**.
-- [ ] Both **DNS only (grey cloud)**, not proxied. Vercel recommends
-      connecting directly; a proxy in front means two caches, weaker
-      DDoS/bot signals, and its Bot Protection ruleset doesn't work
-      (<https://vercel.com/kb/guide/can-i-use-a-proxy-on-top-of-my-vercel-deployment>).
-- [ ] **Do not switch nameservers to Vercel.** Cloudflare Registrar
-      requires Cloudflare nameservers; other nameservers mean transferring
-      the domain out (<https://developers.cloudflare.com/registrar/faq/>).
-- [ ] Once traffic goes straight to Vercel, Vercel issues the certificate
-      and handles `http`→`https` and `www`→apex; Cloudflare's proxy rules no
-      longer apply. Check for Cloudflare Page/Redirect/Cache rules that
-      expected the proxy and remove the stale ones.
+| Record | Change from | Change to |
+| --- | --- | --- |
+| `webredone.com` A | `69.163.147.170`, Proxied | Vercel A value, **DNS only** (grey cloud) |
+| `www` CNAME | `webredone.com`, Proxied | Vercel CNAME value, **DNS only** |
 
-### 4. Do NOT touch
+- **DNS only, not proxied.** Vercel recommends connecting directly; a proxy
+  in front means two caches, weaker DDoS/bot signals, and Vercel's Bot
+  Protection ruleset doesn't work
+  (<https://vercel.com/kb/guide/can-i-use-a-proxy-on-top-of-my-vercel-deployment>).
+- **Do not change nameservers.**
 
-- MX, SPF, DKIM (`default._domainkey`), DMARC, both
-  `google-site-verification` TXT records.
+### 4. Cloudflare — cleanup right after
 
-### 5. After DNS switches
+- [ ] **Delete both Page Rules (Cache Everything).** They do nothing while
+      the records are DNS only, but if anyone ever turns the proxy back on
+      they would cache Vercel's HTML at Cloudflare and serve stale pages.
+- [ ] **Delete `whm.webredone.com`** (dead DreamHost IP, nothing answers).
+- [ ] SSL/TLS mode, Always Use HTTPS, HTTPS Rewrites: only apply to proxied
+      traffic — no change needed. Vercel issues its own certificate and
+      redirects `http` → `https`.
 
-- [ ] Verify `https://webredone.com/` and `https://www.webredone.com/`
-      serve the Vercel site (response header `server: Vercel`).
-- [ ] Set env var `SITE_INDEXING=on` on **Production only**, redeploy,
-      confirm `X-Robots-Tag` header is gone (ADR 0003).
-- [ ] Google Search Console: submit `https://webredone.com/sitemap.xml`,
-      remove old `sitemap_index.xml` (ADR 0002). Same in Bing Webmaster Tools.
+### 5. Do NOT touch
+
+- MX ×5, SPF TXT, `_dmarc` TXT, all three `_domainkey` TXT records,
+  both `google-site-verification` TXT records.
+
+### 6. Verify (≈5 min after the change, TTL 300 s)
+
+- [ ] `curl -sI https://webredone.com/` → `server: Vercel`, HTTP 200.
+- [ ] `curl -sI https://www.webredone.com/` → redirect to `https://webredone.com/`.
+- [ ] `curl -sI http://webredone.com/` → redirect to `https://`.
+- [ ] Vercel → Settings → Domains shows both domains **Valid**, cert issued.
 - [ ] Spot-check old URLs: `/sitemap_index.xml`, `/post-sitemap.xml`,
-      legacy blog slugs, `/home/` → redirect correctly.
+      legacy blog slugs, `/home/`.
+- [ ] Send a test email to/from `contact@webredone.com` (should be unaffected).
+- [ ] Check the `strict-transport-security` header Vercel sends on the
+      custom domain (today's WordPress sends `max-age=31536000`).
 
-### 6. DreamHost — only after the new site is confirmed live
+**Rollback** (≈5 min): set `webredone.com` A back to `69.163.147.170`
+Proxied and `www` CNAME back to `webredone.com` Proxied. Keep DreamHost
+running until the new site has been stable for a while.
+
+### 7. Turn indexing on
+
+- [ ] Vercel → Settings → Environment Variables: `SITE_INDEXING=on`,
+      **Production only**; redeploy; confirm `X-Robots-Tag` is gone
+      (ADR 0003).
+- [ ] Google Search Console: submit `https://webredone.com/sitemap.xml`,
+      remove `sitemap_index.xml` (ADR 0002). Same in Bing Webmaster Tools.
+
+### 8. DreamHost — only after the new site is confirmed stable
 
 - [ ] Find where Theme Redone newsletter signups went and export them
       (ADR 0001 — `grep -rn "tr-newsletter-subscribe" wp-content/themes/wr_theme/`).
-- [ ] Back up WordPress files + database.
-- [ ] Check which DreamHost plan/services exist (not visible from here),
-      then cancel the hosting.
+- [ ] Back up WordPress files + database from `69.163.147.170`.
+- [ ] Check which DreamHost plans/services exist (two different DreamHost
+      IPs were in DNS), then cancel.
 
 ---
 
 ## Not verified (check by hand)
 
-- **DKIM selector.** Google Workspace's default selector is `google`; the
-  key found is at `default`. It may be custom or a leftover. Check Google
-  Admin → Apps → Google Workspace → Gmail → **Authenticate email**, and
-  turn DKIM on if it isn't.
-- **Full DNS zone.** Cloudflare doesn't allow listing a zone from outside;
-  subdomains outside the checked list may exist. Cloudflare dashboard →
-  **DNS → Records → Export** shows everything.
-- **Cloudflare rules.** Page Rules, Redirect Rules, Cache Rules, Firewall
-  rules are not visible from outside.
-- **Domain renewal.** Expires 2027-12-16 — confirm auto-renew is on in
-  Cloudflare Registrar.
+- **Which DKIM selectors are live.** `google-contact` is labelled as the
+  Gmail one for `contact@webredone.com`. `default` and `1522905495316`
+  have no label. Confirm in Google Admin → Apps → Google Workspace → Gmail →
+  **Authenticate email** before deleting anything — or just leave them.
+- **What `whm.webredone.com` was.** Name suggests an old WHM/cPanel panel;
+  it doesn't respond. Safe to delete only if nothing you know uses it.
