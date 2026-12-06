@@ -41,6 +41,13 @@ export interface PortfolioCaseStudy {
 
 export const portfolioCards: Array<PortfolioCard & { slug: string }> = [
   {
+    slug: 'hiragame',
+    title: 'Hiragame',
+    text: 'Hiragame is a free hiragana practice app: learners choose any set of characters and drill them without limits, with audio and no sign-up.',
+    href: '/portfolio/hiragame/',
+    image: '/img/portfolio/hiragame-thumb.jpg',
+  },
+  {
     slug: 'beach-front',
     title: 'Beach Front',
     text: 'Beach Front Property Management provides quality third-party, property management services for thousands of units in apartment communities and commercial buildings in Southern California.',
@@ -108,6 +115,74 @@ export const portfolioCards: Array<PortfolioCard & { slug: string }> = [
 ];
 
 export const portfolioCaseStudies: PortfolioCaseStudy[] = [
+  {
+    slug: 'hiragame',
+    title: 'Hiragame case study - Hiragana practice app in Svelte - Web Redone',
+    description:
+      'Case study for Hiragame, our free hiragana practice app: Svelte and TypeScript, generated audio, static content pages in English and French, hosted on Cloudflare.',
+    heading: 'Hiragame',
+    heroImage: '/img/portfolio/hiragame/hiragame-hero.webp',
+    seo: {
+      datePublished: '2026-12-06T23:00:00+00:00',
+      dateModified: '2026-12-06T23:00:00+00:00',
+      image: {
+        url: 'https://webredone.com/img/portfolio/hiragame/hiragame-hero.webp',
+        width: 1920,
+        height: 800,
+        type: 'image/webp',
+        caption: 'Hiragame hiragana practice app - webredone.com',
+      },
+    },
+    sections: [
+      {
+        title: 'ABOUT HIRAGAME',
+        html: '<p>Hiragame is a free hiragana practice app, and one of our own products. Learners pick the characters they\'re studying, from a single row to all 107, and practice them for as long as they like: no lessons to unlock, no daily limit and no account. <a href="https://hiragame.com/" target="_blank" rel="noopener">Practice hiragana for free</a></p> <p>The app is built for beginners learning to read Japanese. It covers the complete hiragana set (46 basic characters, 25 voiced characters and 36 combinations), plus 400 beginner words spelled only with the characters the learner has selected.</p> <p>Hiragame complements Japanese courses rather than replacing them. It focuses on one skill, reading the kana fluently, and gives learners unlimited practice alongside any course or app they use.</p>',
+        images: [
+          {
+            src: '/img/portfolio/hiragame/hiragame-1.jpg',
+            alt: 'Webredone web design & development - Hiragame hiragana practice app home screen',
+          },
+        ],
+        reverse: false,
+        silver: true,
+      },
+      {
+        title: 'REQUIREMENTS',
+        html: "<p>The brief was simple: practice that never runs out. Any mix of characters, as many questions as you want, on a phone, with nothing to sign up for.</p> <p>Recognising a character once isn't the same as reading it, so the app had to practice it from several sides: matching hiragana and romaji both ways, hearing a sound and picking the character, and typing the reading. The characters people miss should come back until they stick, and look-alikes like ぬ and め should be practiced on purpose.</p> <p>Single characters aren't enough either. Learners needed real words they can already read, spelled only with the characters they've picked so far.</p> <p>And an app alone doesn't get found. Hiragame needed content pages that answer the questions beginners search for, with sources, in more than one language, and that lead straight into practice.</p>",
+        images: [
+          {
+            src: '/img/portfolio/hiragame/hiragame-2.jpg',
+            alt: 'Webredone web design & development - Hiragame practice modes: Mixed, Listen and Type',
+          },
+        ],
+        reverse: true,
+        silver: false,
+      },
+      {
+        title: 'HOW WE DID IT',
+        html: "<p>The app is built with Svelte 5 and TypeScript on Vite. There's no account and no server database: the learner's selection, settings and mistakes are saved in the browser on their own device. Hiragame can be added to the home screen and opened like an app.</p> <p>Practice adapts to the learner. Anything the learner gets wrong is queued to reappear shortly after, and only leaves the Mistakes list after three unaided correct answers in a row. Correct answers are scheduled for spaced review at growing intervals, from one day up to 30 days. In Mixed mode with single characters, the wrong choices favour characters the learner has confused before, then look-alikes. Typing accepts the common romaji spellings (shi or si, tsu or tu), and n or nn for ん.</p> <p>The audio for all 107 characters and the 400 beginner words was generated locally with the VOICEVOX Nemo voice and ships with the app as plain files. Listening needs no speech service, account or API call. The words come from the JMdict dictionary and the example sentences from native speakers on Tatoeba, each credited on the site with its licence.</p> <p>The content pages (a hiragana chart with audio, beginner words and sentences, a usage guide and articles) are static HTML generated at build time from the same design tokens as the app. They're readable without JavaScript, available in English and French, and their buttons open the app with the right rows already selected.</p> <p>Hiragame runs on Cloudflare Workers. Every change goes through GitHub Actions: type checks, unit tests and Playwright browser tests, then deployment and a check of the live site, with a rollback workflow ready. On PageSpeed Insights the homepage scores 100 for Performance, Accessibility, Best Practices and SEO on mobile, with the main content painted in 0.9 s.</p> <p><strong>Tech:</strong> Svelte 5, TypeScript, Vite, Cloudflare Workers, Paraglide JS, Playwright, VOICEVOX Nemo</p>",
+        images: [
+          {
+            src: '/img/portfolio/hiragame/hiragame-3.jpg',
+            alt: 'Webredone web design & development - Hiragame beginner words with pictures and audio',
+          },
+          {
+            src: '/img/portfolio/hiragame/hiragame-4.jpg',
+            alt: 'Webredone web design & development - Hiragame PageSpeed Insights scores',
+          },
+        ],
+        reverse: false,
+        silver: true,
+      },
+    ],
+    moreImages: [
+      {
+        src: '/img/portfolio/hiragame/hiragame-more.jpg',
+        alt: 'Web Redone case study full image - 0',
+      },
+    ],
+    relatedSlugs: ['zakuvavanje', 'dreamhost'],
+  },
   {
     slug: 'beach-front',
     title: 'Beach Front - Web Redone',
