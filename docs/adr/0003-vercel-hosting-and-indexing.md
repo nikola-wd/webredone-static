@@ -64,6 +64,9 @@ duplicate content next to the live WordPress site.
 
 ## Follow-ups
 
+- Full domain-move checklist (DNS findings, Cloudflare steps, blockers):
+  [`docs/domain-move-to-vercel.md`](../domain-move-to-vercel.md).
+
 - When `webredone.com` points at Vercel: add the domain to Production, set
   `SITE_INDEXING=on` (Production only), redeploy, check the header is gone,
   then submit `/sitemap.xml` (ADR 0002).
