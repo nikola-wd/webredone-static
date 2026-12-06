@@ -1,5 +1,15 @@
 # Moving webredone.com from WordPress (DreamHost) to Vercel
 
+> **Status: DONE 2026-12-06.** webredone.com is served by Vercel
+> (`server: Vercel`, Let's Encrypt cert). Cloudflare now has apex + `www`
+> as CNAME → `db36c5fef64590d4.vercel-dns-016.com` (DNS only); `whm`
+> record and both Cache Everything Page Rules deleted. `SITE_INDEXING=on`
+> on Production. Verified on the live domain: 99/99 sitemap pages 200,
+> 31/31 wp-content files 200, all WordPress/Yoast redirects, MX unchanged.
+> Remaining: Search Console / Bing sitemap submission, test email,
+> DreamHost cancellation (step 8). The rest of this file is the plan as
+> written before the move (kept for the record and for rollback).
+
 Checklist for repointing `webredone.com` to the Vercel project
 `webredone-static`. Findings collected on **2026-12-06**: public lookups
 (`dig`, `whois`, `curl`, `openssl`) plus a read-only pass through the
@@ -124,8 +134,9 @@ affect mail.
 - [ ] Check the `strict-transport-security` header Vercel sends on the
       custom domain (today's WordPress sends `max-age=31536000`).
 
-**Rollback** (≈5 min): set `webredone.com` A back to `69.163.147.170`
-Proxied and `www` CNAME back to `webredone.com` Proxied. Keep DreamHost
+**Rollback** (≈5 min): change `webredone.com` back to **A**
+`69.163.147.170` Proxied and `www` CNAME back to `webredone.com` Proxied
+(and re-add the Cache Everything Page Rules if wanted). Keep DreamHost
 running until the new site has been stable for a while.
 
 ### 7. Turn indexing on

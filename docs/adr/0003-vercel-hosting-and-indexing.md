@@ -36,7 +36,8 @@ duplicate content next to the live WordPress site.
   unless the build has `SITE_INDEXING=on`. robots.txt keeps `Allow: /` so
   crawlers can see the header. The page `<meta name="robots" content="index…">`
   stays (live parity); the header wins because it is more restrictive.
-- `SITE_INDEXING` is not set anywhere yet.
+- `SITE_INDEXING` was unset at first; set to `on` on Production on
+  2026-12-06 when webredone.com moved to Vercel (staging stays noindexed).
 - `engines.node` = `24.x` (was `>=24.22.2`, which would build on Node 26).
   `.nvmrc` keeps the exact local version.
 
