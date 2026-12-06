@@ -10,8 +10,8 @@
 > were removed; old internal blog links were repointed to current slugs
 > instead. Only `www`→apex (Vercel domain setting) and `http`→`https`
 > (Vercel default) redirect.
-> Remaining: Search Console / Bing sitemap submission, test email,
-> DreamHost cancellation (step 8). The rest of this file is the plan as
+> Search Console / Bing sitemap submission, test email and DreamHost
+> cancellation done by Nikola (2026-12-06). Migration complete. The rest of this file is the plan as
 > written before the move (kept for the record and for rollback).
 
 Checklist for repointing `webredone.com` to the Vercel project
