@@ -36,9 +36,6 @@ const nextConfig: NextConfig = withMDX()({
     // 301s the WordPress site answered with (checked live 2026-12-06), so old
     // links keep working after the domain moves here.
     const wordpress: [string, string][] = [
-      ['/home', '/'],
-      ['/author/admin', '/'],
-      ['/author/andjela', '/'],
       [
         '/blog/content-management-system-cms-what-is-wordpress-de-facto-standard-cms-and-why-your-website-should-run-on-it',
         '/blog/what-is-cms-content-management-system/',
