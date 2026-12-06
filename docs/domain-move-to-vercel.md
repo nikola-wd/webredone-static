@@ -5,7 +5,11 @@
 > as CNAME → `db36c5fef64590d4.vercel-dns-016.com` (DNS only); `whm`
 > record and both Cache Everything Page Rules deleted. `SITE_INDEXING=on`
 > on Production. Verified on the live domain: 99/99 sitemap pages 200,
-> 31/31 wp-content files 200, all WordPress/Yoast redirects, MX unchanged.
+> 31/31 wp-content files 200, MX unchanged.
+> **No redirects in code** (Nikola, 2026-12-06): WordPress/Yoast redirects
+> were removed; old internal blog links were repointed to current slugs
+> instead. Only `www`→apex (Vercel domain setting) and `http`→`https`
+> (Vercel default) redirect.
 > Remaining: Search Console / Bing sitemap submission, test email,
 > DreamHost cancellation (step 8). The rest of this file is the plan as
 > written before the move (kept for the record and for rollback).

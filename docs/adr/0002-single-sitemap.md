@@ -31,8 +31,9 @@ file (<https://www.sitemaps.org/protocol.html>), so splitting is not needed.
 - `app/robots.ts` → `/robots.txt`: allow all, `Sitemap:` the single file.
 - Category archives and `/sitemap/` (HTML sitemap page) are not ported, so
   they are not listed.
-- `next.config.ts` permanently redirects the old Yoast URLs
-  (`/sitemap_index.xml` and the five child sitemaps) to `/sitemap.xml`.
+- ~~`next.config.ts` permanently redirects the old Yoast URLs to
+  `/sitemap.xml`.~~ Removed 2026-12-06 at Nikola's request: the site has
+  **no redirects** in code. Old Yoast sitemap URLs return 404.
 - Five Theme Redone frontmatter `updatedAt` values were placeholders
   (`2024-10-15` / date-only); they now hold the live Yoast lastmod values.
 
