@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { LogoWhite } from '../SVG/LogoWhite';
 
 interface ThemeRedoneHeaderProps {
@@ -56,14 +56,6 @@ export function ThemeRedoneHeader({
             ) : (
               <Moon className="h-5 w-5" />
             )}
-          </button>
-
-          <button
-            type="button"
-            className={`${iconBtn} max-sm:hidden`}
-            aria-label="Search"
-          >
-            <Search className="h-5 w-5" />
           </button>
 
           <button

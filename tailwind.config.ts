@@ -101,10 +101,12 @@ export default {
       maxWidth: {
         container: '1470px',
       },
+      // Plain strings (= min-width), not { min } objects: object screens make
+      // Tailwind drop every max-* / min-* variant (e.g. footer max-[810px]:).
       screens: {
-        xl: { min: '1520px' },
-        lg: { min: '1250px' },
-        md: { min: '720px' },
+        md: '720px',
+        lg: '1250px',
+        xl: '1520px',
       },
     },
   },

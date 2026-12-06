@@ -183,7 +183,7 @@ export function SchemaGraph(seo: PageSeo) {
       <script
         type="application/ld+json"
         className="yoast-schema-graph"
-        // eslint-disable-next-line react/no-danger -- static JSON-LD, see note above
+        // static JSON-LD, see note above
         dangerouslySetInnerHTML={{ __html: json }}
       />
       {isArticleLike && (
@@ -325,7 +325,7 @@ export function PostSchemaGraph({ post }: { post: BlogPostMeta }) {
       <script
         type="application/ld+json"
         className="yoast-schema-graph"
-        // eslint-disable-next-line react/no-danger -- static JSON-LD, see SchemaGraph note
+        // static JSON-LD, see SchemaGraph note
         dangerouslySetInnerHTML={{ __html: json }}
       />
       <meta
