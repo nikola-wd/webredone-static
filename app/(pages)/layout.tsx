@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Hanken_Grotesk, Sora, JetBrains_Mono } from 'next/font/google';
 import '../globals.css';
 import { MainMenu } from '../components/layout/MainMenu';
@@ -76,6 +77,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
