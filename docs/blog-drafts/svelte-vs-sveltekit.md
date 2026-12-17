@@ -270,7 +270,7 @@ Those 21 kB are a lot for one button, but in a real app your own components and 
 
 For a page that people should find on Google, the last column in the table above matters more than the 21 kB. Svelte with Vite sends only the HTML you wrote by hand and adds the components when the JavaScript loads, while SvelteKit sends the finished HTML first.
 
-{/* IMAGE C goes here */}
+![An empty browser window with its glass blocks still on the floor, like a page whose components are added when the JavaScript loads, next to a filled window, like the finished HTML that SvelteKit sends first](/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-seo-finished-html-webredone.webp)
 
 Google can run JavaScript, but its own docs still call server rendering or prerendering "a great idea", because it makes your website faster for users and crawlers, and because not all bots can run JavaScript.
 
@@ -464,8 +464,9 @@ No text, letters, numbers, logos, icons, people or watermarks. The layout blocks
 ### Image C: what the browser gets first
 
 - **Where:** "What about SEO?", after the first paragraph
-- **File:** `svelte-empty-page-vs-sveltekit-finished-html.jpg`, 1536×1024
-- **Alt:** "An empty browser window waiting for its content next to a browser window that is already filled"
+- **File:** `svelte-vs-sveltekit-seo-finished-html-webredone.webp`, 1600×900, WebP like Image B.
+- **Alt:** "An empty browser window with its glass blocks still on the floor, like a page whose components are added when the JavaScript loads, next to a filled window, like the finished HTML that SvelteKit sends first". It follows the section text: Svelte with Vite adds the components when the JavaScript loads, SvelteKit sends the finished HTML first.
+- **Done 17 December 2026:** Gemini made it without reference images, at 16:9 (2000×1125), with the same style paragraph as Image B. Resized to 1600×900, WebP quality 82. No generator mark in the corners.
 
 ```text
 Use the three attached images for style only: dark navy background, isometric 3D, blue glass and metal, soft glow, fine grid on the floor, yellow used only as the accent color. Do not copy their objects.
@@ -592,7 +593,7 @@ Checked on 2026-12-17.
 ## 8. Before publishing
 
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
-2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Images A (hero) and B done; **C open.**
+2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Images A (hero), B and C done. **The hero is being replaced by Image A2 (logos).**
 3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
 4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
 5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.
