@@ -7,11 +7,7 @@ export interface ServiceDetail {
   slug: string;
   /** SEO <title> */
   title: string;
-  /**
-   * NOTE: live webredone.com service pages emit NO meta description; for
-   * exact SEO parity this field is NOT emitted as <meta name="description">.
-   * Kept for potential future use.
-   */
+  /** meta description, also used for og:description and the schema */
   description: string;
   /** Yoast dates from the live page (schema + article:modified_time) */
   datePublished: string;

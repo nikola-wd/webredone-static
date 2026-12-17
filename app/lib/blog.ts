@@ -37,11 +37,6 @@ export interface BlogPostMeta {
     height: number;
     caption?: string;
   };
-  /**
-   * Live Yoast data quirk (use-react post): several graph @ids/targets point
-   * at a stale sibling post URL. Set to replicate live byte-for-byte.
-   */
-  schemaRefUrl?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {

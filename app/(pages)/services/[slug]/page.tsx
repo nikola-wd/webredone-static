@@ -19,12 +19,11 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// Live service pages emit NO meta description (Yoast leaves it empty),
-// so for exact parity none is emitted here either.
 function serviceSeo(service: ServiceDetail): PageSeo {
   return {
     path: `/services/${service.slug}/`,
     title: service.title,
+    description: service.description,
     ogTitle: service.heading,
     ogType: 'article',
     datePublished: service.datePublished,

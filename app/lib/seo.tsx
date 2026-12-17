@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 /**
- * SEO parity layer with the live WordPress/Yoast site.
+ * SEO layer ported from the old WordPress/Yoast site.
  *
- * Reproduces, verbatim, what Yoast emits on webredone.com for every migrated
+ * Reproduces what Yoast emitted on webredone.com for every migrated
  * page: the JSON-LD @graph (WebPage/CollectionPage + ImageObject +
  * BreadcrumbList + WebSite + Organization), canonical, robots, the short
  * og:title convention, article:publisher / article:modified_time, and
@@ -207,7 +207,7 @@ import type { BlogPostMeta } from './blog';
 
 // Yoast's stable person @ids + gravatars per live author.
 const AUTHORS: Record<string, { id: string; gravatar: string }> = {
-  admin: {
+  Nikola: {
     id: `${SITE_URL}/#/schema/person/039cb8ccb528e2602faf502408b0b42c`,
     gravatar:
       'https://secure.gravatar.com/avatar/bc3f8c9eb8c1e094cbe7a2e7221c113f82b31793b2f414c30bf71799fc20c805?s=96&d=mm&r=g',
@@ -221,17 +221,13 @@ const AUTHORS: Record<string, { id: string; gravatar: string }> = {
 
 function buildPostGraph(post: BlogPostMeta) {
   const url = `${SITE_URL}/blog/${post.slug}/`;
-  // Live Yoast quirk support (use-react post): several @ids/targets reference
-  // a stale sibling URL. `ref` is what those pointers use; own `url` stays on
-  // WebPage @id, isPartOf and mainEntityOfPage — mirroring live byte-for-byte.
-  const ref = post.schemaRefUrl ?? url;
   // Schema primary image can differ from og:image (starter-theme post).
   const sImg = post.schemaImage ?? post.image;
-  const person = AUTHORS[post.author] ?? AUTHORS.admin;
+  const person = AUTHORS[post.author] ?? AUTHORS.Nikola;
 
   const article: Record<string, unknown> = {
     '@type': 'Article',
-    '@id': `${ref}#article`,
+    '@id': `${url}#article`,
     isPartOf: { '@id': url },
     author: { name: post.author, '@id': person.id },
     headline: post.headline,
@@ -241,35 +237,35 @@ function buildPostGraph(post: BlogPostMeta) {
     wordCount: post.wordCount,
     commentCount: 0,
     publisher: { '@id': `${SITE_URL}/#organization` },
-    image: { '@id': `${ref}#primaryimage` },
+    image: { '@id': `${url}#primaryimage` },
     thumbnailUrl: sImg.url,
     inLanguage: 'en',
     potentialAction: [
-      { '@type': 'CommentAction', name: 'Comment', target: [`${ref}#respond`] },
+      { '@type': 'CommentAction', name: 'Comment', target: [`${url}#respond`] },
     ],
   };
 
   const webPage: Record<string, unknown> = {
     '@type': 'WebPage',
     '@id': url,
-    url: ref,
+    url,
     name: post.title,
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    primaryImageOfPage: { '@id': `${ref}#primaryimage` },
-    image: { '@id': `${ref}#primaryimage` },
+    primaryImageOfPage: { '@id': `${url}#primaryimage` },
+    image: { '@id': `${url}#primaryimage` },
     thumbnailUrl: sImg.url,
     datePublished: post.datePublished,
     dateModified: post.dateModified,
     ...(post.metaDescription ? { description: post.metaDescription } : {}),
-    breadcrumb: { '@id': `${ref}#breadcrumb` },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
     inLanguage: 'en',
-    potentialAction: [{ '@type': 'ReadAction', target: [ref] }],
+    potentialAction: [{ '@type': 'ReadAction', target: [url] }],
   };
 
   const imageObject: Record<string, unknown> = {
     '@type': 'ImageObject',
     inLanguage: 'en',
-    '@id': `${ref}#primaryimage`,
+    '@id': `${url}#primaryimage`,
     url: sImg.url,
     contentUrl: sImg.url,
     width: sImg.width,
@@ -279,7 +275,7 @@ function buildPostGraph(post: BlogPostMeta) {
 
   const breadcrumb = {
     '@type': 'BreadcrumbList',
-    '@id': `${ref}#breadcrumb`,
+    '@id': `${url}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: post.headline },
@@ -384,7 +380,7 @@ export function buildPageMetadata(seo: PageSeo): Metadata {
   return {
     title: seo.title,
     // `null` explicitly clears the root-layout default so pages that have no
-    // meta description on live (service singles, portfolio archive) emit none.
+    // meta description (portfolio archive) emit none.
     description: seo.description ?? null,
     alternates: { canonical: url },
     openGraph: {

@@ -100,6 +100,8 @@ Our best links came from launching something developers could use, not from gene
 
 ## 4. Problems on the site
 
+**Fixed on 2026-12-17:** service page descriptions, the "admin" author (now "Nikola"), the React post's schema URL, and the four titles that said 2022 (year removed). The rest is open; the Theme Redone update is on hold (Nikola).
+
 | Problem | Where | Suggested fix |
 |---|---|---|
 | Service pages have no meta description. The text is already written but not output, a deliberate copy of the old Yoast behaviour. | `app/(pages)/services/[slug]/page.tsx:22` | Output `description` from `serviceDetails.ts` |
