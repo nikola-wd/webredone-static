@@ -1,3 +1,5 @@
+import { MdxLink } from '@/app/components/MdxLink';
+
 /**
  * Shared typography + MDX element mapping for every Theme Redone docs page.
  *
@@ -39,6 +41,7 @@ export const DOCS_PROSE = [
  * zoomed), capped at the column width.
  */
 export const baseDocsMdxComponents = {
+  a: MdxLink,
   img: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img

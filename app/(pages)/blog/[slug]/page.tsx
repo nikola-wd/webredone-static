@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { MDX_OPTIONS } from '@/app/lib/mdxOptions';
 import { ContactCTA } from '@/app/components/Sections/ContactCTA';
+import { MdxLink } from '@/app/components/MdxLink';
 import { getAllPostSlugs, getPost } from '@/app/lib/blog';
 import { buildPostMetadata, PostSchemaGraph } from '@/app/lib/seo';
 
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const mdxComponents = {
+  a: MdxLink,
   img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // Content images come from the port with known-good local paths.
     // eslint-disable-next-line @next/next/no-img-element

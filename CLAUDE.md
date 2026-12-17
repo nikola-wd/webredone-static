@@ -28,6 +28,10 @@ Runs at http://localhost:3000 (Next.js 15 + Turbopack).
 - Hosted on Vercel. `main` → Production, `develop` → staging (Preview). Push to deploy. Details: `docs/adr/0003-vercel-hosting-and-indexing.md`.
 - Search indexing is off everywhere unless the build has `SITE_INDEXING=on` (then no `X-Robots-Tag: noindex` header). Set it only on Vercel Production, only after the domain points here.
 
+## Links
+
+Links that leave webredone.com always open in a new tab (`target="_blank" rel="noopener noreferrer"`); links within the site never do. Markdown links in MDX get this from `app/components/MdxLink.tsx`; hand-written `<a>` tags must add it themselves. See `docs/adr/0004-external-links-open-in-new-tab.md`.
+
 ## Architecture Decision Records
 
 Decisions that remove/replace a feature or service, change a cross-cutting convention, or leave follow-up work outside the repo get an ADR in `docs/adr/` — copy `docs/adr/TEMPLATE.md` to the next `NNNN-title.md`, add it to the index in `docs/adr/README.md`, and commit it with the change. Read existing ADRs before reversing a past decision.
