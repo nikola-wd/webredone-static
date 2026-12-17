@@ -10,12 +10,30 @@
 | | |
 |---|---|
 | Main keyword | svelte vs sveltekit: 480 searches a month worldwide, 140 in the US, difficulty 1 |
-| Also covers | sveltekit vs svelte (170 worldwide), svelte without sveltekit (50), "do I need SvelteKit" (no volume recorded) |
+| Also covers | See the keyword table below |
 | Reader | A developer who knows some Svelte or React and has to pick a setup |
 | What they want | A quick answer, the difference, and a rule for choosing |
 | What we get | Qualified visits, and a first modern JavaScript post since 2022 |
 
-Demand for "svelte vs sveltekit" fell from 590 to 320 a month between December 2025 and November 2026. This is a small, easy target, not a traffic machine.
+Demand for "svelte vs sveltekit" fell from 590 to 320 a month worldwide between December 2025 and November 2026 (US: 170 to 70). This is a small, easy target, not a traffic machine.
+
+### Keywords (DataForSEO, checked 17 December 2026)
+
+| Keyword | World / month | US / month | Difficulty | Where the post covers it |
+|---|---|---|---|---|
+| svelte vs sveltekit | 480 | 140 | 1 | Title, H1, slug, meta description, first H2 after the answer |
+| what is sveltekit | 260 | 90 | 20 | "SvelteKit is a framework built around Svelte..." in the difference section |
+| svelte vite / vite svelte | 260 | 30 / 40 | 30 | H2 "How to use Svelte with Vite, without SvelteKit" |
+| sveltekit vs svelte | 170 | 40 | – | Same page, same intent |
+| svelte without sveltekit | 50 | 10 | – | Same H2, and the short answer |
+| sveltekit vs vite | 40 | 10 | – | "It also runs on Vite" and the comparison table |
+| difference between svelte and sveltekit | 30 | 10 | – | H2 "Svelte vs SvelteKit: what is the difference?" |
+| svelte or sveltekit, svelte vs svelte kit | 20 each | 10 or less | – | Same intent, no change needed |
+| do I need sveltekit | no data | no data | – | Title question. Matches how people ask on Reddit and Stack Overflow, but has no measured volume. |
+
+**Left out on purpose:** "sveltekit vs react" (50 US), "sveltekit vs nextjs" (70 US), "is Svelte worth learning", "why is Svelte not popular". Google shows them as related, but they are separate topics.
+
+**Search intent:** informational. The AI Overview on top answers in one line ("Svelte is a UI component compiler, while SvelteKit is the full-stack application framework built on top of it"), then gives a table and a "which one to choose" list. Our post has all three, plus a test nobody else has.
 
 ### Who is on page 1 now (US, 17 December)
 
@@ -81,11 +99,11 @@ In this article, we will explain the difference, show you how to set up Svelte w
 
 ## Do you need SvelteKit to use Svelte?
 
-No, you don't need SvelteKit to use Svelte. Svelte works on its own, and a build tool like Vite is all you need to run it and build it. That's enough for an app that lives on one page and has no server code of its own. For a site with many pages, content that has to rank on Google, or your own server code, we'd start with SvelteKit.
+No, you don't need SvelteKit to use Svelte. Svelte works on its own, and a build tool like Vite is all you need to run it and build it. That's enough for an app that lives on one page and has no server code of its own. For a site with many pages, pages built with Svelte that have to rank on Google, or your own server code, we'd start with SvelteKit.
 
 ## Svelte vs SvelteKit: what is the difference?
 
-Svelte is a compiler. You write components in `.svelte` files, and it turns them into JavaScript and CSS. It doesn't care which URL a component is on, or where its data comes from, because that's not its job.
+Svelte is a UI framework built around a compiler. You write components in `.svelte` files, and the compiler turns them into JavaScript and CSS. It doesn't care which URL a component is on, or where its data comes from, because that's not its job.
 
 SvelteKit is a framework built around Svelte, by the same team. It adds pages, data loading, server rendering (the HTML is ready before any JavaScript runs), and most of what you need to ship a whole website. It's similar to what Next.js is for React, or Nuxt for Vue. It also runs on Vite, so you get the same dev server and the same build tool in both cases.
 
@@ -105,9 +123,9 @@ SvelteKit is a framework built around Svelte, by the same team. It adds pages, d
   </table>
 </div>
 
-An adapter is a small plugin that prepares your SvelteKit app for the place it will run on. There are official ones for Vercel, Cloudflare, Netlify and Node servers, and one that creates plain static files.
+An adapter is a small plugin that prepares your SvelteKit app for the place it will run on. There are official ones for Vercel, Cloudflare, Netlify, Node and Bun servers, and one that creates plain static files.
 
-## Setting up Svelte with only Vite
+## How to use Svelte with Vite, without SvelteKit
 
 Vite has a Svelte template, so the first part is a breeze. Create the project, go into its folder, and install the packages:
 
@@ -181,7 +199,7 @@ export default defineConfig({
 });
 ```
 
-The `input` option at the top level needs Vite 8.2 or newer. In older versions, the same list goes under `build.rollupOptions.input`. Keep an eye on this one, because an older Vite won't complain, it will just skip your second page.
+The `input` option at the top level needs Vite 8.2 or newer. In older versions, the same list goes under `build.rollupOptions.input`. Keep an eye on this one, because on an older Vite the build won't complain, it will just skip your second page. Only `npm run check` and your editor point at the unknown option.
 
 Run `npm run build`, and you get two HTML pages in the `dist` folder. The home page loads zero JavaScript, and the app is loaded only on `/app/`. You can upload that folder to any static host.
 
@@ -196,10 +214,10 @@ Svelte doesn't come with a router, and its docs say that in most cases you will 
 Svelte with Vite works great while the project is small. Once it grows, you start writing things that SvelteKit already has, so it's good to know the list before you decide:
 
 1. **Pages and URLs.** Every page is its own HTML file, or you add a routing library.
-2. **A shared layout.** Separate HTML files don't share a header and a footer, so you copy them into every file, or add a build step that does it for you.
-3. **HTML before JavaScript.** The page stays empty until the JavaScript loads. Svelte can turn components into HTML on the server, but you have to set that up yourself.
-4. **Loading data.** You fetch it inside your components, while SvelteKit has load functions that get the data before the page is rendered.
-5. **Faster page changes.** SvelteKit starts loading the next page when you hover over a link. Without it, every click starts from zero.
+2. **A shared layout.** Separate HTML files don't share a header and a footer, so you copy them into every file, add a build step that does it for you, or mount them as a Svelte component on every page, which means they only show up after the JavaScript loads.
+3. **HTML before JavaScript.** Anything Svelte renders is missing from the page until the JavaScript loads. Svelte can turn components into HTML on the server, but you have to set that up yourself.
+4. **Loading data.** You fetch it yourself, usually inside your components, while SvelteKit has load functions that get the data before the page is rendered.
+5. **Faster page changes.** In the default template, SvelteKit starts loading the next page when you hover over a link, or touch it on a phone. Without it, the next page only starts loading when you click, unless you set up preloading yourself.
 6. **The back button.** On a phone, people swipe back to close a popup, and without extra code that swipe takes them off the page. SvelteKit has a feature for this, called shallow routing.
 
 A sitemap is something you'd write yourself in both cases, because SvelteKit doesn't create one either.
@@ -242,7 +260,7 @@ The last row needs an explanation. `csr = false` is a setting in the `+page.ts` 
 
 If you've read that a Svelte counter is only 1 or 2 kB, that's the component without the rest. Ours compiles to 587 bytes, but the browser also needs the part of Svelte that runs it.
 
-So, SvelteKit added about 21 kB, mostly for things this small page doesn't need, like the router. The good thing is that you pay for it only once. When we added a second page, with just a heading and one sentence, and clicked on a link to it, the browser downloaded only 156 bytes of new JavaScript. A real page would need more than that, but those 21 kB don't repeat. The number of files is not something to worry about either, because one setting (`bundleStrategy: 'single'`) puts everything in one file, and the size stays about the same.
+So, SvelteKit added about 21 kB, mostly for things this small page doesn't need, like the router. The good thing is that you pay for it once, not on every page. When we added a second page, with just a heading and one sentence, and clicked on a link to it, the browser downloaded only 156 bytes of new JavaScript. A real page would need more than that, but those 21 kB don't repeat. The number of files is not something to worry about either. One setting (`bundleStrategy: 'single'`) puts all the JavaScript in one file, and in our test the size stayed about the same. The docs still recommend the default for most apps, because it loads the code for other pages only as people move to them.
 
 That's a lot for one button, but in a real app your own components and libraries come on top of it, so the 21 kB becomes a much smaller part of the total. We wouldn't skip SvelteKit because of its size.
 
@@ -270,9 +288,9 @@ We'd use **SvelteKit** for:
 - pages that need to rank on Google, if Svelte is what creates them
 - logins, forms and other server code
 - a dashboard with lots of screens
-- a component library you want to publish, because SvelteKit can set up the packaging for you
+- a component library you want to publish, because `npx sv create` has a library template that sets up the packaging for you
 
-If you're not sure, we'd go with SvelteKit. That's what the Svelte team recommends too, and you can leave most of the parts you don't need for later. The one you can't ignore is server rendering, and we'll get to that below. This command starts a new project:
+If you're not sure, we'd go with SvelteKit. That's what the Svelte team recommends too, and you can leave most of the parts you don't need for later. The one you'll notice early is server rendering, and we'll get to that below. This command starts a new project:
 
 ```bash
 npx sv create my-app
@@ -286,7 +304,7 @@ We've been doing the same thing with React for years. If you want to see how the
 
 ## Can you move from Svelte to SvelteKit later?
 
-Yes. Our test component worked in both setups without a single change, so most of the work is in everything around the components. The pages move into `src/routes`, `index.html` becomes `src/app.html`, **main.ts** goes away, the `public` folder is called `static`, and the SvelteKit plugin replaces the Svelte one in the Vite config.
+Yes. Our test component worked in both setups without a single change, so for components like that, the work is in everything around them. The pages move into `src/routes`, `index.html` becomes `src/app.html` (a template with two placeholders that SvelteKit fills in), **main.ts** goes away, the `public` folder is called `static`, the SvelteKit plugin replaces the Svelte one in the Vite config, and you pick an adapter for your host.
 
 Keep in mind that SvelteKit 3 came out on October 1, 2026. It works only with Svelte 5, and its configuration now lives in the Vite config file. Many articles on this topic are older than that, so check the date before you copy any code.
 
@@ -318,7 +336,7 @@ It depends on what the backend does. If WordPress, Laravel or Rails already prin
 
 ### Can you use SvelteKit without a server?
 
-Yes. If you use the static adapter and turn on prerendering, SvelteKit creates plain HTML, CSS and JavaScript files, and you can put them on any static host. You can't use server code such as form actions in that case. If your host can't find `/about`, set `trailingSlash` to `'always'`.
+Yes. If you use the static adapter and turn on prerendering, SvelteKit creates plain HTML, CSS and JavaScript files, and you can put them on any static host. Your server load functions then run once, during the build, and you can't use anything that needs a live server, such as form actions. If your host can't find `/about`, set `trailingSlash` to `'always'` in your root layout.
 
 SvelteKit can also build a single-page app with server rendering turned off, but its docs warn that this hurts both speed and SEO.
 
@@ -328,7 +346,7 @@ We'd start with the Svelte basics, which are components, props and state. You ca
 
 ## And that's a wrap
 
-So, do you need SvelteKit? If Svelte only adds interactive parts to pages that something else already builds, like WordPress, or your whole app lives on one page, Svelte with Vite is enough, and you skip about 21 kB of JavaScript. For anything with more pages than that, we'd start with SvelteKit, and save ourselves the list of things we'd otherwise write by hand.
+So, do you need SvelteKit? If Svelte only adds interactive parts to pages that something else already builds, like WordPress, or your whole app lives on one page, Svelte with Vite is enough, and you skip the 21 kB from our test. For a website with many pages, we'd start with SvelteKit, and save ourselves the list of things we'd otherwise write by hand.
 
 We hope this helps you decide what to use for your own project. If you have any questions, or need a team for your next [JavaScript project](/services/javascript-development/), feel free to [say hi](/contact-us/). We'll be more than happy to help.
 
@@ -340,7 +358,7 @@ These lines speak for you. They are opinions, or say how we work, so they need y
 
 | Line in the draft | Why it needs your yes |
 |---|---|
-| "For anything with more pages than that, we'd start with SvelteKit" | The main conclusion of the post |
+| "For a website with many pages, we'd start with SvelteKit" | The main conclusion of the post |
 | "once you need a router, it's time to go with SvelteKit" | Opinion |
 | "We wouldn't skip SvelteKit because of its size." | Opinion |
 | "we put the text that should rank directly in the HTML, and use JavaScript for the parts that need it" | Says how we work. Based on the 2022 React post. |
@@ -364,7 +382,8 @@ They are already in the repo, contain no text, and show the current WebRedone lo
 
 - **Where:** top of the post, blog list, "Latest Blog Posts" cards, link previews
 - **File:** `svelte-vs-sveltekit-webredone.jpg`, cropped to 1920×900
-- **Alt:** "A single Svelte component next to the same component inside a SvelteKit app"
+- **Alt:** "A glowing yellow cube alone on a platform, next to the same cube inside a larger glass structure with several rooms"
+- **Caption** (settings, section 2): "A single Svelte component next to the same component inside a SvelteKit app"
 
 ```text
 Attached are three reference images. Use them for style only: dark navy background, isometric 3D, blue glass and metal, soft glow, fine grid on the floor, yellow used only as the accent color. Do not copy their objects.
@@ -383,7 +402,7 @@ The two yellow cubes are the only yellow objects. No text, letters, numbers, log
 ### Image B: what you write yourself
 
 - **Where:** "What you'll write yourself without SvelteKit", after the numbered list
-- **File:** `svelte-vite-custom-page-plugin.jpg`, 1536×1024
+- **File:** `what-you-write-without-sveltekit.jpg`, 1536×1024
 - **Alt:** "A small hand-built machine turning blank sheets into finished web pages"
 
 ```text
@@ -483,14 +502,17 @@ Checked on 2026-12-17.
 | Similar to Next and Nuxt | [SvelteKit introduction](https://svelte.dev/docs/kit/introduction) |
 | SvelteKit 3 released 1 October 2026, configuration in the Vite config | [SvelteKit 3 is here](https://svelte.dev/blog/sveltekit-3-is-here) |
 | SvelteKit 3 requires Svelte 5 | [Release candidate post](https://svelte.dev/blog/sveltekit-3-release-candidate) |
-| Adapters are small plugins, and the list of official ones | [Adapters](https://svelte.dev/docs/kit/adapters) |
+| Svelte is "a framework for building user interfaces on the web. It uses a compiler" | [Overview](https://svelte.dev/docs/svelte/overview) |
+| Adapters are small plugins, and the list of official ones (Bun included) | [Adapters](https://svelte.dev/docs/kit/adapters) |
 | Pages are rendered on the server or at build time by default | [Page options](https://svelte.dev/docs/kit/page-options) |
 | `csr = false` sends no JavaScript, and goes in `+page.ts` like `ssr = false` | Same page, and our test |
 | You can set up server rendering without SvelteKit (`render`, `hydrate`) | [svelte/server](https://svelte.dev/docs/svelte/svelte-server) |
 | Single-page mode hurts speed and SEO | [Single-page apps](https://svelte.dev/docs/kit/single-page-apps) |
 | When to use `trailingSlash` | [Static adapter](https://svelte.dev/docs/kit/adapter-static) |
 | Sitemap is manual work in SvelteKit | [SEO](https://svelte.dev/docs/kit/seo) |
-| `npx sv create` can set up packaging for a component library | [Packaging](https://svelte.dev/docs/kit/packaging) |
+| `npx sv create` has a library template set up with `svelte-package` | [Packaging](https://svelte.dev/docs/kit/packaging), [sv create](https://svelte.dev/docs/cli/sv-create) |
+| `bundleStrategy`: `'split'` is the default and recommended for most apps | [Configuration](https://svelte.dev/docs/kit/configuration) |
+| Pages with form actions can't be prerendered | [Page options](https://svelte.dev/docs/kit/page-options) |
 | Separate backend: ignore the server files | [Project types](https://svelte.dev/docs/kit/project-types) |
 | Load functions get data before the page is rendered | [Loading data](https://svelte.dev/docs/kit/load) |
 | Links start loading on hover in the default template | [Link options](https://svelte.dev/docs/kit/link-options) |
@@ -551,5 +573,7 @@ Three separate reviews on 2026-12-17: facts and code, writing and voice, SEO and
 | The plan said the homepage lists the latest posts | Corrected |
 
 **Second round, 17 December:** at Nikola's request, everything about Hiragame was taken out of the post. The intro, the ending and the section on what you write yourself were rewritten, the example app moved from `/practice/` to `/app/`, and the Hiragame screenshot and links were dropped.
+
+**Third round, 17 December:** keywords checked again in DataForSEO, and a new fact check of every sentence against the docs, with new test builds. Nothing was flat wrong. Twelve lines were too absolute or too loose and are fixed: what Svelte is, the shared layout and preloading items, the warning about older Vite versions, `bundleStrategy`, the packaging line, what a static build can't do, the move to SvelteKit, the adapter list, and the ending. The setup heading now uses the "Svelte with Vite" keyword.
 
 **Not verified:** the post on a real Node 26 setup, and how each social network crops the link preview.
