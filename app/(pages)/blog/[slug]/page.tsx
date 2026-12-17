@@ -133,7 +133,8 @@ export default async function BlogPostPage({ params }: Props) {
           prose-strong:text-brand
           prose-blockquote:border-l-secondary prose-blockquote:text-brand/80
           prose-code:rounded prose-code:bg-mist prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-brand prose-code:before:content-none prose-code:after:content-none
-          prose-pre:rounded-[14px] prose-pre:bg-ink prose-pre:shadow-soft"
+          prose-pre:rounded-[14px] prose-pre:bg-ink prose-pre:shadow-soft
+          [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit"
         >
           <MDXRemote
             source={post.content}

@@ -3,6 +3,14 @@ import Link from 'next/link';
 
 const posts = [
   {
+    title:
+      'Svelte vs SvelteKit: do you need SvelteKit? We measured the difference',
+    href: '/blog/svelte-vs-sveltekit/',
+    image: '/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg',
+    date: 'Dec 17, 2026',
+    updated: '',
+  },
+  {
     title: 'Web Hosting Explained: A Beginner’s Guide',
     href: '/blog/web-hosting-explained-a-beginners-guide/',
     image: '/img/beginners-guide-to-web-hosting-thumbnail.jpg',
@@ -15,13 +23,6 @@ const posts = [
     image: '/img/introducing-theme-redone-wordpress-framework-by-webredone.jpg',
     date: 'Aug 21, 2022',
     updated: '',
-  },
-  {
-    title: 'Embed React Components in WordPress Websites',
-    href: '/blog/embed-react-components-in-wordpress-websites/',
-    image: '/img/how-to-render-react-components-in-wordpress-1.jpg',
-    date: 'Mar 29, 2022',
-    updated: ' (Updated: Sep 2, 2022) ',
   },
 ];
 

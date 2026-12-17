@@ -552,13 +552,13 @@ Checked on 2026-12-17.
 ## 8. Before publishing
 
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
-2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`.
-3. Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2. The tables are already in the form the blog needs, because it doesn't support Markdown tables.
-4. Replace the two `IMAGE` comments with the real images, and add image A in the settings.
-5. **Fix the code blocks on the blog.** The light style for inline code is also applied inside dark code blocks, so every line gets a light strip behind it. This affects older posts with code too. Add to the class list in `app/(pages)/blog/[slug]/page.tsx`: `[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit`
-6. Add the source links, and the links from our other pages (section 6).
-7. Set the dates, the reading time and the word count.
-8. Build, then check the page on phone and desktop, the link preview and the schema.
+2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. **Open.**
+3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
+4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
+5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.
+6. ~~Add the source links, and the links from our other pages.~~ Done: six source links in the post, a link from both React posts, and the post is first in "Latest Blog Posts" (Embed React card removed).
+7. ~~Set the dates, the reading time and the word count.~~ Set to 17 December 2026, 13 minutes, 2,647 words. **Change the dates to the real day if the post goes live later.**
+8. Build, then check the page on phone and desktop, the link preview and the schema. Build and pages checked without images. **Check again once the images are in.**
 9. If more than a month has passed, repeat the test with current versions.
 
 ## 9. Audit log
