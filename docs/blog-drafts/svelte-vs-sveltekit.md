@@ -372,7 +372,7 @@ These lines are opinions, or say how we work. Nikola approved all of them on 17 
 
 Three images, all from Gemini. Numbers stay in an HTML table, because image generators get numbers wrong.
 
-### Reference images to attach to prompts B and C
+### Reference images to attach to prompt C
 
 They are already in the repo, contain no text, and show the current WebRedone look:
 
@@ -410,19 +410,25 @@ The two yellow cubes are the only yellow objects. No text, letters, numbers, log
 ### Image B: what you write yourself
 
 - **Where:** "What you'll write yourself without SvelteKit", after the numbered list
-- **File:** `what-you-write-without-sveltekit.jpg`, 1536×1024
+- **File:** `what-you-write-without-sveltekit.jpg`, 1600×900
+- **Reference images:** none, like Image A (Nikola, 17 December 2026).
+- **Ratio:** 16:9 at 2K, the same as Image A. Gemini's menu has no 3:2, and the post shows content images whole, so nothing is cropped.
 - **Alt:** "A small hand-built machine turning blank sheets into finished web pages"
 
 ```text
-Use the three attached images for style only: dark navy background, isometric 3D, blue glass and metal, soft glow, fine grid on the floor, yellow used only as the accent color. Do not copy their objects.
+Create a wide 16:9 image.
 
-Draw one 3:2 scene. In the center is a small machine that looks built by hand, with visible gears, pipes and bolts, made of blue metal and glass. A short conveyor belt runs through it from left to right.
+Style: clean isometric 3D render, like an illustration on a modern web agency's website. Dark navy background (#0c1824) with a very fine, faint grid on the floor that fades into the dark. Objects made of translucent blue glass and blue metal (#1d81cc), lit by a soft blue glow, with gentle reflections on the floor. Calm and minimal, with plenty of dark empty space. Yellow (#ecf03a) appears only where described below.
+
+Scene: in the center stands a small machine that looks built by hand, made of blue metal and glass, with visible gears, pipes and bolts. A short conveyor belt runs through it from left to right.
 
 On the left, three blank flat glass sheets wait on the belt. On the right, three finished sheets come out. Each finished sheet has the same simple layout: a bar at the top, a few plain blocks in the middle, a bar at the bottom.
 
 One gear in the machine glows yellow. Nothing else is yellow.
 
-No text, letters, numbers, logos, people or watermarks. The layout blocks must be plain shapes, not fake writing.
+Keep the whole machine and all six sheets inside the image, with some dark space around them.
+
+No text, letters, numbers, logos, icons, people or watermarks. The layout blocks must be plain shapes, not fake writing.
 ```
 
 ### Image C: what the browser gets first
