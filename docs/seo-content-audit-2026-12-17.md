@@ -172,7 +172,7 @@ Volumes are searches per month. "Change" compares worldwide volume in December 2
 | 5 | Vercel vs Cloudflare | vercel vs cloudflare | 1,300 | 480 | – | 480 → 2,900 | **Medium to hard** |
 | 6 | White label WordPress service page | white label wordpress development | 260 | 70 | 9 | 170 → 260 | **Medium** |
 | 7 | Rewrite the React in WordPress post | react and wordpress | 880 | 90 | 2 | 1,600 → 480 | **Medium, shrinking** |
-| 8 | VOICEVOX in English | voicevox english | 260 | 70 | 4 | 260 → 210 | **Easy, needs a decision** |
+| 8 | VOICEVOX in English | voicevox english | 260 | 70 | 4 | 260 → 210 | **Easy** |
 
 ### 1. Latte vs Twig vs Blade in WordPress
 
@@ -237,7 +237,7 @@ Volumes are searches per month. "Change" compares worldwide volume in December 2
 
 - **Why we can win:** page 1 has an unofficial GitHub guide, a two-comment Reddit thread and off-topic results.
 - **Related keywords (world):** voicevox 49,500 (KD 22, mostly Japanese demand likely), japanese text to speech 3,600, voicevox api 720, voicevox engine 260 (260 → 390), voicevox download 140.
-- **Decision needed first:** the article would say publicly which tool makes Hiragame's audio. The case study only says "generated audio". It could be written without naming Hiragame.
+- **Already public:** the Hiragame case study says the audio was made with the VOICEVOX Nemo voice.
 - **Before writing:** read the licence terms for the engine and each voice at the source.
 - **Fit:** weakest for WebRedone's services.
 
