@@ -194,12 +194,11 @@ Volumes are searches per month. "Change" compares worldwide volume in December 2
 
 ### 3. Svelte without SvelteKit
 
-- **Working title:** "Do You Need SvelteKit? We Built a Svelte 5 App Without It"
+- **Working title:** "Svelte vs SvelteKit: Do You Need SvelteKit?"
 - **Why we can win:** "svelte vs sveltekit" has KD 1, and small blogs are on page 1. "svelte without sveltekit" shows Reddit, a 2023 dev.to post, GitHub issues and Hacker News.
 - **Related keywords (world):** svelte vs react 3,600 (KD 1), svelte performance 880, svelte 5 runes 210 (KD 6), svelte pwa 170 (KD 14), svelte without sveltekit 50.
-- **What we have:** Hiragame: Svelte 5, Vite, TypeScript, Cloudflare Workers, no SvelteKit.
-- **Angle:** what SvelteKit would have given us, what we wrote ourselves, and when we would choose SvelteKit instead.
-- **Publish with idea 2** and link the two posts to each other and to the Hiragame case study.
+- **Angle:** the same component built both ways and measured, a working setup without SvelteKit, what you write yourself without it, and when to choose which. No Hiragame in this post (Nikola, 17 December).
+- **Draft:** [docs/blog-drafts/svelte-vs-sveltekit.md](blog-drafts/svelte-vs-sveltekit.md)
 
 ### 4. WordPress to Next.js with the SEO kept
 

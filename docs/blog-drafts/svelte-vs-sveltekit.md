@@ -13,7 +13,7 @@
 | Also covers | sveltekit vs svelte (170 worldwide), svelte without sveltekit (50), "do I need SvelteKit" (no volume recorded) |
 | Reader | A developer who knows some Svelte or React and has to pick a setup |
 | What they want | A quick answer, the difference, and a rule for choosing |
-| What we get | Qualified visits, a first modern JavaScript post since 2022, and support for the Hiragame case study |
+| What we get | Qualified visits, and a first modern JavaScript post since 2022 |
 
 Demand for "svelte vs sveltekit" fell from 590 to 320 a month between December 2025 and November 2026. This is a small, easy target, not a traffic machine.
 
@@ -25,7 +25,7 @@ Demand for "svelte vs sveltekit" fell from 590 to 320 a month between December 2
 | 1 | Reddit thread, about 2 years old | Short opinions |
 | 2, 7 | svelte.dev tutorial and docs | Says what SvelteKit does, not when to skip it |
 | 3 | arc.dev, Sep 2026, updated Nov 2026, 4,400 words | Broad guide for hiring teams. Says a Svelte counter is 1 to 2 kB, shows no test |
-| 4 | Okupter, 2023, updated Sep 2026, 1,060 words | Good summary, no test or real project |
+| 4 | Okupter, 2023, updated Sep 2026, 1,060 words | Good summary, no test |
 | 5 | dev.to, 2024, edited Sep 2025 | Personal overview, older setup |
 | 6 | YouTube (Syntax), 5 years old | Before SvelteKit 1.0 |
 | 8 | sveltekit.io, Jan 2024 | Before Svelte 5. Says both sizes are almost the same, shows no test |
@@ -34,24 +34,27 @@ Demand for "svelte vs sveltekit" fell from 590 to 320 a month between December 2
 
 ### Our angle
 
-We read the five articles on page 1 (arc.dev, Okupter, dev.to, sveltekit.io and Prismic). None shows a project built without SvelteKit, or a test behind its size figures. We can show both, and what it cost us:
+We read the five articles on page 1 (arc.dev, Okupter, dev.to, sveltekit.io and Prismic). None shows a test behind its size figures, and most stop at the difference. We can add:
 
-1. **A real project:** Hiragame.
-2. **The price:** the page system we had to write ourselves.
-3. **A test:** the same component built both ways, with what the browser downloads.
+1. **A test:** the same component built both ways, with what the browser downloads.
+2. **A working setup without SvelteKit,** tested on current versions.
+3. **The price of skipping it:** the list of things you'd write yourself.
+4. **A clear rule** for when to use which.
+
+The post doesn't mention Hiragame. That was Nikola's decision on 17 December.
 
 ## 2. Post settings
 
 ```yaml
 slug: "svelte-vs-sveltekit"
 title: "Svelte vs SvelteKit: Do You Need SvelteKit? - Web Redone"
-metaDescription: "Svelte vs SvelteKit: what each one does, how much JavaScript SvelteKit adds, and what we had to write ourselves when we built an app without it."
-heading: "Svelte vs SvelteKit: do you need SvelteKit? We built an app without it"
-ogTitle: "Svelte vs SvelteKit: do you need SvelteKit? We built an app without it"
-ogDescription: "Svelte vs SvelteKit: what each one does, how much JavaScript SvelteKit adds, and what we had to write ourselves when we built an app without it."
+metaDescription: "Svelte vs SvelteKit: what each one does, when you need SvelteKit, and how much JavaScript it adds. We built the same component both ways to find out."
+heading: "Svelte vs SvelteKit: do you need SvelteKit? We measured the difference"
+ogTitle: "Svelte vs SvelteKit: do you need SvelteKit? We measured the difference"
+ogDescription: "Svelte vs SvelteKit: what each one does, when you need SvelteKit, and how much JavaScript it adds. We built the same component both ways to find out."
 twitterTitle: ""
 author: "Nikola"
-headline: "Svelte vs SvelteKit: do you need SvelteKit? We built an app without it"
+headline: "Svelte vs SvelteKit: do you need SvelteKit? We measured the difference"
 readingTime: "set at publishing"
 wordCount: 0 # set at publishing
 datePublished: "set at publishing"
@@ -74,7 +77,7 @@ Svelte and SvelteKit get mixed up all the time. The names are almost the same, t
 
 The short version is this: Svelte is what you write your components in, and SvelteKit is a framework around it that adds pages, server rendering and data loading. You can use Svelte without SvelteKit, but not the other way around.
 
-We know because that's how we built [Hiragame](/portfolio/hiragame/), our practice app for Japanese characters. It runs on Svelte 5 and Vite, without SvelteKit. In this article, we will explain the difference, show what we used instead, and go through the parts we had to write ourselves because of that decision. We also built the same component both ways and measured what the browser downloads, so we can talk about real numbers.
+In this article, we will explain the difference, show you how to set up Svelte without SvelteKit, and go through the parts you'd have to write yourself in that case. We also built the same component both ways and measured what the browser downloads, so we can talk about real numbers instead of guessing.
 
 ## Do you need SvelteKit to use Svelte?
 
@@ -104,20 +107,6 @@ SvelteKit is a framework built around Svelte, by the same team. It adds pages, d
 
 An adapter is a small plugin that prepares your SvelteKit app for the place it will run on. There are official ones for Vercel, Cloudflare, Netlify and Node servers, and one that creates plain static files.
 
-## Hiragame, the app we built without SvelteKit
-
-[Hiragame](https://hiragame.com/) is a free app for practicing hiragana and katakana. You pick the characters you're learning, and the app quizzes you. There's no login, and no database on a server, because the learner's selection, settings and mistakes are saved in the browser.
-
-When we started, the whole app was one page. Today hiragana, katakana and writing each have their own, but the URL still doesn't change while you practice. In our case, there was almost nothing for a router to do, and nothing for a server. We only needed components and state, which is what Svelte is really good at.
-
-This is the stack:
-
-1. Svelte 5 and TypeScript
-2. Vite, with the official Svelte plugin
-3. Cloudflare Workers for hosting the static files
-
-![Hiragame practice modes: Mixed, Listen and Type](/img/portfolio/hiragame/hiragame-2.jpg)
-
 ## Setting up Svelte with only Vite
 
 Vite has a Svelte template, so the first part is a breeze. Create the project, go into its folder, and install the packages:
@@ -128,7 +117,7 @@ cd my-app
 npm install
 ```
 
-This gives you one page with one Svelte app on it. If you also want a normal home page, and the app on its own URL, you don't need a router, only one more HTML file. The template already has an `index.html`, a `src/main.ts` and a `vite.config.ts`, so replace their content with the code below. Only `practice/index.html` is a new file.
+This gives you one page with one Svelte app on it. If you also want a normal home page, and the app on its own URL, you don't need a router, only one more HTML file. The template already has an `index.html`, a `src/main.ts` and a `vite.config.ts`, so replace their content with the code below. Only `app/index.html` is a new file.
 
 **index.html** is the home page. It's plain HTML, with no JavaScript at all:
 
@@ -142,12 +131,12 @@ This gives you one page with one Svelte app on it. If you also want a normal hom
   </head>
   <body>
     <h1>A plain HTML page</h1>
-    <p>No JavaScript here. <a href="/practice/">Open the app</a></p>
+    <p>No JavaScript here. <a href="/app/">Open the app</a></p>
   </body>
 </html>
 ```
 
-**practice/index.html** is the page with the app. It has an empty element and one script:
+**app/index.html** is the page with the app. It has an empty element and one script:
 
 ```html
 <!doctype html>
@@ -155,7 +144,7 @@ This gives you one page with one Svelte app on it. If you also want a normal hom
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Practice</title>
+    <title>App</title>
   </head>
   <body>
     <div id="app"></div>
@@ -187,14 +176,14 @@ export default defineConfig({
   plugins: [svelte()],
   input: {
     home: resolve(import.meta.dirname, 'index.html'),
-    practice: resolve(import.meta.dirname, 'practice/index.html'),
+    app: resolve(import.meta.dirname, 'app/index.html'),
   },
 });
 ```
 
 The `input` option at the top level needs Vite 8.2 or newer. In older versions, the same list goes under `build.rollupOptions.input`. Keep an eye on this one, because an older Vite won't complain, it will just skip your second page.
 
-Run `npm run build`, and you get two HTML pages in the `dist` folder. The home page loads zero JavaScript, and the app is loaded only on `/practice/`. You can upload that folder to any static host.
+Run `npm run build`, and you get two HTML pages in the `dist` folder. The home page loads zero JavaScript, and the app is loaded only on `/app/`. You can upload that folder to any static host.
 
 ### What about routing?
 
@@ -202,25 +191,22 @@ Separate HTML files work well when the pages don't share much, because every lin
 
 Svelte doesn't come with a router, and its docs say that in most cases you will probably need to choose a routing library. There are a few made by the community, but the official one is SvelteKit. If you ask us, once you need a router, it's time to go with SvelteKit.
 
-## What we had to write ourselves
+## What you'll write yourself without SvelteKit
 
-If you're thinking about skipping SvelteKit, this is the part we'd like you to read first, because we ended up writing a few things that it already has.
+Svelte with Vite works great while the project is small. Once it grows, you start writing things that SvelteKit already has, so it's good to know the list before you decide:
 
-Hiragame started as one page, but six days after the first commit we were already adding content pages: a hiragana chart, a word list and articles. Today there are 67 URLs in the sitemap, in English and French. To make that work, we wrote our own Vite plugin. It's 424 lines long, and these are its main jobs:
+1. **Pages and URLs.** Every page is its own HTML file, or you add a routing library.
+2. **A shared layout.** Separate HTML files don't share a header and a footer, so you copy them into every file, or add a build step that does it for you.
+3. **HTML before JavaScript.** The page stays empty until the JavaScript loads. Svelte can turn components into HTML on the server, but you have to set that up yourself.
+4. **Loading data.** You fetch it inside your components, while SvelteKit has load functions that get the data before the page is rendered.
+5. **Faster page changes.** SvelteKit starts loading the next page when you hover over a link. Without it, every click starts from zero.
+6. **The back button.** On a phone, people swipe back to close a popup, and without extra code that swipe takes them off the page. SvelteKit has a feature for this, called shallow routing.
 
-1. Turns a folder into a URL, both in development and in the build
-2. Adds the shared header and footer to every page
-3. Shows our 404 page in development, the same way the host does
-4. Creates the sitemap
-5. Connects the English and French versions of a page for search engines (hreflang links)
-
-The first two come with SvelteKit out of the box, and so does the 404 page, although a static build needs one extra setting for it. The sitemap and the hreflang links are something you'd write yourself there too.
+A sitemap is something you'd write yourself in both cases, because SvelteKit doesn't create one either.
 
 {/* IMAGE B goes here */}
 
-The other thing we had to take care of was the back button. On a phone, people swipe back to close a popup, and if you don't handle that, they leave the page instead. We wrote a small file (95 lines) that adds each open screen or popup to the browser history, so going back closes the last one. SvelteKit has a feature for this as well, and it's called shallow routing.
-
-We did think about using a framework for the content pages. The plan was to start with a small build step, and move to Astro once the blog had more than a handful of posts. The blog now has 18 posts in each language, and we're still on our own plugin. It does the job, but it wasn't free. The first version had 85 lines, and that's the part SvelteKit would have given us from the start. It grew the most when we added French, and we'd have to take care of most of that in SvelteKit too.
+None of this is hard on its own, but it adds up as the project grows, and that's exactly the work SvelteKit takes off your hands.
 
 ## How much JavaScript does SvelteKit add?
 
@@ -258,7 +244,7 @@ If you've read that a Svelte counter is only 1 or 2 kB, that's the component wit
 
 So, SvelteKit added about 21 kB, mostly for things this small page doesn't need, like the router. The good thing is that you pay for it only once. When we added a second page, with just a heading and one sentence, and clicked on a link to it, the browser downloaded only 156 bytes of new JavaScript. A real page would need more than that, but those 21 kB don't repeat. The number of files is not something to worry about either, because one setting (`bundleStrategy: 'single'`) puts everything in one file, and the size stays about the same.
 
-That's a lot for one button, but not for a real app. The practice page on Hiragame loads around 154 kB of JavaScript (gzip) before you click on anything, so another 21 kB would be about 14% more, and we wouldn't skip SvelteKit because of that.
+That's a lot for one button, but in a real app your own components and libraries come on top of it, so the 21 kB becomes a much smaller part of the total. We wouldn't skip SvelteKit because of its size.
 
 ## What about SEO?
 
@@ -268,7 +254,7 @@ For a page that people should find on Google, the last column in the table above
 
 Google can run JavaScript, but its own docs still call server-side or pre-rendering "a great idea", because it makes your website faster for users and crawlers, and because not all bots can run JavaScript.
 
-That's why we put all of the text that should rank directly in the HTML. On Hiragame, the practice app starts as an empty element, but the chart, the word list and the articles are HTML pages that you can read without JavaScript. It's the same reason we use React carefully [in WordPress themes](/blog/use-react-in-a-wordpress-theme/). If you build a whole website with only Svelte and Vite, and all of the text is inside components, you'd have to solve this yourself, while SvelteKit does it out of the box.
+That's why we put the text that should rank directly in the HTML, and use JavaScript for the parts that need it. It's the same reason we use React carefully [in WordPress themes](/blog/use-react-in-a-wordpress-theme/). If you build a whole website with only Svelte and Vite, and all of the text is inside components, you'd have to solve this yourself, while SvelteKit does it out of the box.
 
 ## When is Svelte with Vite enough, and when do you need SvelteKit?
 
@@ -300,7 +286,7 @@ We've been doing the same thing with React for years. If you want to see how the
 
 ## Can you move from Svelte to SvelteKit later?
 
-Yes. Our small test component worked in both setups without a single change, so most of the work is in everything around the components. The pages move into `src/routes`, `index.html` becomes `src/app.html`, **main.ts** goes away, the `public` folder is called `static`, and the SvelteKit plugin replaces the Svelte one in the Vite config.
+Yes. Our test component worked in both setups without a single change, so most of the work is in everything around the components. The pages move into `src/routes`, `index.html` becomes `src/app.html`, **main.ts** goes away, the `public` folder is called `static`, and the SvelteKit plugin replaces the Svelte one in the Vite config.
 
 Keep in mind that SvelteKit 3 came out on October 1, 2026. It works only with Svelte 5, and its configuration now lives in the Vite config file. Many articles on this topic are older than that, so check the date before you copy any code.
 
@@ -322,7 +308,7 @@ The fix is to read it in `onMount`, which runs only in the browser:
 <p>Hello {name}</p>
 ```
 
-You can also turn off server rendering for that one page. Put `export const ssr = false` in a `+page.ts` file next to it, not in the component. The page then starts empty, the same as with plain Vite. Hiragame keeps everything in the browser, so we'd have to check this carefully before moving it.
+You can also turn off server rendering for that one page. Put `export const ssr = false` in a `+page.ts` file next to it, not in the component. The page then starts empty, the same as with plain Vite. If your app keeps a lot of its data in the browser, go through it carefully before the move.
 
 ## Commonly asked questions
 
@@ -342,7 +328,7 @@ We'd start with the Svelte basics, which are components, props and state. You ca
 
 ## And that's a wrap
 
-If Hiragame were only the practice page, we'd build it the same way again, with Svelte and Vite. But the content pages came six days later, so if we were starting today, we'd go with SvelteKit and keep everything in one project. It wouldn't replace our whole plugin, but we'd have the pages, the shared layout and the finished HTML from the first day.
+So, do you need SvelteKit? If Svelte only adds interactive parts to pages that something else already builds, like WordPress, or your whole app lives on one page, Svelte with Vite is enough, and you skip about 21 kB of JavaScript. For anything with more pages than that, we'd start with SvelteKit, and save ourselves the list of things we'd otherwise write by hand.
 
 We hope this helps you decide what to use for your own project. If you have any questions, or need a team for your next [JavaScript project](/services/javascript-development/), feel free to [say hi](/contact-us/). We'll be more than happy to help.
 
@@ -350,25 +336,19 @@ We hope this helps you decide what to use for your own project. If you have any 
 
 ## 4. For Nikola to confirm
 
-These lines speak for you. The facts behind them come from the code and the project docs, but the opinions are mine until you approve them.
+These lines speak for you. They are opinions, or say how we work, so they need your yes.
 
 | Line in the draft | Why it needs your yes |
 |---|---|
-| "if we were starting today, we'd go with SvelteKit and keep everything in one project" | The main conclusion of the post. Your docs only planned a move to Astro. If you don't agree, use the other ending below. |
-| "there was almost nothing for a router to do, and nothing for a server" | True for the app, but your docs don't say why SvelteKit was skipped at the start |
+| "For anything with more pages than that, we'd start with SvelteKit" | The main conclusion of the post |
 | "once you need a router, it's time to go with SvelteKit" | Opinion |
-| "we wouldn't skip SvelteKit because of that" (21 kB) | Opinion |
-| "It does the job, but it wasn't free" | Opinion |
-| Hiragame details: 424, 95 and 85 lines, 154 kB, the plan to move to Astro | True, but not public today |
-| "We've been doing the same thing with React for years" | Based on the 2022 posts |
-
-**The other ending,** if you'd still split it: "If we were starting Hiragame today, we'd build it the same way again. Our own plugin took some work, but it does only what we need, and every page is plain HTML. For a project where we know from the first day that there will be many pages, we'd go with SvelteKit."
-
-**Left out:** the name of the translation library (Paraglide JS), because the case study doesn't mention it.
+| "We wouldn't skip SvelteKit because of its size." | Opinion |
+| "we put the text that should rank directly in the HTML, and use JavaScript for the parts that need it" | Says how we work. Based on the 2022 React post. |
+| "We've been doing the same thing with React for years." | Based on the 2022 posts |
 
 ## 5. Images
 
-Four images: three from Gemini and one existing screenshot. Numbers stay in an HTML table, because image generators get numbers wrong.
+Three images, all from Gemini. Numbers stay in an HTML table, because image generators get numbers wrong.
 
 ### Reference images to attach to every prompt
 
@@ -400,9 +380,9 @@ Leave clear empty space between the two groups. Keep both groups inside the midd
 The two yellow cubes are the only yellow objects. No text, letters, numbers, logos, icons, people or watermarks.
 ```
 
-### Image B: what we had to write ourselves
+### Image B: what you write yourself
 
-- **Where:** "What we had to write ourselves", after the numbered list
+- **Where:** "What you'll write yourself without SvelteKit", after the numbered list
 - **File:** `svelte-vite-custom-page-plugin.jpg`, 1536×1024
 - **Alt:** "A small hand-built machine turning blank sheets into finished web pages"
 
@@ -438,11 +418,6 @@ The yellow block in the right window is the only yellow object.
 No text, letters, numbers, icons, logos, people or watermarks. The blocks must be plain shapes, not fake writing.
 ```
 
-### Image D: existing screenshot
-
-- **Where:** "Hiragame, the app we built without SvelteKit"
-- **File:** `/img/portfolio/hiragame/hiragame-2.jpg` (already on the site)
-
 ### Check every generated image
 
 - No letters, fake text, logos or generator mark in the corners
@@ -462,7 +437,6 @@ All of these are already in the draft.
 
 | To | Where in the post |
 |---|---|
-| `/portfolio/hiragame/` | Intro |
 | `/blog/use-react-in-a-wordpress-theme/` | What about SEO? |
 | `/blog/embed-react-components-in-wordpress-websites/` | Can you use Svelte in WordPress? |
 | `/services/javascript-development/` | Ending |
@@ -474,7 +448,6 @@ All of these are already in the draft.
 
 | From | Change |
 |---|---|
-| `/portfolio/hiragame/`, "How we did it" (`app/data/portfolio/caseStudies.ts`, HTML) | Change the first sentence to: `The app is built with Svelte 5 and TypeScript on Vite, and <a href='/blog/svelte-vs-sveltekit/'>without SvelteKit</a>.` |
 | `/blog/embed-react-components-in-wordpress-websites/` | After the sentence that points to the previous article, before the Theme Redone box: "Prefer Svelte? Read about [using Svelte with and without SvelteKit](/blog/svelte-vs-sveltekit/)." |
 | `/blog/use-react-in-a-wordpress-theme/` | The same sentence, after the last paragraph, before the Theme Redone box |
 | About, Portfolio, Services and every case study | Add the post by hand to "Latest Blog Posts" in `app/components/Sections/LatestBlogPosts.tsx`, first in the list. Take out the oldest card (Embed React). |
@@ -482,6 +455,8 @@ All of these are already in the draft.
 | `/services/javascript-development/` | Its paragraphs are plain text and can't hold links today. Not worth a code change for one link. |
 
 The blog list and the sitemap pick up the post automatically. The homepage has no list of posts, only a link to the blog.
+
+The Hiragame case study doesn't link to this post, because the post isn't about Hiragame.
 
 ### Links to sources inside the post
 
@@ -513,21 +488,17 @@ Checked on 2026-12-17.
 | `csr = false` sends no JavaScript, and goes in `+page.ts` like `ssr = false` | Same page, and our test |
 | You can set up server rendering without SvelteKit (`render`, `hydrate`) | [svelte/server](https://svelte.dev/docs/svelte/svelte-server) |
 | Single-page mode hurts speed and SEO | [Single-page apps](https://svelte.dev/docs/kit/single-page-apps) |
-| Static 404 page needs the `fallback` setting. When to use `trailingSlash` | [Static adapter](https://svelte.dev/docs/kit/adapter-static) |
+| When to use `trailingSlash` | [Static adapter](https://svelte.dev/docs/kit/adapter-static) |
 | Sitemap is manual work in SvelteKit | [SEO](https://svelte.dev/docs/kit/seo) |
 | `npx sv create` can set up packaging for a component library | [Packaging](https://svelte.dev/docs/kit/packaging) |
 | Separate backend: ignore the server files | [Project types](https://svelte.dev/docs/kit/project-types) |
+| Load functions get data before the page is rendered | [Loading data](https://svelte.dev/docs/kit/load) |
+| Links start loading on hover in the default template | [Link options](https://svelte.dev/docs/kit/link-options) |
 | Laravel and Rails: Vite backend integration and `mount` | [Getting started](https://svelte.dev/docs/svelte/getting-started) |
 | `onMount` doesn't run on the server | [Lifecycle hooks](https://svelte.dev/docs/svelte/lifecycle-hooks) |
 | Newer Node versions word the `localStorage` error differently | [Node 26 docs](https://nodejs.org/docs/latest/api/globals.html). Not run on Node 26. |
 | Top-level `input` since Vite 8.2, skipped without a warning before that | [Build guide](https://vite.dev/guide/build#multi-page-app), and test builds on six versions from 7.0.0 to 8.1.7 |
 | Google: pre-rendering "is still a great idea" | [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) |
-| First commit 9 November, content pages 15 November 2026 | Hiragame git history |
-| Plugin: 85 lines at first, 231 before French, 401 after it, 424 today | Git history of `scripts/content-pages.ts` in the Hiragame repo |
-| 95 lines for the back button | `src/historyLayers.ts` in the Hiragame repo |
-| 67 URLs, 18 posts in each language | https://hiragame.com/sitemap.xml |
-| Plan to move to Astro after a handful of posts | Hiragame `CONTENT_PAGES_SPEC.md`, section 5 |
-| 154 kB on the practice page, before any click | Hiragame build of 13 December, measured like the test below |
 
 ### How the test was done
 
@@ -554,7 +525,7 @@ Checked on 2026-12-17.
 1. Nikola confirms section 4.
 2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`.
 3. Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2. The tables are already in the form the blog needs, because it doesn't support Markdown tables.
-4. Replace the two `IMAGE` comments with the real images.
+4. Replace the two `IMAGE` comments with the real images, and add image A in the settings.
 5. **Fix the code blocks on the blog.** The light style for inline code is also applied inside dark code blocks, so every line gets a light strip behind it. This affects older posts with code too. Add to the class list in `app/(pages)/blog/[slug]/page.tsx`: `[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit`
 6. Add the source links, and the links from our other pages (section 6).
 7. Set the dates, the reading time and the word count.
@@ -570,16 +541,15 @@ Three separate reviews on 2026-12-17: facts and code, writing and voice, SEO and
 | The "JavaScript turned off" column mixed up two things | Fixed. `csr = false` is now explained under the table. |
 | `ssr = false` didn't say which file it goes in, and it doesn't work inside the component | File name added |
 | The `localStorage` error text depends on the Node version | Added |
-| The draft gave SvelteKit too much credit for the work it would have saved | Now says which jobs SvelteKit covers, and that the French version grew the plugin the most |
 | 156 bytes was measured on an almost empty page | The post says so |
 | Setup steps were missing (`npm install`, which files to replace, styles) | Added |
-| "Practice happens on one page" was true only at the start | Corrected |
-| The ending didn't follow from the rest of the post | New ending, to be confirmed in section 4 |
 | Sentences were too short compared to the 2022 posts | Rewritten. The average sentence went from 13 to 16 words (older posts: 18), and the reasons are joined to the claims. |
 | The advice to use SvelteKit was repeated six times | Cut down |
 | The difference came after 200 words | Now in the second paragraph |
 | Nothing for readers who already have a backend | Added to the questions |
 | Markdown tables don't work on the blog | Replaced with tested HTML tables |
 | The plan said the homepage lists the latest posts | Corrected |
+
+**Second round, 17 December:** at Nikola's request, everything about Hiragame was taken out of the post. The intro, the ending and the section on what you write yourself were rewritten, the example app moved from `/practice/` to `/app/`, and the Hiragame screenshot and links were dropped.
 
 **Not verified:** the post on a real Node 26 setup, and how each social network crops the link preview.
