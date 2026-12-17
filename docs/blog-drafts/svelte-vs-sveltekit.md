@@ -79,12 +79,12 @@ datePublished: "set at publishing"
 dateModified: "set at publishing"
 displayDate: "set at publishing"
 image:
-  url: "https://webredone.com/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg"
-  local: "/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg"
+  url: "https://webredone.com/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-component-vs-app.jpg"
+  local: "/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-component-vs-app.jpg"
   width: 1920
   height: 900
   type: "image/jpeg"
-  caption: "A single Svelte component next to the same component inside a SvelteKit app"
+  caption: "A glowing yellow cube alone on a round glass platform, like a Svelte component, next to the same cube in the middle of a glass building with several rooms, like a SvelteKit app"
 ```
 
 ## 3. The draft
@@ -385,9 +385,9 @@ They are already in the repo, contain no text, and show the current WebRedone lo
 ### Image A: hero
 
 - **Where:** top of the post, blog list, "Latest Blog Posts" cards, link previews
-- **File:** `svelte-vs-sveltekit-webredone.jpg`, cropped to 1920×900
-- **Alt:** "A glowing yellow cube alone on a platform, next to the same cube inside a larger glass structure with several rooms"
-- **Caption** (settings, section 2): "A single Svelte component next to the same component inside a SvelteKit app"
+- **File:** `svelte-vs-sveltekit-component-vs-app.jpg`, cropped to 1920×900
+- **Alt:** "A glowing yellow cube alone on a round glass platform, like a Svelte component, next to the same cube in the middle of a glass building with several rooms, like a SvelteKit app". The blog uses the `caption` setting as the hero's alt text and as the schema image caption, so the alt lives there.
+- **Done 17 December 2026:** Gemini made it from the prompt below without reference images, at 16:9 (2000×1125). Cropped to 1920×900 (94 px off the top and bottom), JPEG quality 82, 85 KB. No generator mark in the corners.
 - **Reference images:** none. Nikola, 17 December 2026: first see what Gemini makes on its own.
 - **Ratio:** 16:9 at 2K, the widest the Gemini ratio menu offers (1:1, 9:16, 3:4, 4:3, 16:9; checked on 17 December 2026). The hero shows the whole image at 1920×900 (2.13:1), so about 8% comes off the top and the bottom. The "Latest Blog Posts" cards and the blog list show it at 1.876:1, which also trims the sides, so the subject stays in the middle 80% both ways.
 
@@ -556,7 +556,7 @@ Checked on 2026-12-17.
 ## 8. Before publishing
 
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
-2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. **Open.**
+2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Image A (hero) done; **B and C open.**
 3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
 4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
 5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.

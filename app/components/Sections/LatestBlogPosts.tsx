@@ -6,7 +6,7 @@ const posts = [
     title:
       'Svelte vs SvelteKit: do you need SvelteKit? We measured the difference',
     href: '/blog/svelte-vs-sveltekit/',
-    image: '/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg',
+    image: '/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-component-vs-app.jpg',
     date: 'Dec 17, 2026',
     updated: '',
   },
