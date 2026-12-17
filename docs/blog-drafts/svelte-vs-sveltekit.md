@@ -222,7 +222,7 @@ Svelte with Vite works great while the project is small. Once it grows, you star
 
 A sitemap is something you'd write yourself in both cases, because SvelteKit doesn't create one either.
 
-{/* IMAGE B goes here */}
+![A hand-built glass machine with gears turning blank sheets on a conveyor belt into finished web page layouts, like the parts you build yourself when you use Svelte without SvelteKit](/img/blog/svelte-vs-sveltekit/svelte-without-sveltekit-build-it-yourself-webredone.webp)
 
 None of this is hard on its own, but it adds up, and that's the work SvelteKit takes off your hands.
 
@@ -410,10 +410,11 @@ The two yellow cubes are the only yellow objects. No text, letters, numbers, log
 ### Image B: what you write yourself
 
 - **Where:** "What you'll write yourself without SvelteKit", after the numbered list
-- **File:** `what-you-write-without-sveltekit.jpg`, 1600×900
+- **File:** `svelte-without-sveltekit-build-it-yourself-webredone.webp`, 1600×900. Content images on the blog are WebP and end in `-webredone`, so this one does too (Nikola: put the brand in the image name).
 - **Reference images:** none, like Image A (Nikola, 17 December 2026).
 - **Ratio:** 16:9 at 2K, the same as Image A. Gemini's menu has no 3:2, and the post shows content images whole, so nothing is cropped.
-- **Alt:** "A small hand-built machine turning blank sheets into finished web pages"
+- **Alt:** "A hand-built glass machine with gears turning blank sheets on a conveyor belt into finished web page layouts, like the parts you build yourself when you use Svelte without SvelteKit"
+- **Done 17 December 2026:** Gemini made it from the prompt below without reference images, at 16:9 (2000×1125). Resized to 1600×900, WebP quality 82. No generator mark in the corners.
 
 ```text
 Create a wide 16:9 image.
@@ -562,7 +563,7 @@ Checked on 2026-12-17.
 ## 8. Before publishing
 
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
-2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Image A (hero) done; **B and C open.**
+2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Images A (hero) and B done; **C open.**
 3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
 4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
 5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.
