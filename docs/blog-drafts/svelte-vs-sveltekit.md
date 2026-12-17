@@ -372,7 +372,7 @@ These lines are opinions, or say how we work. Nikola approved all of them on 17 
 
 Three images, all from Gemini. Numbers stay in an HTML table, because image generators get numbers wrong.
 
-### Reference images to attach to every prompt
+### Reference images to attach to prompts B and C
 
 They are already in the repo, contain no text, and show the current WebRedone look:
 
@@ -388,17 +388,21 @@ They are already in the repo, contain no text, and show the current WebRedone lo
 - **File:** `svelte-vs-sveltekit-webredone.jpg`, cropped to 1920×900
 - **Alt:** "A glowing yellow cube alone on a platform, next to the same cube inside a larger glass structure with several rooms"
 - **Caption** (settings, section 2): "A single Svelte component next to the same component inside a SvelteKit app"
+- **Reference images:** none. Nikola, 17 December 2026: first see what Gemini makes on its own.
+- **Ratio:** 21:9 at 2K. The hero shows the whole image at 1920×900 (2.13:1), so 21:9 (2.33:1) loses only a little from each side. The "Latest Blog Posts" cards and the blog list show it at 1.876:1, which trims more from the sides, so the subject stays in the middle 75% of the width.
 
 ```text
-Attached are three reference images. Use them for style only: dark navy background, isometric 3D, blue glass and metal, soft glow, fine grid on the floor, yellow used only as the accent color. Do not copy their objects.
+Create a wide 21:9 image.
 
-Draw one wide 16:9 scene with two groups, same camera angle, same light.
+Style: clean isometric 3D render, like an illustration on a modern web agency's website. Dark navy background (#0c1824) with a very fine, faint grid on the floor that fades into the dark. Objects made of translucent blue glass and blue metal (#1d81cc), lit by a soft blue glow, with gentle reflections on the floor. Calm and minimal, with plenty of dark empty space. Yellow (#ecf03a) appears only where described below.
+
+Scene: two groups on the same floor, same camera angle, same light.
 
 Left group: one small glowing yellow cube standing alone on a simple round blue glass platform. Nothing else around it.
 
-Right group: the same yellow cube, identical in size and shape, sitting in the middle of a larger open structure made of blue glass. Around it are several empty rooms, joined by short glowing blue corridors, like a small building with the roof removed.
+Right group: the same yellow cube, identical in size and shape, in the middle of a larger open structure made of blue glass: several empty rooms joined by short glowing blue corridors, like a small building with the roof removed.
 
-Leave clear empty space between the two groups. Keep both groups inside the middle 80% of the height and the middle 80% of the width, because all four edges will be cropped.
+Leave clear empty space between the two groups. Keep both groups inside the middle 75% of the width and away from the top and bottom edges, because the sides will be cropped.
 
 The two yellow cubes are the only yellow objects. No text, letters, numbers, logos, icons, people or watermarks.
 ```
@@ -445,7 +449,7 @@ No text, letters, numbers, icons, logos, people or watermarks. The blocks must b
 
 - No letters, fake text, logos or generator mark in the corners
 - Yellow is only where the prompt puts it
-- Image A: the two cubes look the same, and nothing important is in the outer 10%
+- Image A: the two cubes look the same, and nothing important is in the outer 12% on the left and right
 - Image A: at least 1920 px wide before cropping
 - Still clear at 400 px wide
 - JPEG under about 200 kB
