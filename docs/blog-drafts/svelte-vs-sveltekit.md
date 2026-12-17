@@ -407,33 +407,34 @@ Leave clear empty space between the two groups. Keep both groups inside the midd
 The two yellow cubes are the only yellow objects. No text, letters, numbers, logos, icons, people or watermarks.
 ```
 
-### Image A2: new hero with the Svelte and SvelteKit logos (replaces Image A)
+### Image A2: new hero with the Svelte logo (replaces Image A)
 
-Nikola, 17 December 2026: use a new hero with the Svelte and SvelteKit logos instead.
+Nikola, 17 December 2026: use a new hero with a logo instead; then: only one logo, the Svelte logo, in a hero that shows the meaning.
 
-- **Logo files to attach** (transparent PNG, made from the official SVGs):
-  1. Svelte logo: `svelte-logo.svg` from the official [sveltejs/branding](https://github.com/sveltejs/branding) repo
-  2. SvelteKit logo (the Svelte "S" plus "KIT"): `sveltekit-logo.svg`, used on the svelte.dev home page, from [sveltejs/svelte.dev](https://github.com/sveltejs/svelte.dev/blob/main/apps/svelte.dev/src/routes/_home/sveltekit-logo.svg)
+- **Logo file to attach** (transparent PNG, made from the official SVG): `svelte-logo.svg` from the official [sveltejs/branding](https://github.com/sveltejs/branding) repo. The SvelteKit logo (the same "S" plus "KIT", on the svelte.dev home page) is not used.
 - **Usage conditions** ([sveltejs/branding README](https://github.com/sveltejs/branding), read 17 December 2026): the logo must not imply that the Svelte project or its contributors sponsor or endorse another project, service, product or organization, and any claim of compatibility must be accurate and in good faith. The repo has no license file. Our reading, not confirmed with the Svelte team: a comparison post that names the two tools does not imply endorsement.
 - **Ratio:** 16:9, cropped to 1920×900 like Image A. Everything stays in the middle 80%.
-- **If the logos come out wrong:** paste the real logos over the generated ones, so the shapes are exact.
+- **Meaning:** Svelte on its own is the logo with an unbuilt plan beside it; SvelteKit is the whole app built around the same Svelte.
+- **If the logo comes out wrong:** paste the real logo over the generated one, so the shape is exact.
 
 ```text
-Attached are two official logos: the first is the Svelte logo, the second is the SvelteKit logo. Copy both exactly: same shapes, same proportions, same colours. Do not redraw them, change them or add anything to them.
+Attached is the official Svelte logo. Copy it exactly: same shape, same proportions, same orange and white. Do not redraw it, change it or add anything to it. It is the only logo in the image, and it appears only once.
 
 Create a wide 16:9 image.
 
-Style: clean isometric 3D render, like an illustration on a modern web agency's website. Dark navy background (#0c1824) with a very fine, faint grid on the floor that fades into the dark. Objects made of translucent blue glass and blue metal (#1d81cc), lit by a soft blue glow, with gentle reflections on the floor. Calm and minimal, with plenty of dark empty space. The only warm colour is the orange of the logos.
+Style: clean isometric 3D render, like an illustration on a modern web agency's website. Dark navy background (#0c1824) with a very fine, faint grid on the floor that fades into the dark. Objects made of translucent blue glass and blue metal (#1d81cc), lit by a soft blue glow, with gentle reflections on the floor. Calm and minimal, with plenty of dark empty space. The only warm colour is the orange of the logo.
 
-Scene: two groups on the same floor, same camera angle, same light.
+Meaning: the picture shows Svelte on its own next to SvelteKit, which builds a whole web app around Svelte.
 
-Left group: the Svelte logo as an upright 3D emblem made of thick glossy glass in the logo's own orange, standing on a small round blue glass platform. Nothing else around it.
+Center: the Svelte logo as an upright 3D emblem made of thick glossy glass in its own orange, standing on a round blue glass platform, turned toward the camera so the logo reads clearly.
 
-Right group: the SvelteKit logo as the same kind of upright 3D emblem, the orange "S" with the grey letters "KIT" beside it, standing on a larger square blue glass platform. Behind it stands a small open structure made of blue glass: several empty rooms joined by short glowing blue corridors, like a small building with the roof removed.
+Left of the logo: the floor is almost empty. Only faint, thin glowing outlines of a few rooms are drawn on the floor, like a plan that has not been built yet.
 
-Both emblems are turned toward the camera so the logos read clearly, and the two "S" shapes are the same size. Leave clear empty space between the two groups. Keep both groups inside the middle 80% of the height and the middle 80% of the width, because the top, bottom and sides will be cropped.
+Right of the logo: the same plan is fully built in blue glass: several open rooms with low glass walls and no roof, joined by short glowing blue corridors that lead to the logo's platform. In two of the rooms stands a small upright glass browser window, filled with plain glass blocks.
 
-The only letters in the image are "KIT" in the SvelteKit logo. No other text, letters, numbers, icons, people or watermarks.
+Keep everything inside the middle 80% of the height and the middle 80% of the width, because the top, bottom and sides will be cropped.
+
+The logo is the only orange object. No text, letters, numbers, icons, people or watermarks. The browser windows hold plain blocks, not fake writing.
 ```
 
 ### Image B: what you write yourself
