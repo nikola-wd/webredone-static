@@ -79,12 +79,12 @@ datePublished: "set at publishing"
 dateModified: "set at publishing"
 displayDate: "set at publishing"
 image:
-  url: "https://webredone.com/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-component-vs-app.jpg"
-  local: "/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-component-vs-app.jpg"
+  url: "https://webredone.com/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg"
+  local: "/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg"
   width: 1920
   height: 900
   type: "image/jpeg"
-  caption: "A glowing yellow cube alone on a round glass platform, like a Svelte component, next to the same cube in the middle of a glass building with several rooms, like a SvelteKit app"
+  caption: "The orange Svelte logo on a glass platform, with an unbuilt floor plan on its left and the same plan built as glass rooms with web pages on its right, like SvelteKit building a whole app around Svelte"
 ```
 
 ## 3. The draft
@@ -382,7 +382,7 @@ They are already in the repo, contain no text, and show the current WebRedone lo
 
 **Export every image at 2K.** The default 16:9 size is about 1376 px wide, which is too small for the hero.
 
-### Image A: hero
+### Image A: hero (replaced by Image A2 on 18 December 2026; file deleted)
 
 - **Where:** top of the post, blog list, "Latest Blog Posts" cards, link previews
 - **File:** `svelte-vs-sveltekit-component-vs-app.jpg`, cropped to 1920×900
@@ -414,6 +414,9 @@ Nikola, 17 December 2026: use a new hero with a logo instead; then: only one log
 - **Logo file to attach** (transparent PNG, made from the official SVG): `svelte-logo.svg` from the official [sveltejs/branding](https://github.com/sveltejs/branding) repo. The SvelteKit logo (the same "S" plus "KIT", on the svelte.dev home page) is not used.
 - **Usage conditions** ([sveltejs/branding README](https://github.com/sveltejs/branding), read 17 December 2026): the logo must not imply that the Svelte project or its contributors sponsor or endorse another project, service, product or organization, and any claim of compatibility must be accurate and in good faith. The repo has no license file. Our reading, not confirmed with the Svelte team: a comparison post that names the two tools does not imply endorsement.
 - **Ratio:** 16:9, cropped to 1920×900 like Image A. Everything stays in the middle 80%.
+- **File:** `svelte-vs-sveltekit-webredone.jpg`, 1920×900 (Gemini 2000×1125, 94 px cropped off the top and bottom), JPEG quality 82.
+- **Alt** (the `caption` setting): "The orange Svelte logo on a glass platform, with an unbuilt floor plan on its left and the same plan built as glass rooms with web pages on its right, like SvelteKit building a whole app around Svelte"
+- **Done 18 December 2026:** the logo shape matches the official logo, no generator mark in the corners. The "Latest Blog Posts" cards crop the far left of the plan and the far right of the rooms; the logo stays in the middle.
 - **Meaning:** Svelte on its own is the logo with an unbuilt plan beside it; SvelteKit is the whole app built around the same Svelte.
 - **If the logo comes out wrong:** paste the real logo over the generated one, so the shape is exact.
 
@@ -594,7 +597,7 @@ Checked on 2026-12-17.
 ## 8. Before publishing
 
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
-2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Images A (hero), B and C done. **The hero is being replaced by Image A2 (logos).**
+2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Done: hero (Image A2, Svelte logo), B and C.
 3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
 4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
 5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.
