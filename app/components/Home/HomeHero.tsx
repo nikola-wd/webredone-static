@@ -71,7 +71,7 @@ export const HomeHero: React.FC = () => {
               </span>
             </Link>
             <Link
-              href="/portfolio"
+              href="/portfolio/"
               className="inline-flex items-center gap-2 px-2 py-2 text-[15px] font-medium text-white/80 transition-colors duration-200 hover:text-white"
             >
               <span className="h-px w-7 bg-accent" />

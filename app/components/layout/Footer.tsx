@@ -75,10 +75,10 @@ export const Footer: React.FC = () => {
             <h5 className="mb-[26px] text-white font-semibold">Site Links</h5>
             <ul className="m-0 flex list-none flex-col space-y-[14px] p-0 max-[810px]:space-y-[8px]">
               {[
-                { href: '/about-us', label: 'About' },
-                { href: '/services', label: 'Services' },
-                { href: '/portfolio', label: 'Portfolio' },
-                { href: '/contact-us', label: 'Contact' },
+                { href: '/about-us/', label: 'About' },
+                { href: '/services/', label: 'Services' },
+                { href: '/portfolio/', label: 'Portfolio' },
+                { href: '/contact-us/', label: 'Contact' },
               ].map(link => (
                 <li key={link.href}>
                   <a
@@ -216,7 +216,7 @@ export const Footer: React.FC = () => {
               <ul className="m-0 flex list-none items-center gap-3 p-0">
                 <li>
                   <Link
-                    href="/privacy-policy"
+                    href="/privacy-policy/"
                     className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
                   >
                     Privacy Policy
@@ -225,7 +225,7 @@ export const Footer: React.FC = () => {
                 <li aria-hidden className="h-3 w-px bg-white/20" />
                 <li>
                   <Link
-                    href="/terms-of-use"
+                    href="/terms-of-use/"
                     className="text-[13px] tracking-[0.03em] text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-accent"
                   >
                     Terms of Service

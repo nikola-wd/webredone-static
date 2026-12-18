@@ -8,14 +8,17 @@ import { classNames } from '@/app/utils/classNames';
 
 const menuItems = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/about-us', label: 'About Us' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/services/', label: 'Services' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/about-us/', label: 'About Us' },
+  { href: '/blog/', label: 'Blog' },
 ];
 
-const isCurrent = (pathname: string, href: string) =>
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
+const isCurrent = (pathname: string, href: string) => {
+  if (href === '/') return pathname === '/';
+  const base = href.replace(/\/+$/, '');
+  return pathname === base || pathname.startsWith(`${base}/`);
+};
 
 export const MainMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -95,7 +98,7 @@ export const MainMenu = () => {
             );
           })}
           <Link
-            href="/contact-us"
+            href="/contact-us/"
             className="group ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(22,40,56,0.7)] transition-all duration-200 ease-spring hover:bg-secondary hover:shadow-glow lg:ml-3 lg:px-6"
           >
             Contact Us
@@ -177,7 +180,7 @@ export const MainMenu = () => {
         </ul>
         <div className="px-6 pb-10">
           <Link
-            href="/contact-us"
+            href="/contact-us/"
             onClick={close}
             className="flex items-center justify-center gap-2 rounded-full bg-main-gradient px-6 py-4 text-[16px] font-semibold text-white shadow-glow"
           >

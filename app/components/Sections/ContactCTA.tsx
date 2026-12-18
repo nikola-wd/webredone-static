@@ -29,7 +29,7 @@ export const ContactCTA = () => {
         </h2>
 
         <Link
-          href="/contact-us"
+          href="/contact-us/"
           className="group relative z-[1] mt-10 inline-flex items-center gap-3 rounded-2xl bg-white px-10 py-[18px] text-[18px] font-bold text-brand shadow-[0_20px_45px_-18px_rgba(0,0,0,0.55)] transition-all duration-200 ease-spring hover:-translate-y-0.5 hover:shadow-accent-glow"
         >
           Let&apos;s talk

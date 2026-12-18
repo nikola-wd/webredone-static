@@ -32,6 +32,8 @@ Runs at http://localhost:3000 (Next.js 15 + Turbopack).
 
 Links that leave webredone.com always open in a new tab (`target="_blank" rel="noopener noreferrer"`); links within the site never do. Markdown links in MDX get this from `app/components/MdxLink.tsx`; hand-written `<a>` tags must add it themselves. See `docs/adr/0004-external-links-open-in-new-tab.md`.
 
+Internal links end with a slash (`/about-us/`, not `/about-us`). `trailingSlash: true` in `next.config` makes every URL without one a 308 redirect.
+
 ## Architecture Decision Records
 
 Decisions that remove/replace a feature or service, change a cross-cutting convention, or leave follow-up work outside the repo get an ADR in `docs/adr/` — copy `docs/adr/TEMPLATE.md` to the next `NNNN-title.md`, add it to the index in `docs/adr/README.md`, and commit it with the change. Read existing ADRs before reversing a past decision.

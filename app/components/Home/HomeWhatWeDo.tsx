@@ -98,7 +98,7 @@ export const HomeWhatWeDo = () => {
 
         <div className="mt-12 flex justify-center pb-[10px]">
           <Link
-            href="/services"
+            href="/services/"
             className="group inline-flex items-center gap-3 rounded-full border-2 border-secondary px-9 py-3.5 text-[15px] font-bold uppercase tracking-[0.12em] text-secondary transition-all duration-200 ease-spring hover:bg-secondary hover:text-white"
           >
             Services

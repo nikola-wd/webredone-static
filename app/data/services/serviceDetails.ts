@@ -69,17 +69,17 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'javascript-development',
     datePublished: '2021-04-02T10:51:03+00:00',
-    dateModified: '2021-06-23T15:14:38+00:00',
+    dateModified: '2026-12-18T00:58:43+00:00',
     title: 'Javascript Development - Web Redone',
     description:
-      'Custom JavaScript development — ES6, React, Vue, Node.js and Express. From UI enhancements and API integrations to full-blown SPA and full-stack apps.',
+      'Custom JavaScript development — React, Vue, Svelte, Node.js and Express. From UI enhancements and API integrations to full-blown SPA and full-stack apps.',
     heading: 'Javascript Development',
     statement: 'One language to rule them all.',
     subStatement:
       'Whether it is a simple scroll animation or a full-blown app, JS can do it all.',
     features: [
       'ES6, Webpack, Babel, Parcel, Gulp',
-      'React, Vue, Next, Nuxt, Firebase',
+      'React, Next, Vue, Nuxt, Svelte, SvelteKit, Firebase',
       'Node.js, Express.js, Strapi, Contentful',
       'REST-API, Google Maps, Three.js, Canvas',
     ],
@@ -88,7 +88,7 @@ export const serviceDetails: ServiceDetail[] = [
       'Years of experience and countless projects taught us to leverage Javascript’s potential to its maximum.',
       'We write our JS using the ES6 syntax (no jQuery here) and manage via industry-standard tools such as Webpack, gulp, parcel, Babel.',
       'When it comes to organization and optimization, we are all about fast, scalable, and modular code that just works.',
-      'Our SPA framework of choice is React and everything in its ecosystem. We love its flexibility and versatility. Vue is right after it.',
+      'Our SPA framework of choice is React and everything in its ecosystem. We love its flexibility and versatility. Vue is right after it. We also build with Svelte and SvelteKit.',
     ],
     heroImage: {
       src: '/img/webredone-services-custom-javascript-development.jpg',
