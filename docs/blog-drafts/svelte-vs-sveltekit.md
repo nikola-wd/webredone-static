@@ -84,7 +84,7 @@ image:
   width: 1920
   height: 900
   type: "image/jpeg"
-  caption: "The orange Svelte logo on a glass platform, with an unbuilt floor plan on its left and the same plan built as glass rooms with web pages on its right, like SvelteKit building a whole app around Svelte"
+  caption: "The orange Svelte logo on a round glass platform, with the outline of an unbuilt floor plan on its left and glass rooms holding two browser windows on its right, like SvelteKit building a whole app around Svelte"
 ```
 
 ## 3. The draft
@@ -415,7 +415,7 @@ Nikola, 17 December 2026: use a new hero with a logo instead; then: only one log
 - **Usage conditions** ([sveltejs/branding README](https://github.com/sveltejs/branding), read 17 December 2026): the logo must not imply that the Svelte project or its contributors sponsor or endorse another project, service, product or organization, and any claim of compatibility must be accurate and in good faith. The repo has no license file. Our reading, not confirmed with the Svelte team: a comparison post that names the two tools does not imply endorsement.
 - **Ratio:** 16:9, cropped to 1920×900 like Image A. Everything stays in the middle 80%.
 - **File:** `svelte-vs-sveltekit-webredone.jpg`, 1920×900 (Gemini 2000×1125, 94 px cropped off the top and bottom), JPEG quality 82.
-- **Alt** (the `caption` setting): "The orange Svelte logo on a glass platform, with an unbuilt floor plan on its left and the same plan built as glass rooms with web pages on its right, like SvelteKit building a whole app around Svelte"
+- **Alt** (the `caption` setting): "The orange Svelte logo on a round glass platform, with the outline of an unbuilt floor plan on its left and glass rooms holding two browser windows on its right, like SvelteKit building a whole app around Svelte"
 - **Done 18 December 2026:** the logo shape matches the official logo, no generator mark in the corners. The "Latest Blog Posts" cards crop the far left of the plan and the far right of the rooms; the logo stays in the middle.
 - **Meaning:** Svelte on its own is the logo with an unbuilt plan beside it; SvelteKit is the whole app built around the same Svelte.
 - **If the logo comes out wrong:** paste the real logo over the generated one, so the shape is exact.
@@ -446,7 +446,7 @@ The logo is the only orange object. No text, letters, numbers, icons, people or 
 - **File:** `svelte-without-sveltekit-build-it-yourself-webredone.webp`, 1600×900. Content images on the blog are WebP and end in `-webredone`, so this one does too (Nikola: put the brand in the image name).
 - **Reference images:** none, like Image A (Nikola, 17 December 2026).
 - **Ratio:** 16:9 at 2K, the same as Image A. Gemini's menu has no 3:2, and the post shows content images whole, so nothing is cropped.
-- **Alt:** "A hand-built glass machine with gears turning blank sheets on a conveyor belt into finished web page layouts, like the parts you build yourself when you use Svelte without SvelteKit"
+- **Alt:** "A glass machine with gears, one glowing yellow, turning blank sheets on a conveyor belt into finished web page layouts, like the parts you build yourself when you use Svelte without SvelteKit"
 - **Done 17 December 2026:** Gemini made it from the prompt below without reference images, at 16:9 (2000×1125). Resized to 1600×900, WebP quality 82. No generator mark in the corners.
 
 ```text
@@ -495,7 +495,7 @@ No text, letters, numbers, icons, logos, people or watermarks. The blocks must b
 - Still clear at 400 px wide
 - JPEG under about 200 kB
 
-Do not put the Svelte logo in a generated image. If you want the logo, add the official file by hand and follow the [Svelte branding rules](https://github.com/sveltejs/branding).
+Images B and C have no logos. The hero has the official Svelte logo: it was attached to the prompt and the result checked against the official shape (see Image A2 and the branding conditions there).
 
 ## 6. Links
 
@@ -524,7 +524,7 @@ All of these are already in the draft.
 
 The blog list and the sitemap pick up the post automatically. The homepage has no list of posts, only a link to the blog.
 
-The Hiragame case study doesn't link to this post, because the post isn't about Hiragame.
+There is no link to this post in the text of the Hiragame case study, because the post isn't about Hiragame. The "Latest Blog Posts" cards at the bottom of every case study, Hiragame's included, show it like any other new post (found in the 18 December audit; kept, because the cards are a site-wide list and not a link written about Hiragame).
 
 ### Links to sources inside the post
 
@@ -599,10 +599,10 @@ Checked on 2026-12-17.
 1. ~~Nikola confirms section 4.~~ Done on 17 December 2026.
 2. Create the images and save them in `public/img/blog/svelte-vs-sveltekit/`. Done: hero (Image A2, Svelte logo), B and C.
 3. ~~Copy the draft to `app/data/blog/svelte-vs-sveltekit/index.mdx` with the settings from section 2.~~ Done. From now on, edit the post there, not in this file.
-4. Replace the two `IMAGE` comments in the post with the real images. **Open.**
+4. ~~Replace the two `IMAGE` comments in the post with the real images.~~ Done.
 5. ~~Fix the code blocks on the blog.~~ Done in `app/(pages)/blog/[slug]/page.tsx`. Older posts with code are fixed too.
 6. ~~Add the source links, and the links from our other pages.~~ Done: six source links in the post, a link from both React posts, and the post is first in "Latest Blog Posts" (Embed React card removed).
-7. ~~Set the dates, the reading time and the word count.~~ Set to 17 December 2026, 13 minutes, 2,647 words. **Change the dates to the real day if the post goes live later.**
+7. ~~Set the dates, the reading time and the word count.~~ Set on 18 December 2026 (00:35 UTC), 13 minutes, 2,677 words, in the post and on its "Latest Blog Posts" card. **If the post goes live on a later day, change all of them again.**
 8. Build, then check the page on phone and desktop, the link preview and the schema. Build and pages checked without images. **Check again once the images are in.**
 9. If more than a month has passed, repeat the test with current versions.
 
@@ -631,3 +631,9 @@ Three separate reviews on 2026-12-17: facts and code, writing and voice, SEO and
 **Fourth round, 17 December:** Nikola approved section 4. Two more reviews: one followed every step as a reader would and re-measured all numbers (all reproduced), one read the post as a beginner and as an experienced Svelte developer. Fixed: the move to SvelteKit now says to delete the Vite template's `svelte.config.js` (SvelteKit 3 stops on it) and to turn on prerendering for a static host; the setup warns about the "install and start now" question in `create-vite`; `+page.ts` and the other new terms are explained where they first appear; the short answer now names widgets; the SEO section no longer says plain Vite sends an empty page; a few long sentences were split; the SvelteKit 3 note moved to the end of its section. Kept on purpose: "mostly" in "about 21 kB, mostly for things this small page doesn't need", because about two thirds of it is the router file.
 
 **Not verified:** the post on a real Node 26 setup, and how each social network crops the link preview.
+
+**Fifth round, 18 December:** three reviews before going live, one each for facts and code, quality, and keywords and links.
+- **Facts:** all package versions are unchanged since 17 December. The setup steps, the size table (to the byte), the move to SvelteKit and all six source links checked out again. Two small fixes: create-vite asks "Add Vite DevTools?" before the install question (confirmed in the create-vite 9.4.1 source), so the post now says to answer No to both; and the older Vite option is now named as `build.rolldownOptions.input`, with `build.rollupOptions.input` before Vite 8.
+- **Quality:** nothing must-fix. Applied: one name for the setup ("Svelte with Vite") everywhere, the `app.css` sentence no longer contradicts the replace step, a clearer server-rendering sentence, "pages built with Svelte that should rank on Google", the list after image B summed up before the sitemap line, the move-to-SvelteKit steps as a list, "but then" for the shared layout, the `/app/` page as the example for `ssr = false`, and more exact alt texts for the hero and image B. Not applied: a shorter FAQ answer, rewording the "None of this is hard" line, and keeping inline code on one line on phones.
+- **Keywords and links:** title, H1, meta description, URL, headings, images, head tags, schema and sitemap are in order. Applied: "the difference between Svelte and SvelteKit" in the intro, and a longer anchor for the React post link. Kept: the post's card on the Hiragame case study (see section 6). For Nikola: the JavaScript service page the post links to doesn't mention Svelte, and the site-wide Organization schema logo (`/wp-content/uploads/2019/02/logo.png`) returns 404.
+- **Dates** set to 18 December, word count 2,677.
