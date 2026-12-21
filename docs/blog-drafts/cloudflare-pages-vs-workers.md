@@ -289,6 +289,8 @@ All of these are in the post.
 
 ### From our pages to this post
 
+**Done on 21 December 2026 (Nikola's choice): the Svelte post, the hosting guide, the CMS post and the "Latest Blog Posts" card.** The CMS post was found later and is not in the table: after "They make development and “going live” much faster." it now says "Hosting a static site can also be free, and we compare two ways to do it in [Cloudflare Pages vs Workers](/blog/cloudflare-pages-vs-workers/)." The card dropped the hosting guide, not the oldest post by date. Not done, by his choice: the load-time post, the types-of-websites post, the AI post and the Hiragame case study.
+
 | From | Change |
 |---|---|
 | `/blog/svelte-vs-sveltekit/` | After "There are official ones for Vercel, Cloudflare, Netlify, Node and Bun servers, and one that creates plain static files." add: "If you host on Cloudflare, we explain which of its two products to use in [Cloudflare Pages vs Workers](/blog/cloudflare-pages-vs-workers/)." |
@@ -397,7 +399,7 @@ Checked on 21 December 2026. "Raw page" means Claude read the page's own text, n
 1. Nikola reads the post (dev server, `/blog/cloudflare-pages-vs-workers/`) and decides the open points in section 4.
 2. ~~Create the images (section 5).~~ Done on 21 December 2026: hero and Images B and C are in `public/img/blog/cloudflare-pages-vs-workers/`, and the navy placeholder hero is replaced.
 3. ~~Copy the draft to `app/data/blog/cloudflare-pages-vs-workers/index.mdx` with the settings from section 2.~~ Done on 21 December 2026. Both `IMAGE` comments are now real images. Earlier note: replace the two `IMAGE` comments with the real images.
-4. ~~Add the source links.~~ Done. Still to do: the links from our other pages (section 6) and the "Latest Blog Posts" card.
+4. ~~Add the source links.~~ Done. The links from our other pages and the "Latest Blog Posts" card are done too (section 6).
 5. Dates are set to 21 December 2026, 17 minutes, 3,547 words. **Change all of them if the post goes live on a later day or the text changes.**
 6. Check the prices and limits again on the day of publishing. Cloudflare's pricing page was last changed on 21 December 2026, the day of this research.
 7. Build, then check the page on phone and desktop, the tables on a narrow screen, the link preview and the schema. Do not build while the dev server runs.
@@ -479,3 +481,5 @@ Count after this round: 3,539 words, 17 minutes. Browser check: no console error
 Text changes in the post: one sentence added before Image B ("Cloudflare's network is in more than 330 cities."), the hero alt text rewritten to match the picture, and the two image comments replaced by the images. Image C sits after the ten-item list, not in the middle of the section, so it does not split the domain paragraph from the list.
 
 Count after this round: 3,547 words, 17 minutes. Browser check: no console errors, all five images answer 200 and load (the four content images at 1600 wide), every image has alt text, no image comment shows in the text, no sideways scroll, and the hero is not clipped on the blog list card.
+
+**21 December 2026, links and publishing.** Three older posts link to the post and it is first in the "Latest Blog Posts" card (section 6). The production build passed (109 pages) and the post was pushed to `main`.
