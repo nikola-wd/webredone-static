@@ -4,6 +4,15 @@ import Link from 'next/link';
 const posts = [
   {
     title:
+      'Cloudflare Pages vs Workers: which one to use, and is Pages deprecated?',
+    href: '/blog/cloudflare-pages-vs-workers/',
+    image:
+      '/img/blog/cloudflare-pages-vs-workers/cloudflare-pages-vs-workers-webredone.jpg',
+    date: 'Dec 21, 2026',
+    updated: '',
+  },
+  {
+    title:
       'Types of generative AI and the AI tools for each: from ChatGPT to Tripo, Meshy and Nuance Labs',
     href: '/blog/types-of-generative-ai/',
     image:
@@ -17,13 +26,6 @@ const posts = [
     href: '/blog/svelte-vs-sveltekit/',
     image: '/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg',
     date: 'Dec 18, 2026',
-    updated: '',
-  },
-  {
-    title: 'Web Hosting Explained: A Beginner’s Guide',
-    href: '/blog/web-hosting-explained-a-beginners-guide/',
-    image: '/img/beginners-guide-to-web-hosting-thumbnail.jpg',
-    date: 'Dec 17, 2022',
     updated: '',
   },
 ];

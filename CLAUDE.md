@@ -41,6 +41,7 @@ The blog is no longer only about websites. Nikola, 20 December 2026: "I am pivot
 - Write each post about its own topic. Do not bend a general topic into a website angle: no "what it means for your website" sections, "on a website" table columns or website-only examples unless the post is about websites.
 - Websites and our services can still appear where they fit, as one use among others, and internal links to service pages and older posts are still welcome there.
 - Lists of AI models and tools cover makers from everywhere, not only US ones (Nikola, same day: "do not be biased towards USA"). Do not label or sort makers by country: no "Chinese models" section or FAQ, no "Swiss" or "Germany's" before a name (Nikola, 21 December 2026: "it's not important whether they are USA or Chinese"). Places stay only where they say where a product is offered or which rules apply.
+- Topics and tools are not limited to what Nikola has used. A post can cover any tool, product or subject; do not make personal use or a hands-on test a condition for a topic or for a tool in a list (Nikola, 21 December 2026: "WE CAN WRITE WHATEVER WE WANT!! NOT ONLY WHAT I USED!!!"). After one AI post, the next posts do not have to be about AI (same day).
 
 ## Architecture Decision Records
 
