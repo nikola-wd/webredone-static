@@ -34,6 +34,14 @@ Links that leave webredone.com always open in a new tab (`target="_blank" rel="n
 
 Internal links end with a slash (`/about-us/`, not `/about-us`). `trailingSlash: true` in `next.config` makes every URL without one a 308 redirect.
 
+## Blog scope
+
+The blog is no longer only about websites. Nikola, 20 December 2026: "I am pivoting from writing about only websites related stuff on this website." The first general post is `types-of-generative-ai`.
+
+- Write each post about its own topic. Do not bend a general topic into a website angle: no "what it means for your website" sections, "on a website" table columns or website-only examples unless the post is about websites.
+- Websites and our services can still appear where they fit, as one use among others, and internal links to service pages and older posts are still welcome there.
+- Lists of AI models and tools cover makers from everywhere, not only US ones (Nikola, same day: "do not be biased towards USA"). Do not label or sort makers by country: no "Chinese models" section or FAQ, no "Swiss" or "Germany's" before a name (Nikola, 21 December 2026: "it's not important whether they are USA or Chinese"). Places stay only where they say where a product is offered or which rules apply.
+
 ## Architecture Decision Records
 
 Decisions that remove/replace a feature or service, change a cross-cutting convention, or leave follow-up work outside the repo get an ADR in `docs/adr/` — copy `docs/adr/TEMPLATE.md` to the next `NNNN-title.md`, add it to the index in `docs/adr/README.md`, and commit it with the change. Read existing ADRs before reversing a past decision.

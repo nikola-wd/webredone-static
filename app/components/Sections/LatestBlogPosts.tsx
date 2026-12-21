@@ -4,6 +4,15 @@ import Link from 'next/link';
 const posts = [
   {
     title:
+      'Types of generative AI and the AI tools for each: from ChatGPT to Tripo, Meshy and Nuance Labs',
+    href: '/blog/types-of-generative-ai/',
+    image:
+      '/img/blog/types-of-generative-ai/types-of-generative-ai-webredone.jpg',
+    date: 'Dec 21, 2026',
+    updated: '',
+  },
+  {
+    title:
       'Svelte vs SvelteKit: do you need SvelteKit? We measured the difference',
     href: '/blog/svelte-vs-sveltekit/',
     image: '/img/blog/svelte-vs-sveltekit/svelte-vs-sveltekit-webredone.jpg',
@@ -15,13 +24,6 @@ const posts = [
     href: '/blog/web-hosting-explained-a-beginners-guide/',
     image: '/img/beginners-guide-to-web-hosting-thumbnail.jpg',
     date: 'Dec 17, 2022',
-    updated: '',
-  },
-  {
-    title: 'Introducing Theme Redone – the modern WordPress Starter Theme',
-    href: '/blog/wordpress-theme-starter-theme-redone/',
-    image: '/img/introducing-theme-redone-wordpress-framework-by-webredone.jpg',
-    date: 'Aug 21, 2022',
     updated: '',
   },
 ];
